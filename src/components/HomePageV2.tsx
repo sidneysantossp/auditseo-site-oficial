@@ -133,21 +133,21 @@ export default function HomePageV2() {
           <div className="lg:col-span-10">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.17em] text-[#a69580]">CONSULTORIA SEO, GEO E SEARCH INTELLIGENCE</span>
             <h1 className="mt-6 max-w-[1120px] font-display text-[clamp(44px,5vw,68px)] font-bold leading-[0.98] tracking-[-0.05em]">
-              <span className="md:block md:whitespace-nowrap">Antes de investir em</span>
+              <span className="md:block md:whitespace-nowrap">Antes de investir em</span>{" "}
               <span className="md:block md:whitespace-nowrap">mais SEO ou IA</span>
             </h1>
             <p className="mt-6 max-w-[760px] font-display text-2xl font-semibold leading-[1.25] tracking-[-0.02em] text-[#e0d3c3] md:text-3xl">
               Descubra onde sua presença realmente quebra.
             </p>
             <p className="mt-5 max-w-[920px] text-sm leading-[1.75] text-[#f8f8f8]/58">
-              <span className="md:block md:whitespace-nowrap">SEO técnico, conteúdo, autoridade de entidade, reputação e Search AI entram apenas quando</span>
+              <span className="md:block md:whitespace-nowrap">SEO técnico, conteúdo, autoridade de entidade, reputação e Search AI entram apenas quando</span>{" "}
               <span className="md:block md:whitespace-nowrap">o diagnóstico mostra que são parte da causa ou da solução.</span>
             </p>
             <div className="mt-16 flex flex-col gap-4 md:mt-20 sm:flex-row">
               <button onClick={() => navigate("diagnostico")} className="rounded-full bg-[#8c613c] px-8 py-4 text-base font-bold text-white transition-all hover:bg-[#e0d3c3] hover:text-[#11100f]">Diagnosticar minha empresa</button>
               <a href="https://wa.me/5511996384376" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-[#b28453]/45 px-8 py-4 text-base font-semibold transition-all hover:bg-[#b28453]/10">AGENDAR UMA REUNIÃO <ArrowRight size={15} /></a>
             </div>
-            <div className="mt-9 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[10px] uppercase tracking-[0.08em] text-[#8c8275]">
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-center font-mono text-[10px] uppercase tracking-[0.08em] text-[#8c8275] md:justify-start md:text-left">
               {['Crawl', 'Index', 'Retrieve', 'Understand', 'Trust', 'Cite', 'Convert'].map((item, index) => <span key={item} className="inline-flex items-center gap-2">{index ? <span className="text-[#b28453]/35">→</span> : null}{item}</span>)}
             </div>
           </div>
