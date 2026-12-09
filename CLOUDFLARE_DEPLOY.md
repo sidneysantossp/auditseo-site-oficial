@@ -20,6 +20,7 @@ O domínio e o DNS permanecem inalterados até que o preview do Worker e o envio
 npm install
 npm run cf-typegen
 npm run build
+npx wrangler deploy --dry-run
 npm run preview
 ```
 
@@ -65,4 +66,4 @@ A primeira publicação deve usar o endereço `workers.dev` para validar o Worke
 
 ## CI
 
-O workflow `.github/workflows/cloudflare-workers-ci.yml` instala dependências, gera os tipos de bindings, compila para Workers, executa o preview local e testa as rotas indexáveis, redirects, 404, robots, sitemap e a validação da API de leads. Ele não publica produção.
+O workflow `.github/workflows/cloudflare-workers-ci.yml` instala dependências, gera os tipos de bindings, compila para Workers, valida o bundle com `wrangler deploy --dry-run` sem publicar, executa o preview local e testa as rotas indexáveis, redirects, 404, robots, sitemap e a validação da API de leads. Ele não publica produção.
