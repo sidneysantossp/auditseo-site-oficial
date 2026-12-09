@@ -44,17 +44,15 @@ export default function Header({ onNavClick }: HeaderProps) {
             />
           </button>
 
-          <nav className="hidden items-center gap-8 text-[14px] font-medium tracking-[0.01em] text-[#f4eee8]/82 lg:flex xl:gap-10">
-            <button onClick={() => go("solucoes")} className="transition-colors hover:text-[#d7a45f]">Soluções</button>
-            <a href="/blog/framework-crawl-index-retrieve-understand-trust-cite" className="transition-colors hover:text-[#d7a45f]">Framework</a>
-            <button onClick={() => go("conteudo")} className="transition-colors hover:text-[#d7a45f]">Conteúdos</button>
+          <nav className="hidden items-center gap-5 text-[12px] font-medium tracking-[0.01em] text-[#f4eee8]/82 lg:flex xl:gap-6">
+            <a href="/auditoria-seo" className="transition-colors hover:text-[#d7a45f]">Auditoria SEO</a>
+            <a href="/consultoria-seo" className="transition-colors hover:text-[#d7a45f]">Consultoria SEO</a>
+            <a href="/geo-ia" className="transition-colors hover:text-[#d7a45f]">SEO para IA</a>
+            <a href="/seo-sao-paulo" className="transition-colors hover:text-[#d7a45f]">SEO em São Paulo</a>
+            <a href="/blog" className="transition-colors hover:text-[#d7a45f]">Blog</a>
             <a href="/sobre" className="transition-colors hover:text-[#d7a45f]">Sobre</a>
-            <a
-              href="/diagnostico"
-              className="group ml-1 inline-flex items-center gap-3 rounded-full border border-[#c68b44]/78 bg-black/10 px-6 py-3 text-[13px] font-semibold text-[#f1cf9c] backdrop-blur-sm transition hover:border-[#e6b66f] hover:bg-[#c68b44]/12"
-            >
-              Falar com um especialista
-              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+            <a href="https://wa.me/5511996384376" target="_blank" rel="noopener noreferrer" className="group ml-1 inline-flex items-center gap-2 rounded-full border border-[#c68b44]/78 bg-black/10 px-5 py-3 text-[12px] font-semibold text-[#f1cf9c] backdrop-blur-sm transition hover:border-[#e6b66f] hover:bg-[#c68b44]/12">
+              Fale com a gente <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
             </a>
           </nav>
 
@@ -76,23 +74,17 @@ export default function Header({ onNavClick }: HeaderProps) {
         }`}
       >
         <div className="mt-5 flex flex-col text-left">
-          <button onClick={() => go("solucoes")} className="flex items-center justify-between border-b border-[#b28453]/12 py-5 text-left text-2xl font-semibold text-[#f8f8f8]">
-            Soluções <ArrowRight size={18} className="text-[#b28453]" />
-          </button>
-          <a href="/blog/framework-crawl-index-retrieve-understand-trust-cite" className="flex items-center justify-between border-b border-[#b28453]/12 py-5 text-2xl font-semibold text-[#f8f8f8]">
-            Framework <ArrowRight size={18} className="text-[#b28453]" />
-          </a>
-          <button onClick={() => go("conteudo")} className="flex items-center justify-between border-b border-[#b28453]/12 py-5 text-left text-2xl font-semibold text-[#f8f8f8]">
-            Conteúdos <ArrowRight size={18} className="text-[#b28453]" />
-          </button>
-          <a href="/sobre" className="flex items-center justify-between border-b border-[#b28453]/12 py-5 text-2xl font-semibold text-[#f8f8f8]">
-            Sobre <ArrowRight size={18} className="text-[#b28453]" />
-          </a>
+          <a href="/auditoria-seo" className="flex items-center justify-between border-b border-[#b28453]/12 py-4 text-xl font-semibold text-[#f8f8f8]">Auditoria SEO <ArrowRight size={18} className="text-[#b28453]" /></a>
+          <a href="/consultoria-seo" className="flex items-center justify-between border-b border-[#b28453]/12 py-4 text-xl font-semibold text-[#f8f8f8]">Consultoria SEO <ArrowRight size={18} className="text-[#b28453]" /></a>
+          <a href="/geo-ia" className="flex items-center justify-between border-b border-[#b28453]/12 py-4 text-xl font-semibold text-[#f8f8f8]">SEO para IA <ArrowRight size={18} className="text-[#b28453]" /></a>
+          <a href="/seo-sao-paulo" className="flex items-center justify-between border-b border-[#b28453]/12 py-4 text-xl font-semibold text-[#f8f8f8]">SEO em São Paulo <ArrowRight size={18} className="text-[#b28453]" /></a>
+          <a href="/blog" className="flex items-center justify-between border-b border-[#b28453]/12 py-4 text-xl font-semibold text-[#f8f8f8]">Blog <ArrowRight size={18} className="text-[#b28453]" /></a>
+          <a href="/sobre" className="flex items-center justify-between border-b border-[#b28453]/12 py-4 text-xl font-semibold text-[#f8f8f8]">Sobre <ArrowRight size={18} className="text-[#b28453]" /></a>
         </div>
 
         <div className="space-y-4 pb-12">
-          <a href="/diagnostico" className="block w-full rounded-full bg-[#c9904e] py-4 text-center text-base font-bold text-white">
-            Falar com um especialista
+          <a href="https://wa.me/5511996384376" target="_blank" rel="noopener noreferrer" className="block w-full rounded-full bg-[#c9904e] py-4 text-center text-base font-bold text-white">
+            Fale com a gente pelo WhatsApp
           </a>
           <div className="text-center font-mono text-[10px] uppercase tracking-[0.2em] text-[#b99a78]">Search Intelligence Partner</div>
         </div>
