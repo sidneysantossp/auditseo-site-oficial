@@ -5,7 +5,8 @@ A aplicação usa TanStack Start com renderização no servidor e rotas de API. 
 ## Projeto
 
 - Worker: `auditseo-site-oficial`
-- Domínio de produção planejado: `www.auditseo.com.br` e `auditseo.com.br`
+- URL de validação inicial planejada: `https://auditseo-site-oficial.sid-websp.workers.dev`
+- Domínios de produção planejados: `www.auditseo.com.br` e `auditseo.com.br`
 - Configuração: `wrangler.jsonc`
 - Entrada customizada SSR: `src/server.ts`
 - Build: `npm run build`
