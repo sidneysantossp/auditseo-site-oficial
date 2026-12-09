@@ -269,7 +269,7 @@ export default function CompanyGeoIaPageV2() {
             <p className="mt-5 max-w-4xl text-base leading-[1.8] text-[#11100f]/72">
               Somos uma consultoria de SEO fundada por Sidney Santos, com base em São Paulo. Trabalhamos com poucos clientes ao mesmo tempo para acompanhar cada projeto de perto. Os diagnósticos e as recomendações passam por revisão especializada, não por um relatório automatizado.
             </p>
-            <a href="/autor/sidney-santos" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#8c613c] hover:text-[#11100f]">Conheça a AUDITSEO <ArrowRight size={14} /></a>
+            <a href="/sobre" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#8c613c] hover:text-[#11100f]">Conheça a AUDITSEO <ArrowRight size={14} /></a>
           </div>
         </section>
 
