@@ -113,6 +113,18 @@ export default function CompanyGeoIaPageV2() {
                 <p>GEO é a sigla para Generative Engine Optimization: o trabalho de preparar sua presença digital para que sistemas de IA consigam encontrar, entender e eventualmente citar informações confiáveis sobre sua empresa.</p>
                 <p>Na prática, nós investigamos três questões: a IA consegue encontrar informações sobre você? Entende quem você é e o que oferece? Encontra fontes e evidências para confiar no que diz?</p>
                 <p>Não existe botão secreto. O trabalho passa por conteúdo útil, estrutura clara, informações consistentes e reputação verificável. GEO amplia o SEO; não o substitui.</p>
+                <div className="border-t border-[#11100f]/10 pt-5 text-sm leading-[1.8]">
+                  <p className="font-semibold">Para aprofundar:</p>
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+                    <a href="/blog/geo-o-que-e-o-que-nao-garante" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">O que GEO pode e não pode garantir</a>
+                    <a href="/blog/como-aparecer-no-chatgpt" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">Como aparecer no ChatGPT</a>
+                    <a href="/blog/schema-ajuda-aparecer-no-chatgpt" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">Schema e presença em IA</a>
+                    <a href="/blog/como-medir-visibilidade-em-ia" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">Como medir visibilidade em IA</a>
+                    <a href="/estudos-busca-ia" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">Estudos sobre busca e IA</a>
+                    <a href="/solucoes/geo-ia-readiness" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">Generative Search Readiness</a>
+                    <a href="/consultoria-seo" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">Consultoria SEO</a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -137,7 +149,7 @@ export default function CompanyGeoIaPageV2() {
           </div>
         </section>
 
-        <section id="o-que-e-geo" className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
+        <section  className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
           <div className="mx-auto max-w-[1240px]">
             <div className="max-w-4xl">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c613c]">SE VOCÊ PESQUISOU “AGÊNCIA DE SEO COM GEO”</span>
