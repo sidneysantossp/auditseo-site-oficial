@@ -137,7 +137,7 @@ export default function CompanyGeoIaPageV2() {
           </div>
         </section>
 
-        <section className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
+        <section id="o-que-e-geo" className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
           <div className="mx-auto max-w-[1240px]">
             <div className="max-w-4xl">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c613c]">SE VOCÊ PESQUISOU “AGÊNCIA DE SEO COM GEO”</span>
