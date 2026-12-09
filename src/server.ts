@@ -21,7 +21,7 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   const body = await response.clone().text();
   if (!isH3SwallowedErrorBody(body)) return response;
 
-  console.error(consumeLastCapturedError() ?? new Error(`h3 swallowed SSR error: ${body}`));
+  console.error(consumeLastCapturedError() ?? new Error(\`h3 swallowed SSR error: \${body}\`));
   return new Response(renderErrorPage(), {
     status: 500,
     headers: { "content-type": "text/html; charset=utf-8" },
@@ -42,7 +42,7 @@ export default createServerEntry({
     try {
       const url = new URL(request.url);
       const normalizedPath =
-        url.pathname.length > 1 ? url.pathname.replace(/\\/+$/, "") : url.pathname;
+        url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
 
       const legacyTarget = legacyRedirects.get(normalizedPath);
       if (legacyTarget) {
