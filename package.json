@@ -1,17 +1,19 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "auditseo-site-oficial",
   "private": true,
   "sideEffects": false,
   "type": "module",
   "scripts": {
     "dev": "vite dev",
     "content:check": "node scripts/content-lint.mjs && node scripts/resource-lint.mjs && node scripts/case-study-lint.mjs && node scripts/case-study-snapshot-lint.mjs",
-    "build": "npm run content:check && vite build",
-    "build:dev": "npm run content:check && vite build --mode development",
+    "build": "npm run content:check && wrangler types && vite build",
+    "build:dev": "npm run content:check && wrangler types && vite build --mode development",
     "preview": "vite preview",
     "smoke:launch": "node scripts/smoke-launch.mjs",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
     "@google/genai": "^2.15.0",
@@ -44,9 +46,8 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@tailwindcss/vite": "^4.2.1",
     "@tanstack/react-query": "^5.101.1",
-    "@tanstack/react-router": "^1.170.18",
-    "@tanstack/react-start": "^1.168.60",
-    "@tanstack/router-plugin": "^1.168.23",
+    "@tanstack/react-router": "1.170.1",
+    "@tanstack/react-start": "1.170.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -70,8 +71,9 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.1",
     "@eslint/js": "^9.32.0",
-    "@lovable.dev/vite-tanstack-config": "2.9.1",
+    "@tanstack/router-plugin": "1.170.1",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
@@ -82,10 +84,10 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^15.15.0",
-    "nitro": "3.0.260603-beta",
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "^8.1.5"
+    "vite": "^8.1.5",
+    "wrangler": "4.172.0"
   }
 }
