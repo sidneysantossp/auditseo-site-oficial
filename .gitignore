@@ -12,9 +12,7 @@ dist
 dist-ssr
 .output
 .vinxi
-.tanstack/**
-.nitro
-*.local
+.tanstack/***.local
 
 # Wrangler / Cloudflare
 .wrangler/
@@ -34,4 +32,3 @@ dist-ssr
 # Cloudflare local secrets and build output
 .dev.vars*
 !.dev.vars.example
-.vercel/
