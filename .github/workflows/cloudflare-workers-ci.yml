@@ -35,6 +35,9 @@ jobs:
       - name: Build for Cloudflare Workers
         run: npm run build
 
+      - name: Validate generated Worker bundle without publishing
+        run: npx wrangler deploy --dry-run
+
       - name: Preview in the Workers runtime and run HTTP/SEO smoke
         shell: bash
         run: |
