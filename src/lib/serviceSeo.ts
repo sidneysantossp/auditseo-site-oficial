@@ -86,7 +86,7 @@ export function createServiceHead(data: ServicePageData) {
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "AUDITSEO", item: "https://www.auditseo.com.br/" },
-            { "@type": "ListItem", position: 2, name: "Serviços", item: "https://www.auditseo.com.br/" },
+            { "@type": "ListItem", position: 2, name: "Soluções", item: "https://www.auditseo.com.br/solucoes" },
             { "@type": "ListItem", position: 3, name: data.name, item: url },
           ],
         }),
