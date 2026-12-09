@@ -12,11 +12,13 @@ dist
 dist-ssr
 .output
 .vinxi
-.tanstack/***.local
+.tanstack/**
+*.local
 
 # Wrangler / Cloudflare
 .wrangler/
-.dev.vars
+.dev.vars*
+!.dev.vars.example
 
 # Editor directories and files
 .vscode/*
@@ -28,7 +30,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Cloudflare local secrets and build output
-.dev.vars*
-!.dev.vars.example
