@@ -7,12 +7,12 @@ export function createServiceHead(data: ServicePageData) {
     title: data.metaTitle,
     description: data.metaDescription,
   });
-  const url = \`https://www.auditseo.com.br\${data.slug}\`;
+  const url = "https://www.auditseo.com.br" + data.slug;
   const isLocalService = data.slug === "/seo-sao-paulo";
 
   const serviceNode = {
     "@type": "Service",
-    "@id": \`\${url}#service\`,
+    "@id": url + "#service",
     name: data.name,
     description: data.directAnswer,
     serviceType: data.name,
@@ -24,12 +24,12 @@ export function createServiceHead(data: ServicePageData) {
         ? "https://www.auditseo.com.br/#professional-service"
         : "https://www.auditseo.com.br/#organization",
     },
-    mainEntityOfPage: { "@id": \`\${url}#webpage\` },
+    mainEntityOfPage: { "@id": url + "#webpage" },
   };
 
   const faqNode = {
     "@type": "FAQPage",
-    "@id": \`\${url}#faq\`,
+    "@id": url + "#faq",
     mainEntity: data.faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
@@ -61,7 +61,7 @@ export function createServiceHead(data: ServicePageData) {
           "@graph": [
             {
               "@type": "WebPage",
-              "@id": \`\${url}#webpage\`,
+              "@id": url + "#webpage",
               url,
               name: data.metaTitle,
               description: data.metaDescription,
@@ -71,7 +71,7 @@ export function createServiceHead(data: ServicePageData) {
                 url: "https://www.auditseo.com.br/",
                 name: "AUDITSEO",
               },
-              about: { "@id": \`\${url}#service\` },
+              about: { "@id": url + "#service" },
             },
             serviceNode,
             faqNode,
