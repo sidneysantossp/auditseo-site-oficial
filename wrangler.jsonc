@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "auditseo-site-oficial",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-12-09",
+  "observability": {
+    "enabled": true
+  }
+}
