@@ -1,3 +1,4 @@
+import { env } from "cloudflare:workers";
 import { z } from "zod";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -109,11 +110,11 @@ function whatsappFallback(payload: LeadPayload) {
 }
 
 async function deliverWebhook(payload: LeadPayload) {
-  const url = process.env["LEAD_WEBHOOK_URL"];
+  const url = env.LEAD_WEBHOOK_URL;
   if (!url) return false;
 
   const headers: Record<string, string> = { "Content-Type": "application/json" };
-  const token = process.env["LEAD_WEBHOOK_TOKEN"];
+  const token = env.LEAD_WEBHOOK_TOKEN;
   if (token) headers.Authorization = `Bearer ${token}`;
 
   const response = await fetch(url, {
@@ -134,11 +135,11 @@ async function deliverWebhook(payload: LeadPayload) {
 }
 
 async function deliverEmail(payload: LeadPayload) {
-  const apiKey = process.env["RESEND_API_KEY"];
+  const apiKey = env.RESEND_API_KEY;
   if (!apiKey) return false;
 
-  const to = process.env["LEAD_NOTIFICATION_EMAIL"] || "contato@auditseo.com.br";
-  const from = process.env["LEAD_FROM_EMAIL"] || "AUDITSEO <contato@auditseo.com.br>";
+  const to = env.LEAD_NOTIFICATION_EMAIL || "contato@auditseo.com.br";
+  const from = env.LEAD_FROM_EMAIL || "AUDITSEO <contato@auditseo.com.br>";
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -213,8 +214,8 @@ export const Route = createFileRoute("/api/leads")({
         }
 
         console.warn("Lead delivery unavailable", {
-          webhookConfigured: Boolean(process.env["LEAD_WEBHOOK_URL"]),
-          emailConfigured: Boolean(process.env["RESEND_API_KEY"]),
+          webhookConfigured: Boolean(env.LEAD_WEBHOOK_URL),
+          emailConfigured: Boolean(env.RESEND_API_KEY),
         });
 
         return json(
