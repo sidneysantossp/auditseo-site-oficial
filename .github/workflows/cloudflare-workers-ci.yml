@@ -1,0 +1,76 @@
+name: Cloudflare Workers CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - infra/cloudflare-workers-main-2026-12-09
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build for Cloudflare Workers
+        run: npm run build
+
+      - name: Validate generated Worker bundle without publishing
+        run: npx wrangler deploy --dry-run
+
+      - name: Preview in the Workers runtime and run HTTP/SEO smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_url="http://127.0.0.1:4173"
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/auditseo-preview.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          ready=false
+          for attempt in {1..30}; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 5 "$base_url/robots.txt" || true)
+            if [[ "$code" == "200" ]]; then
+              ready=true
+              break
+            fi
+            sleep 2
+          done
+
+          if [[ "$ready" != "true" ]]; then
+            cat "$RUNNER_TEMP/auditseo-preview.log"
+            echo "::error::Cloudflare Workers preview did not become ready."
+            exit 1
+          fi
+
+          npm run smoke:launch -- "$base_url"
+
+          response_code=$(curl -sS -o "$RUNNER_TEMP/auditseo-lead-validation.json" -w '%{http_code}' \
+            -X POST "$base_url/api/leads" \
+            -H 'content-type: application/json' \
+            --data '{"kind":"consultation","nome":"CI Smoke","email":"email-invalido","site":"https://example.com"}')
+          if [[ "$response_code" != "422" ]]; then
+            cat "$RUNNER_TEMP/auditseo-lead-validation.json"
+            echo "::error::Lead API validation expected HTTP 422, got $response_code."
+            exit 1
+          fi
+          echo "Lead API validation: HTTP 422 (expected)."
