@@ -1,13 +1,8 @@
 import "./lib/error-capture";
 
+import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
-
-type ServerEntry = {
-  fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
-};
-
-let serverEntryPromise: Promise<ServerEntry> | undefined;
 
 const legacyRedirects = new Map<string, string>([
   ["/fontes-e-metodos", "/estudos-busca-ia"],
@@ -16,17 +11,8 @@ const legacyRedirects = new Map<string, string>([
   ["/servicos/seo-local-para-clinicas-medicas-em-rio-de-janeiro", "/consultoria-seo"],
 ]);
 
-async function getServerEntry(): Promise<ServerEntry> {
-  if (!serverEntryPromise) {
-    serverEntryPromise = import("@tanstack/react-start/server-entry").then(
-      (m) => (m.default ?? m) as ServerEntry,
-    );
-  }
-  return serverEntryPromise;
-}
-
-// h3 swallows in-handler throws into a normal 500 Response with body
-// {"unhandled":true,"message":"HTTPError"} — try/catch alone never fires for those.
+// h3 can turn an in-handler throw into a generic HTTP 500 JSON response.
+// Preserve the detailed error in the Worker logs and return the site's HTML error page.
 async function normalizeCatastrophicSsrResponse(response: Response): Promise<Response> {
   if (response.status < 500) return response;
   const contentType = response.headers.get("content-type") ?? "";
@@ -51,12 +37,12 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-export default {
-  async fetch(request: Request, env: unknown, ctx: unknown) {
+export default createServerEntry({
+  async fetch(request, options) {
     try {
       const url = new URL(request.url);
       const normalizedPath =
-        url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
+        url.pathname.length > 1 ? url.pathname.replace(/\\/+$/, "") : url.pathname;
 
       const legacyTarget = legacyRedirects.get(normalizedPath);
       if (legacyTarget) {
@@ -69,8 +55,7 @@ export default {
         return Response.redirect(url.toString(), 308);
       }
 
-      const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
+      const response = await handler.fetch(request, options);
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);
@@ -80,4 +65,4 @@ export default {
       });
     }
   },
-};
+});
