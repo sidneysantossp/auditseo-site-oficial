@@ -1,113 +1,74 @@
-name: Preview HTTP/SEO Smoke
+name: Cloudflare Workers CI
 
 on:
+  pull_request:
   push:
     branches:
-      - fix/launch-p0-search-foundation
-      - content/search-intelligence-positioning-v1
-      - content/search-intelligence-positioning-v2
-      - content/authority-to-lead-v1
+      - main
+      - seo/commercial-pages-auditseo-2026-12-09
+      - infra/cloudflare-workers-2026-12-09
   workflow_dispatch:
 
 permissions:
   contents: read
-  statuses: read
+
+concurrency:
+  group: cloudflare-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  smoke:
+  build-and-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
 
-      - name: Resolve Preview URL
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build for Cloudflare Workers
+        run: npm run build
+
+      - name: Preview in the Workers runtime and run HTTP/SEO smoke
         shell: bash
         run: |
           set -euo pipefail
-          case "$GITHUB_REF_NAME" in
-            fix/launch-p0-search-foundation)
-              url="https://auditseo-site-oficial-git-fix-launch-p0-search-6071ef-auditseo.vercel.app"
-              ;;
-            content/search-intelligence-positioning-v1)
-              url="https://auditseo-site-oficial-git-content-search-intell-728331-auditseo.vercel.app"
-              ;;
-            content/search-intelligence-positioning-v2)
-              url="https://auditseo-site-oficial-git-content-search-intell-18a57a-auditseo.vercel.app"
-              ;;
-            content/authority-to-lead-v1)
-              url="https://auditseo-site-oficial-git-content-authority-to-lead-v1-auditseo.vercel.app"
-              ;;
-            *)
-              echo "::error::No Preview URL mapping for branch $GITHUB_REF_NAME"
-              exit 2
-              ;;
-          esac
-          echo "BASE_URL=$url" >> "$GITHUB_ENV"
-          echo "Preview: $url"
+          base_url="http://127.0.0.1:4173"
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/auditseo-preview.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
 
-      - name: Verify bypass secret is configured
-        shell: bash
-        run: |
-          if [[ -z "${VERCEL_AUTOMATION_BYPASS_SECRET:-}" ]]; then
-            echo "::error::GitHub Actions secret VERCEL_AUTOMATION_BYPASS_SECRET is not configured."
-            exit 2
-          fi
-          echo "Automation bypass secret is configured."
-
-      - name: Wait for matching Vercel deployment
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/status"
+          ready=false
           for attempt in {1..30}; do
-            state=$(curl -fsS \
-              -H "Authorization: Bearer ${GH_TOKEN}" \
-              -H "Accept: application/vnd.github+json" \
-              "$api" \
-              | jq -r '[.statuses[] | select(.context == "Vercel")][0].state // "missing"')
-            echo "Vercel status for ${GITHUB_SHA}: ${state} (attempt ${attempt})"
-            if [[ "$state" == "success" ]]; then
-              exit 0
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 5 "$base_url/robots.txt" || true)
+            if [[ "$code" == "200" ]]; then
+              ready=true
+              break
             fi
-            if [[ "$state" == "failure" || "$state" == "error" ]]; then
-              echo "::error::Vercel deployment failed for ${GITHUB_SHA}."
-              exit 1
-            fi
-            sleep 10
+            sleep 2
           done
-          echo "::error::Timed out waiting for the Vercel status of ${GITHUB_SHA}."
-          exit 1
 
-      - name: Wait for protected Preview
-        shell: bash
-        run: |
-          set -euo pipefail
-          for attempt in {1..12}; do
-            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 \
-              -H "x-vercel-protection-bypass: $VERCEL_AUTOMATION_BYPASS_SECRET" \
-              "$BASE_URL/robots.txt" || true)
-            echo "Attempt $attempt: HTTP $code"
-            if [[ "$code" != "000" && "$code" != "302" && "$code" != "401" && "$code" != "403" ]]; then
-              exit 0
-            fi
-            sleep 10
-          done
-          echo "::error::Preview remained protected or unreachable."
-          exit 1
+          if [[ "$ready" != "true" ]]; then
+            cat "$RUNNER_TEMP/auditseo-preview.log"
+            echo "::error::Cloudflare Workers preview did not become ready."
+            exit 1
+          fi
 
-      - name: Run protected HTTP/SEO smoke
-        run: node scripts/smoke-launch-protected.mjs "$BASE_URL"
+          npm run smoke:launch -- "$base_url"
 
-      - name: Run one-shot lead delivery canary
-        if: contains(github.event.head_commit.message, '[lead-canary]')
-        run: node scripts/smoke-lead-delivery.mjs "$BASE_URL"
+          response_code=$(curl -sS -o "$RUNNER_TEMP/auditseo-lead-validation.json" -w '%{http_code}' \
+            -X POST "$base_url/api/leads" \
+            -H 'content-type: application/json' \
+            --data '{"kind":"consultation","nome":"CI Smoke","email":"email-invalido","site":"https://example.com"}')
+          if [[ "$response_code" != "422" ]]; then
+            cat "$RUNNER_TEMP/auditseo-lead-validation.json"
+            echo "::error::Lead API validation expected HTTP 422, got $response_code."
+            exit 1
+          fi
+          echo "Lead API validation: HTTP 422 (expected)."
