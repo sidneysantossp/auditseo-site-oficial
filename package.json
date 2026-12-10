@@ -6,14 +6,13 @@
   "scripts": {
     "dev": "vite dev",
     "content:check": "node scripts/content-lint.mjs && node scripts/resource-lint.mjs && node scripts/case-study-lint.mjs && node scripts/case-study-snapshot-lint.mjs",
-    "build": "npm run content:check && wrangler types && vite build",
-    "build:dev": "npm run content:check && wrangler types && vite build --mode development",
+    "build": "npm run content:check && cf build",
+    "build:dev": "npm run content:check && cf build --mode development",
     "preview": "vite preview",
     "smoke:launch": "node scripts/smoke-launch.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "deploy": "npm run build && wrangler deploy",
-    "cf-typegen": "wrangler types"
+    "deploy": "npm run content:check && cf deploy"
   },
   "dependencies": {
     "@google/genai": "^2.15.0",
@@ -46,7 +45,7 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@tailwindcss/vite": "^4.2.1",
     "@tanstack/react-query": "^5.101.1",
-    "@tanstack/react-router": "1.170.1",
+    "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -71,13 +70,14 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "2.0.1",
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@eslint/js": "^9.32.0",
     "@tanstack/router-plugin": "1.170.1",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "cf": "^1.0.0",
     "eslint": "^9.32.0",
     "eslint-config-prettier": "^10.1.1",
     "eslint-plugin-prettier": "^5.2.6",
@@ -87,7 +87,6 @@
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "^8.1.5",
-    "wrangler": "4.172.0"
+    "vite": "^8.1.5"
   }
 }

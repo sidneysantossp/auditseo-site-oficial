@@ -11,7 +11,72 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
+import { Route as AuditoriaSeoRouteImport } from './routes/auditoria-seo'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ConsultoriaRouteImport } from './routes/consultoria'
+import { Route as ConsultoriaSeoRouteImport } from './routes/consultoria-seo'
+import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
+import { Route as EstudosBuscaIaRouteImport } from './routes/estudos-busca-ia'
+import { Route as GeoIaRouteImport } from './routes/geo-ia'
+import { Route as GuiasRouteImport } from './routes/guias'
+import { Route as MetodoSignalRouteImport } from './routes/metodo-signal'
+import { Route as ObrigadoRouteImport } from './routes/obrigado'
+import { Route as ParaAgenciasRouteImport } from './routes/para-agencias'
+import { Route as ParceriaRouteImport } from './routes/parceria'
+import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
+import { Route as SeoParaAgenciasRouteImport } from './routes/seo-para-agencias'
+import { Route as SeoSaoPauloRouteImport } from './routes/seo-sao-paulo'
+import { Route as SidneySantosRouteImport } from './routes/sidney-santos'
+import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as SolucoesRouteImport } from './routes/solucoes'
+import { Route as TermosDeUsoRouteImport } from './routes/termos-de-uso'
+import { Route as WhiteLabelRouteImport } from './routes/white-label'
 import { Route as ApiDiagnoseRouteImport } from './routes/api/diagnose'
+import { Route as ApiLeadsRouteImport } from './routes/api/leads'
+import { Route as AutorSidneySantosRouteImport } from './routes/autor/sidney-santos'
+import { Route as BlogAgenciaSeoConsultoriaOuTimeInternoRouteImport } from './routes/blog_.agencia-seo-consultoria-ou-time-interno'
+import { Route as BlogAgenciaSeoSaoPauloComoEscolherRouteImport } from './routes/blog_.agencia-seo-sao-paulo-como-escolher'
+import { Route as BlogAuditoriaSeoAplicadaAuditseoRouteImport } from './routes/blog_.auditoria-seo-aplicada-auditseo'
+import { Route as BlogAuditoriaSeoOQueDeveConterRouteImport } from './routes/blog_.auditoria-seo-o-que-deve-conter'
+import { Route as BlogAutoridadeDeEntidadeOQueERouteImport } from './routes/blog_.autoridade-de-entidade-o-que-e'
+import { Route as BlogChatgptNaoCitaMeuSiteRouteImport } from './routes/blog_.chatgpt-nao-cita-meu-site'
+import { Route as BlogChecklistSeoAntesLancarSiteRouteImport } from './routes/blog_.checklist-seo-antes-lancar-site'
+import { Route as BlogComoAparecerNoChatgptRouteImport } from './routes/blog_.como-aparecer-no-chatgpt'
+import { Route as BlogComoAuditarCrawlersDeIaRouteImport } from './routes/blog_.como-auditar-crawlers-de-ia'
+import { Route as BlogComoCriarConteudoCitavelRouteImport } from './routes/blog_.como-criar-conteudo-citavel'
+import { Route as BlogComoEscolherAgenciaSeoRouteImport } from './routes/blog_.como-escolher-agencia-seo'
+import { Route as BlogComoEscolherConsultoriaSeoRouteImport } from './routes/blog_.como-escolher-consultoria-seo'
+import { Route as BlogComoEstruturarEntidadeEmpresarialRouteImport } from './routes/blog_.como-estruturar-entidade-empresarial'
+import { Route as BlogComoIasEncontramECitamFontesRouteImport } from './routes/blog_.como-ias-encontram-e-citam-fontes'
+import { Route as BlogComoMedirSeGeoEstaFuncionandoRouteImport } from './routes/blog_.como-medir-se-geo-esta-funcionando'
+import { Route as BlogComoMedirVisibilidadeEmIaRouteImport } from './routes/blog_.como-medir-visibilidade-em-ia'
+import { Route as BlogComoMercadoBrasileiroVendeGeoSearchAiRouteImport } from './routes/blog_.como-mercado-brasileiro-vende-geo-search-ai'
+import { Route as BlogComoSerRecomendadoPeloChatgptComoFornecedorRouteImport } from './routes/blog_.como-ser-recomendado-pelo-chatgpt-como-fornecedor'
+import { Route as BlogConteudoSemTrafegoAtualizarConsolidarRemoverRouteImport } from './routes/blog_.conteudo-sem-trafego-atualizar-consolidar-remover'
+import { Route as BlogCoreWebVitalsGuiaRouteImport } from './routes/blog_.core-web-vitals-guia'
+import { Route as BlogFrameworkCrawlIndexRetrieveUnderstandTrustCiteRouteImport } from './routes/blog_.framework-crawl-index-retrieve-understand-trust-cite'
+import { Route as BlogGeoOQueEOQueNaoGaranteRouteImport } from './routes/blog_.geo-o-que-e-o-que-nao-garante'
+import { Route as BlogGoogleMeuNegocioGuiaCompletoRouteImport } from './routes/blog_.google-meu-negocio-guia-completo'
+import { Route as BlogLlmsTxtFuncionaRouteImport } from './routes/blog_.llms-txt-funciona'
+import { Route as BlogMigracaoSiteSemPerderSeoRouteImport } from './routes/blog_.migracao-site-sem-perder-seo'
+import { Route as BlogOQueConsultoriaSeoDeveEntregarRouteImport } from './routes/blog_.o-que-consultoria-seo-deve-entregar'
+import { Route as BlogOQueESearchIntelligenceRouteImport } from './routes/blog_.o-que-e-search-intelligence'
+import { Route as BlogProtocoloBenchmarkSearchAiRouteImport } from './routes/blog_.protocolo-benchmark-search-ai'
+import { Route as BlogQuantoCustaConsultoriaSeoGeoIaRouteImport } from './routes/blog_.quanto-custa-consultoria-seo-geo-ia'
+import { Route as BlogQuedaTrafegoDepoisRedesignRouteImport } from './routes/blog_.queda-trafego-depois-redesign'
+import { Route as BlogSchemaAjudaAparecerNoChatgptRouteImport } from './routes/blog_.schema-ajuda-aparecer-no-chatgpt'
+import { Route as BlogSeoVsGeoVsAeoRouteImport } from './routes/blog_.seo-vs-geo-vs-aeo'
+import { Route as BlogSiteIndexadoMasAusenteEmSearchAiRouteImport } from './routes/blog_.site-indexado-mas-ausente-em-search-ai'
+import { Route as BlogSiteIndexadoSemImpressoesRouteImport } from './routes/blog_.site-indexado-sem-impressoes'
+import { Route as BlogTrafegoOrganicoEstagnadoProximaOportunidadeRouteImport } from './routes/blog_.trafego-organico-estagnado-proxima-oportunidade'
+import { Route as CaseStudyAuditseoSearchIntelligenceRouteImport } from './routes/case-study/auditseo-search-intelligence'
+import { Route as GuiasIndexRouteImport } from './routes/guias/index'
+import { Route as GuiasGeoReadinessRouteImport } from './routes/guias/geo-readiness'
+import { Route as GuiasNarrativaSemanticaRouteImport } from './routes/guias/narrativa-semantica'
+import { Route as GuiasSearchIntelligenceRouteImport } from './routes/guias/search-intelligence'
+import { Route as PropostaDrFelipeBaraoRouteImport } from './routes/proposta/dr-felipe-barao'
+import { Route as PropostasDrFelipeBaraoRouteImport } from './routes/propostas/dr-felipe-barao'
+import { Route as SolucoesIndexRouteImport } from './routes/solucoes/index'
 import { Route as SolucoesAutoridadeDeEntidadeRouteImport } from './routes/solucoes/autoridade-de-entidade'
 import { Route as SolucoesConteudoPorIntencaoRouteImport } from './routes/solucoes/conteudo-por-intencao'
 import { Route as SolucoesEvolucaoOrganicaRouteImport } from './routes/solucoes/evolucao-organica'
@@ -31,62 +96,483 @@ const SplatRoute = SplatRouteImport.update({
   path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuditoriaSeoRoute = AuditoriaSeoRouteImport.update({
+  id: '/auditoria-seo',
+  path: '/auditoria-seo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultoriaRoute = ConsultoriaRouteImport.update({
+  id: '/consultoria',
+  path: '/consultoria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultoriaSeoRoute = ConsultoriaSeoRouteImport.update({
+  id: '/consultoria-seo',
+  path: '/consultoria-seo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiagnosticoRoute = DiagnosticoRouteImport.update({
+  id: '/diagnostico',
+  path: '/diagnostico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstudosBuscaIaRoute = EstudosBuscaIaRouteImport.update({
+  id: '/estudos-busca-ia',
+  path: '/estudos-busca-ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeoIaRoute = GeoIaRouteImport.update({
+  id: '/geo-ia',
+  path: '/geo-ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiasRoute = GuiasRouteImport.update({
+  id: '/guias',
+  path: '/guias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MetodoSignalRoute = MetodoSignalRouteImport.update({
+  id: '/metodo-signal',
+  path: '/metodo-signal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObrigadoRoute = ObrigadoRouteImport.update({
+  id: '/obrigado',
+  path: '/obrigado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParaAgenciasRoute = ParaAgenciasRouteImport.update({
+  id: '/para-agencias',
+  path: '/para-agencias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParceriaRoute = ParceriaRouteImport.update({
+  id: '/parceria',
+  path: '/parceria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticaDePrivacidadeRoute = PoliticaDePrivacidadeRouteImport.update({
+  id: '/politica-de-privacidade',
+  path: '/politica-de-privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoParaAgenciasRoute = SeoParaAgenciasRouteImport.update({
+  id: '/seo-para-agencias',
+  path: '/seo-para-agencias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeoSaoPauloRoute = SeoSaoPauloRouteImport.update({
+  id: '/seo-sao-paulo',
+  path: '/seo-sao-paulo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SidneySantosRoute = SidneySantosRouteImport.update({
+  id: '/sidney-santos',
+  path: '/sidney-santos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolucoesRoute = SolucoesRouteImport.update({
+  id: '/solucoes',
+  path: '/solucoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermosDeUsoRoute = TermosDeUsoRouteImport.update({
+  id: '/termos-de-uso',
+  path: '/termos-de-uso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhiteLabelRoute = WhiteLabelRouteImport.update({
+  id: '/white-label',
+  path: '/white-label',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiDiagnoseRoute = ApiDiagnoseRouteImport.update({
   id: '/api/diagnose',
   path: '/api/diagnose',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLeadsRoute = ApiLeadsRouteImport.update({
+  id: '/api/leads',
+  path: '/api/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutorSidneySantosRoute = AutorSidneySantosRouteImport.update({
+  id: '/autor/sidney-santos',
+  path: '/autor/sidney-santos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAgenciaSeoConsultoriaOuTimeInternoRoute =
+  BlogAgenciaSeoConsultoriaOuTimeInternoRouteImport.update({
+    id: '/blog_/agencia-seo-consultoria-ou-time-interno',
+    path: '/blog/agencia-seo-consultoria-ou-time-interno',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogAgenciaSeoSaoPauloComoEscolherRoute =
+  BlogAgenciaSeoSaoPauloComoEscolherRouteImport.update({
+    id: '/blog_/agencia-seo-sao-paulo-como-escolher',
+    path: '/blog/agencia-seo-sao-paulo-como-escolher',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogAuditoriaSeoAplicadaAuditseoRoute =
+  BlogAuditoriaSeoAplicadaAuditseoRouteImport.update({
+    id: '/blog_/auditoria-seo-aplicada-auditseo',
+    path: '/blog/auditoria-seo-aplicada-auditseo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogAuditoriaSeoOQueDeveConterRoute =
+  BlogAuditoriaSeoOQueDeveConterRouteImport.update({
+    id: '/blog_/auditoria-seo-o-que-deve-conter',
+    path: '/blog/auditoria-seo-o-que-deve-conter',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogAutoridadeDeEntidadeOQueERoute =
+  BlogAutoridadeDeEntidadeOQueERouteImport.update({
+    id: '/blog_/autoridade-de-entidade-o-que-e',
+    path: '/blog/autoridade-de-entidade-o-que-e',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogChatgptNaoCitaMeuSiteRoute =
+  BlogChatgptNaoCitaMeuSiteRouteImport.update({
+    id: '/blog_/chatgpt-nao-cita-meu-site',
+    path: '/blog/chatgpt-nao-cita-meu-site',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogChecklistSeoAntesLancarSiteRoute =
+  BlogChecklistSeoAntesLancarSiteRouteImport.update({
+    id: '/blog_/checklist-seo-antes-lancar-site',
+    path: '/blog/checklist-seo-antes-lancar-site',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogComoAparecerNoChatgptRoute =
+  BlogComoAparecerNoChatgptRouteImport.update({
+    id: '/blog_/como-aparecer-no-chatgpt',
+    path: '/blog/como-aparecer-no-chatgpt',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogComoAuditarCrawlersDeIaRoute =
+  BlogComoAuditarCrawlersDeIaRouteImport.update({
+    id: '/blog_/como-auditar-crawlers-de-ia',
+    path: '/blog/como-auditar-crawlers-de-ia',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogComoCriarConteudoCitavelRoute =
+  BlogComoCriarConteudoCitavelRouteImport.update({
+    id: '/blog_/como-criar-conteudo-citavel',
+    path: '/blog/como-criar-conteudo-citavel',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogComoEscolherAgenciaSeoRoute =
+  BlogComoEscolherAgenciaSeoRouteImport.update({
+    id: '/blog_/como-escolher-agencia-seo',
+    path: '/blog/como-escolher-agencia-seo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogComoEscolherConsultoriaSeoRoute =
+  BlogComoEscolherConsultoriaSeoRouteImport.update({
+    id: '/blog_/como-escolher-consultoria-seo',
+    path: '/blog/como-escolher-consultoria-seo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogComoEstruturarEntidadeEmpresarialRoute =
+  BlogComoEstruturarEntidadeEmpresarialRouteImport.update({
+    id: '/blog_/como-estruturar-entidade-empresarial',
+    path: '/blog/como-estruturar-entidade-empresarial',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogComoIasEncontramECitamFontesRoute =
+  BlogComoIasEncontramECitamFontesRouteImport.update({
+    id: '/blog_/como-ias-encontram-e-citam-fontes',
+    path: '/blog/como-ias-encontram-e-citam-fontes',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogComoMedirSeGeoEstaFuncionandoRoute =
+  BlogComoMedirSeGeoEstaFuncionandoRouteImport.update({
+    id: '/blog_/como-medir-se-geo-esta-funcionando',
+    path: '/blog/como-medir-se-geo-esta-funcionando',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogComoMedirVisibilidadeEmIaRoute =
+  BlogComoMedirVisibilidadeEmIaRouteImport.update({
+    id: '/blog_/como-medir-visibilidade-em-ia',
+    path: '/blog/como-medir-visibilidade-em-ia',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogComoMercadoBrasileiroVendeGeoSearchAiRoute =
+  BlogComoMercadoBrasileiroVendeGeoSearchAiRouteImport.update({
+    id: '/blog_/como-mercado-brasileiro-vende-geo-search-ai',
+    path: '/blog/como-mercado-brasileiro-vende-geo-search-ai',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogComoSerRecomendadoPeloChatgptComoFornecedorRoute =
+  BlogComoSerRecomendadoPeloChatgptComoFornecedorRouteImport.update({
+    id: '/blog_/como-ser-recomendado-pelo-chatgpt-como-fornecedor',
+    path: '/blog/como-ser-recomendado-pelo-chatgpt-como-fornecedor',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogConteudoSemTrafegoAtualizarConsolidarRemoverRoute =
+  BlogConteudoSemTrafegoAtualizarConsolidarRemoverRouteImport.update({
+    id: '/blog_/conteudo-sem-trafego-atualizar-consolidar-remover',
+    path: '/blog/conteudo-sem-trafego-atualizar-consolidar-remover',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogCoreWebVitalsGuiaRoute = BlogCoreWebVitalsGuiaRouteImport.update({
+  id: '/blog_/core-web-vitals-guia',
+  path: '/blog/core-web-vitals-guia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogFrameworkCrawlIndexRetrieveUnderstandTrustCiteRoute =
+  BlogFrameworkCrawlIndexRetrieveUnderstandTrustCiteRouteImport.update({
+    id: '/blog_/framework-crawl-index-retrieve-understand-trust-cite',
+    path: '/blog/framework-crawl-index-retrieve-understand-trust-cite',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogGeoOQueEOQueNaoGaranteRoute =
+  BlogGeoOQueEOQueNaoGaranteRouteImport.update({
+    id: '/blog_/geo-o-que-e-o-que-nao-garante',
+    path: '/blog/geo-o-que-e-o-que-nao-garante',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogGoogleMeuNegocioGuiaCompletoRoute =
+  BlogGoogleMeuNegocioGuiaCompletoRouteImport.update({
+    id: '/blog_/google-meu-negocio-guia-completo',
+    path: '/blog/google-meu-negocio-guia-completo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogLlmsTxtFuncionaRoute = BlogLlmsTxtFuncionaRouteImport.update({
+  id: '/blog_/llms-txt-funciona',
+  path: '/blog/llms-txt-funciona',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogMigracaoSiteSemPerderSeoRoute =
+  BlogMigracaoSiteSemPerderSeoRouteImport.update({
+    id: '/blog_/migracao-site-sem-perder-seo',
+    path: '/blog/migracao-site-sem-perder-seo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogOQueConsultoriaSeoDeveEntregarRoute =
+  BlogOQueConsultoriaSeoDeveEntregarRouteImport.update({
+    id: '/blog_/o-que-consultoria-seo-deve-entregar',
+    path: '/blog/o-que-consultoria-seo-deve-entregar',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogOQueESearchIntelligenceRoute =
+  BlogOQueESearchIntelligenceRouteImport.update({
+    id: '/blog_/o-que-e-search-intelligence',
+    path: '/blog/o-que-e-search-intelligence',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogProtocoloBenchmarkSearchAiRoute =
+  BlogProtocoloBenchmarkSearchAiRouteImport.update({
+    id: '/blog_/protocolo-benchmark-search-ai',
+    path: '/blog/protocolo-benchmark-search-ai',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogQuantoCustaConsultoriaSeoGeoIaRoute =
+  BlogQuantoCustaConsultoriaSeoGeoIaRouteImport.update({
+    id: '/blog_/quanto-custa-consultoria-seo-geo-ia',
+    path: '/blog/quanto-custa-consultoria-seo-geo-ia',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogQuedaTrafegoDepoisRedesignRoute =
+  BlogQuedaTrafegoDepoisRedesignRouteImport.update({
+    id: '/blog_/queda-trafego-depois-redesign',
+    path: '/blog/queda-trafego-depois-redesign',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogSchemaAjudaAparecerNoChatgptRoute =
+  BlogSchemaAjudaAparecerNoChatgptRouteImport.update({
+    id: '/blog_/schema-ajuda-aparecer-no-chatgpt',
+    path: '/blog/schema-ajuda-aparecer-no-chatgpt',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogSeoVsGeoVsAeoRoute = BlogSeoVsGeoVsAeoRouteImport.update({
+  id: '/blog_/seo-vs-geo-vs-aeo',
+  path: '/blog/seo-vs-geo-vs-aeo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSiteIndexadoMasAusenteEmSearchAiRoute =
+  BlogSiteIndexadoMasAusenteEmSearchAiRouteImport.update({
+    id: '/blog_/site-indexado-mas-ausente-em-search-ai',
+    path: '/blog/site-indexado-mas-ausente-em-search-ai',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogSiteIndexadoSemImpressoesRoute =
+  BlogSiteIndexadoSemImpressoesRouteImport.update({
+    id: '/blog_/site-indexado-sem-impressoes',
+    path: '/blog/site-indexado-sem-impressoes',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BlogTrafegoOrganicoEstagnadoProximaOportunidadeRoute =
+  BlogTrafegoOrganicoEstagnadoProximaOportunidadeRouteImport.update({
+    id: '/blog_/trafego-organico-estagnado-proxima-oportunidade',
+    path: '/blog/trafego-organico-estagnado-proxima-oportunidade',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CaseStudyAuditseoSearchIntelligenceRoute =
+  CaseStudyAuditseoSearchIntelligenceRouteImport.update({
+    id: '/case-study/auditseo-search-intelligence',
+    path: '/case-study/auditseo-search-intelligence',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GuiasIndexRoute = GuiasIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => GuiasRoute,
+} as any)
+const GuiasGeoReadinessRoute = GuiasGeoReadinessRouteImport.update({
+  id: '/geo-readiness',
+  path: '/geo-readiness',
+  getParentRoute: () => GuiasRoute,
+} as any)
+const GuiasNarrativaSemanticaRoute = GuiasNarrativaSemanticaRouteImport.update({
+  id: '/narrativa-semantica',
+  path: '/narrativa-semantica',
+  getParentRoute: () => GuiasRoute,
+} as any)
+const GuiasSearchIntelligenceRoute = GuiasSearchIntelligenceRouteImport.update({
+  id: '/search-intelligence',
+  path: '/search-intelligence',
+  getParentRoute: () => GuiasRoute,
+} as any)
+const PropostaDrFelipeBaraoRoute = PropostaDrFelipeBaraoRouteImport.update({
+  id: '/proposta/dr-felipe-barao',
+  path: '/proposta/dr-felipe-barao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropostasDrFelipeBaraoRoute = PropostasDrFelipeBaraoRouteImport.update({
+  id: '/propostas/dr-felipe-barao',
+  path: '/propostas/dr-felipe-barao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolucoesIndexRoute = SolucoesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SolucoesRoute,
+} as any)
 const SolucoesAutoridadeDeEntidadeRoute =
   SolucoesAutoridadeDeEntidadeRouteImport.update({
-    id: '/solucoes/autoridade-de-entidade',
-    path: '/solucoes/autoridade-de-entidade',
-    getParentRoute: () => rootRouteImport,
+    id: '/autoridade-de-entidade',
+    path: '/autoridade-de-entidade',
+    getParentRoute: () => SolucoesRoute,
   } as any)
 const SolucoesConteudoPorIntencaoRoute =
   SolucoesConteudoPorIntencaoRouteImport.update({
-    id: '/solucoes/conteudo-por-intencao',
-    path: '/solucoes/conteudo-por-intencao',
-    getParentRoute: () => rootRouteImport,
+    id: '/conteudo-por-intencao',
+    path: '/conteudo-por-intencao',
+    getParentRoute: () => SolucoesRoute,
   } as any)
 const SolucoesEvolucaoOrganicaRoute =
   SolucoesEvolucaoOrganicaRouteImport.update({
-    id: '/solucoes/evolucao-organica',
-    path: '/solucoes/evolucao-organica',
-    getParentRoute: () => rootRouteImport,
+    id: '/evolucao-organica',
+    path: '/evolucao-organica',
+    getParentRoute: () => SolucoesRoute,
   } as any)
 const SolucoesGeoIaReadinessRoute = SolucoesGeoIaReadinessRouteImport.update({
-  id: '/solucoes/geo-ia-readiness',
-  path: '/solucoes/geo-ia-readiness',
-  getParentRoute: () => rootRouteImport,
+  id: '/geo-ia-readiness',
+  path: '/geo-ia-readiness',
+  getParentRoute: () => SolucoesRoute,
 } as any)
 const SolucoesMigracaoRiscoSeoRoute =
   SolucoesMigracaoRiscoSeoRouteImport.update({
-    id: '/solucoes/migracao-risco-seo',
-    path: '/solucoes/migracao-risco-seo',
-    getParentRoute: () => rootRouteImport,
+    id: '/migracao-risco-seo',
+    path: '/migracao-risco-seo',
+    getParentRoute: () => SolucoesRoute,
   } as any)
 const SolucoesProjetosComecandoDoZeroRoute =
   SolucoesProjetosComecandoDoZeroRouteImport.update({
-    id: '/solucoes/projetos-comecando-do-zero',
-    path: '/solucoes/projetos-comecando-do-zero',
-    getParentRoute: () => rootRouteImport,
+    id: '/projetos-comecando-do-zero',
+    path: '/projetos-comecando-do-zero',
+    getParentRoute: () => SolucoesRoute,
   } as any)
 const SolucoesRecuperacaoOrganicaRoute =
   SolucoesRecuperacaoOrganicaRouteImport.update({
-    id: '/solucoes/recuperacao-organica',
-    path: '/solucoes/recuperacao-organica',
-    getParentRoute: () => rootRouteImport,
+    id: '/recuperacao-organica',
+    path: '/recuperacao-organica',
+    getParentRoute: () => SolucoesRoute,
   } as any)
 const SolucoesSiteSemTracaoRoute = SolucoesSiteSemTracaoRouteImport.update({
-  id: '/solucoes/site-sem-tracao',
-  path: '/solucoes/site-sem-tracao',
-  getParentRoute: () => rootRouteImport,
+  id: '/site-sem-tracao',
+  path: '/site-sem-tracao',
+  getParentRoute: () => SolucoesRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/auditoria-seo': typeof AuditoriaSeoRoute
+  '/blog': typeof BlogRoute
+  '/consultoria': typeof ConsultoriaRoute
+  '/consultoria-seo': typeof ConsultoriaSeoRoute
+  '/diagnostico': typeof DiagnosticoRoute
+  '/estudos-busca-ia': typeof EstudosBuscaIaRoute
+  '/geo-ia': typeof GeoIaRoute
+  '/guias': typeof GuiasRouteWithChildren
+  '/metodo-signal': typeof MetodoSignalRoute
+  '/obrigado': typeof ObrigadoRoute
+  '/para-agencias': typeof ParaAgenciasRoute
+  '/parceria': typeof ParceriaRoute
+  '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/seo-para-agencias': typeof SeoParaAgenciasRoute
+  '/seo-sao-paulo': typeof SeoSaoPauloRoute
+  '/sidney-santos': typeof SidneySantosRoute
+  '/sobre': typeof SobreRoute
+  '/solucoes': typeof SolucoesRouteWithChildren
+  '/termos-de-uso': typeof TermosDeUsoRoute
+  '/white-label': typeof WhiteLabelRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
+  '/api/leads': typeof ApiLeadsRoute
+  '/autor/sidney-santos': typeof AutorSidneySantosRoute
+  '/blog/agencia-seo-consultoria-ou-time-interno': typeof BlogAgenciaSeoConsultoriaOuTimeInternoRoute
+  '/blog/agencia-seo-sao-paulo-como-escolher': typeof BlogAgenciaSeoSaoPauloComoEscolherRoute
+  '/blog/auditoria-seo-aplicada-auditseo': typeof BlogAuditoriaSeoAplicadaAuditseoRoute
+  '/blog/auditoria-seo-o-que-deve-conter': typeof BlogAuditoriaSeoOQueDeveConterRoute
+  '/blog/autoridade-de-entidade-o-que-e': typeof BlogAutoridadeDeEntidadeOQueERoute
+  '/blog/chatgpt-nao-cita-meu-site': typeof BlogChatgptNaoCitaMeuSiteRoute
+  '/blog/checklist-seo-antes-lancar-site': typeof BlogChecklistSeoAntesLancarSiteRoute
+  '/blog/como-aparecer-no-chatgpt': typeof BlogComoAparecerNoChatgptRoute
+  '/blog/como-auditar-crawlers-de-ia': typeof BlogComoAuditarCrawlersDeIaRoute
+  '/blog/como-criar-conteudo-citavel': typeof BlogComoCriarConteudoCitavelRoute
+  '/blog/como-escolher-agencia-seo': typeof BlogComoEscolherAgenciaSeoRoute
+  '/blog/como-escolher-consultoria-seo': typeof BlogComoEscolherConsultoriaSeoRoute
+  '/blog/como-estruturar-entidade-empresarial': typeof BlogComoEstruturarEntidadeEmpresarialRoute
+  '/blog/como-ias-encontram-e-citam-fontes': typeof BlogComoIasEncontramECitamFontesRoute
+  '/blog/como-medir-se-geo-esta-funcionando': typeof BlogComoMedirSeGeoEstaFuncionandoRoute
+  '/blog/como-medir-visibilidade-em-ia': typeof BlogComoMedirVisibilidadeEmIaRoute
+  '/blog/como-mercado-brasileiro-vende-geo-search-ai': typeof BlogComoMercadoBrasileiroVendeGeoSearchAiRoute
+  '/blog/como-ser-recomendado-pelo-chatgpt-como-fornecedor': typeof BlogComoSerRecomendadoPeloChatgptComoFornecedorRoute
+  '/blog/conteudo-sem-trafego-atualizar-consolidar-remover': typeof BlogConteudoSemTrafegoAtualizarConsolidarRemoverRoute
+  '/blog/core-web-vitals-guia': typeof BlogCoreWebVitalsGuiaRoute
+  '/blog/framework-crawl-index-retrieve-understand-trust-cite': typeof BlogFrameworkCrawlIndexRetrieveUnderstandTrustCiteRoute
+  '/blog/geo-o-que-e-o-que-nao-garante': typeof BlogGeoOQueEOQueNaoGaranteRoute
+  '/blog/google-meu-negocio-guia-completo': typeof BlogGoogleMeuNegocioGuiaCompletoRoute
+  '/blog/llms-txt-funciona': typeof BlogLlmsTxtFuncionaRoute
+  '/blog/migracao-site-sem-perder-seo': typeof BlogMigracaoSiteSemPerderSeoRoute
+  '/blog/o-que-consultoria-seo-deve-entregar': typeof BlogOQueConsultoriaSeoDeveEntregarRoute
+  '/blog/o-que-e-search-intelligence': typeof BlogOQueESearchIntelligenceRoute
+  '/blog/protocolo-benchmark-search-ai': typeof BlogProtocoloBenchmarkSearchAiRoute
+  '/blog/quanto-custa-consultoria-seo-geo-ia': typeof BlogQuantoCustaConsultoriaSeoGeoIaRoute
+  '/blog/queda-trafego-depois-redesign': typeof BlogQuedaTrafegoDepoisRedesignRoute
+  '/blog/schema-ajuda-aparecer-no-chatgpt': typeof BlogSchemaAjudaAparecerNoChatgptRoute
+  '/blog/seo-vs-geo-vs-aeo': typeof BlogSeoVsGeoVsAeoRoute
+  '/blog/site-indexado-mas-ausente-em-search-ai': typeof BlogSiteIndexadoMasAusenteEmSearchAiRoute
+  '/blog/site-indexado-sem-impressoes': typeof BlogSiteIndexadoSemImpressoesRoute
+  '/blog/trafego-organico-estagnado-proxima-oportunidade': typeof BlogTrafegoOrganicoEstagnadoProximaOportunidadeRoute
+  '/case-study/auditseo-search-intelligence': typeof CaseStudyAuditseoSearchIntelligenceRoute
+  '/guias/geo-readiness': typeof GuiasGeoReadinessRoute
+  '/guias/narrativa-semantica': typeof GuiasNarrativaSemanticaRoute
+  '/guias/search-intelligence': typeof GuiasSearchIntelligenceRoute
+  '/proposta/dr-felipe-barao': typeof PropostaDrFelipeBaraoRoute
+  '/propostas/dr-felipe-barao': typeof PropostasDrFelipeBaraoRoute
   '/solucoes/autoridade-de-entidade': typeof SolucoesAutoridadeDeEntidadeRoute
   '/solucoes/conteudo-por-intencao': typeof SolucoesConteudoPorIntencaoRoute
   '/solucoes/evolucao-organica': typeof SolucoesEvolucaoOrganicaRoute
@@ -95,11 +581,74 @@ export interface FileRoutesByFullPath {
   '/solucoes/projetos-comecando-do-zero': typeof SolucoesProjetosComecandoDoZeroRoute
   '/solucoes/recuperacao-organica': typeof SolucoesRecuperacaoOrganicaRoute
   '/solucoes/site-sem-tracao': typeof SolucoesSiteSemTracaoRoute
+  '/guias/': typeof GuiasIndexRoute
+  '/solucoes/': typeof SolucoesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/auditoria-seo': typeof AuditoriaSeoRoute
+  '/blog': typeof BlogRoute
+  '/consultoria': typeof ConsultoriaRoute
+  '/consultoria-seo': typeof ConsultoriaSeoRoute
+  '/diagnostico': typeof DiagnosticoRoute
+  '/estudos-busca-ia': typeof EstudosBuscaIaRoute
+  '/geo-ia': typeof GeoIaRoute
+  '/metodo-signal': typeof MetodoSignalRoute
+  '/obrigado': typeof ObrigadoRoute
+  '/para-agencias': typeof ParaAgenciasRoute
+  '/parceria': typeof ParceriaRoute
+  '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/seo-para-agencias': typeof SeoParaAgenciasRoute
+  '/seo-sao-paulo': typeof SeoSaoPauloRoute
+  '/sidney-santos': typeof SidneySantosRoute
+  '/sobre': typeof SobreRoute
+  '/termos-de-uso': typeof TermosDeUsoRoute
+  '/white-label': typeof WhiteLabelRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
+  '/api/leads': typeof ApiLeadsRoute
+  '/autor/sidney-santos': typeof AutorSidneySantosRoute
+  '/blog/agencia-seo-consultoria-ou-time-interno': typeof BlogAgenciaSeoConsultoriaOuTimeInternoRoute
+  '/blog/agencia-seo-sao-paulo-como-escolher': typeof BlogAgenciaSeoSaoPauloComoEscolherRoute
+  '/blog/auditoria-seo-aplicada-auditseo': typeof BlogAuditoriaSeoAplicadaAuditseoRoute
+  '/blog/auditoria-seo-o-que-deve-conter': typeof BlogAuditoriaSeoOQueDeveConterRoute
+  '/blog/autoridade-de-entidade-o-que-e': typeof BlogAutoridadeDeEntidadeOQueERoute
+  '/blog/chatgpt-nao-cita-meu-site': typeof BlogChatgptNaoCitaMeuSiteRoute
+  '/blog/checklist-seo-antes-lancar-site': typeof BlogChecklistSeoAntesLancarSiteRoute
+  '/blog/como-aparecer-no-chatgpt': typeof BlogComoAparecerNoChatgptRoute
+  '/blog/como-auditar-crawlers-de-ia': typeof BlogComoAuditarCrawlersDeIaRoute
+  '/blog/como-criar-conteudo-citavel': typeof BlogComoCriarConteudoCitavelRoute
+  '/blog/como-escolher-agencia-seo': typeof BlogComoEscolherAgenciaSeoRoute
+  '/blog/como-escolher-consultoria-seo': typeof BlogComoEscolherConsultoriaSeoRoute
+  '/blog/como-estruturar-entidade-empresarial': typeof BlogComoEstruturarEntidadeEmpresarialRoute
+  '/blog/como-ias-encontram-e-citam-fontes': typeof BlogComoIasEncontramECitamFontesRoute
+  '/blog/como-medir-se-geo-esta-funcionando': typeof BlogComoMedirSeGeoEstaFuncionandoRoute
+  '/blog/como-medir-visibilidade-em-ia': typeof BlogComoMedirVisibilidadeEmIaRoute
+  '/blog/como-mercado-brasileiro-vende-geo-search-ai': typeof BlogComoMercadoBrasileiroVendeGeoSearchAiRoute
+  '/blog/como-ser-recomendado-pelo-chatgpt-como-fornecedor': typeof BlogComoSerRecomendadoPeloChatgptComoFornecedorRoute
+  '/blog/conteudo-sem-trafego-atualizar-consolidar-remover': typeof BlogConteudoSemTrafegoAtualizarConsolidarRemoverRoute
+  '/blog/core-web-vitals-guia': typeof BlogCoreWebVitalsGuiaRoute
+  '/blog/framework-crawl-index-retrieve-understand-trust-cite': typeof BlogFrameworkCrawlIndexRetrieveUnderstandTrustCiteRoute
+  '/blog/geo-o-que-e-o-que-nao-garante': typeof BlogGeoOQueEOQueNaoGaranteRoute
+  '/blog/google-meu-negocio-guia-completo': typeof BlogGoogleMeuNegocioGuiaCompletoRoute
+  '/blog/llms-txt-funciona': typeof BlogLlmsTxtFuncionaRoute
+  '/blog/migracao-site-sem-perder-seo': typeof BlogMigracaoSiteSemPerderSeoRoute
+  '/blog/o-que-consultoria-seo-deve-entregar': typeof BlogOQueConsultoriaSeoDeveEntregarRoute
+  '/blog/o-que-e-search-intelligence': typeof BlogOQueESearchIntelligenceRoute
+  '/blog/protocolo-benchmark-search-ai': typeof BlogProtocoloBenchmarkSearchAiRoute
+  '/blog/quanto-custa-consultoria-seo-geo-ia': typeof BlogQuantoCustaConsultoriaSeoGeoIaRoute
+  '/blog/queda-trafego-depois-redesign': typeof BlogQuedaTrafegoDepoisRedesignRoute
+  '/blog/schema-ajuda-aparecer-no-chatgpt': typeof BlogSchemaAjudaAparecerNoChatgptRoute
+  '/blog/seo-vs-geo-vs-aeo': typeof BlogSeoVsGeoVsAeoRoute
+  '/blog/site-indexado-mas-ausente-em-search-ai': typeof BlogSiteIndexadoMasAusenteEmSearchAiRoute
+  '/blog/site-indexado-sem-impressoes': typeof BlogSiteIndexadoSemImpressoesRoute
+  '/blog/trafego-organico-estagnado-proxima-oportunidade': typeof BlogTrafegoOrganicoEstagnadoProximaOportunidadeRoute
+  '/case-study/auditseo-search-intelligence': typeof CaseStudyAuditseoSearchIntelligenceRoute
+  '/guias/geo-readiness': typeof GuiasGeoReadinessRoute
+  '/guias/narrativa-semantica': typeof GuiasNarrativaSemanticaRoute
+  '/guias/search-intelligence': typeof GuiasSearchIntelligenceRoute
+  '/proposta/dr-felipe-barao': typeof PropostaDrFelipeBaraoRoute
+  '/propostas/dr-felipe-barao': typeof PropostasDrFelipeBaraoRoute
   '/solucoes/autoridade-de-entidade': typeof SolucoesAutoridadeDeEntidadeRoute
   '/solucoes/conteudo-por-intencao': typeof SolucoesConteudoPorIntencaoRoute
   '/solucoes/evolucao-organica': typeof SolucoesEvolucaoOrganicaRoute
@@ -108,12 +657,77 @@ export interface FileRoutesByTo {
   '/solucoes/projetos-comecando-do-zero': typeof SolucoesProjetosComecandoDoZeroRoute
   '/solucoes/recuperacao-organica': typeof SolucoesRecuperacaoOrganicaRoute
   '/solucoes/site-sem-tracao': typeof SolucoesSiteSemTracaoRoute
+  '/guias': typeof GuiasIndexRoute
+  '/solucoes': typeof SolucoesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
+  '/auditoria-seo': typeof AuditoriaSeoRoute
+  '/blog': typeof BlogRoute
+  '/consultoria': typeof ConsultoriaRoute
+  '/consultoria-seo': typeof ConsultoriaSeoRoute
+  '/diagnostico': typeof DiagnosticoRoute
+  '/estudos-busca-ia': typeof EstudosBuscaIaRoute
+  '/geo-ia': typeof GeoIaRoute
+  '/guias': typeof GuiasRouteWithChildren
+  '/metodo-signal': typeof MetodoSignalRoute
+  '/obrigado': typeof ObrigadoRoute
+  '/para-agencias': typeof ParaAgenciasRoute
+  '/parceria': typeof ParceriaRoute
+  '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/seo-para-agencias': typeof SeoParaAgenciasRoute
+  '/seo-sao-paulo': typeof SeoSaoPauloRoute
+  '/sidney-santos': typeof SidneySantosRoute
+  '/sobre': typeof SobreRoute
+  '/solucoes': typeof SolucoesRouteWithChildren
+  '/termos-de-uso': typeof TermosDeUsoRoute
+  '/white-label': typeof WhiteLabelRoute
   '/api/diagnose': typeof ApiDiagnoseRoute
+  '/api/leads': typeof ApiLeadsRoute
+  '/autor/sidney-santos': typeof AutorSidneySantosRoute
+  '/blog_/agencia-seo-consultoria-ou-time-interno': typeof BlogAgenciaSeoConsultoriaOuTimeInternoRoute
+  '/blog_/agencia-seo-sao-paulo-como-escolher': typeof BlogAgenciaSeoSaoPauloComoEscolherRoute
+  '/blog_/auditoria-seo-aplicada-auditseo': typeof BlogAuditoriaSeoAplicadaAuditseoRoute
+  '/blog_/auditoria-seo-o-que-deve-conter': typeof BlogAuditoriaSeoOQueDeveConterRoute
+  '/blog_/autoridade-de-entidade-o-que-e': typeof BlogAutoridadeDeEntidadeOQueERoute
+  '/blog_/chatgpt-nao-cita-meu-site': typeof BlogChatgptNaoCitaMeuSiteRoute
+  '/blog_/checklist-seo-antes-lancar-site': typeof BlogChecklistSeoAntesLancarSiteRoute
+  '/blog_/como-aparecer-no-chatgpt': typeof BlogComoAparecerNoChatgptRoute
+  '/blog_/como-auditar-crawlers-de-ia': typeof BlogComoAuditarCrawlersDeIaRoute
+  '/blog_/como-criar-conteudo-citavel': typeof BlogComoCriarConteudoCitavelRoute
+  '/blog_/como-escolher-agencia-seo': typeof BlogComoEscolherAgenciaSeoRoute
+  '/blog_/como-escolher-consultoria-seo': typeof BlogComoEscolherConsultoriaSeoRoute
+  '/blog_/como-estruturar-entidade-empresarial': typeof BlogComoEstruturarEntidadeEmpresarialRoute
+  '/blog_/como-ias-encontram-e-citam-fontes': typeof BlogComoIasEncontramECitamFontesRoute
+  '/blog_/como-medir-se-geo-esta-funcionando': typeof BlogComoMedirSeGeoEstaFuncionandoRoute
+  '/blog_/como-medir-visibilidade-em-ia': typeof BlogComoMedirVisibilidadeEmIaRoute
+  '/blog_/como-mercado-brasileiro-vende-geo-search-ai': typeof BlogComoMercadoBrasileiroVendeGeoSearchAiRoute
+  '/blog_/como-ser-recomendado-pelo-chatgpt-como-fornecedor': typeof BlogComoSerRecomendadoPeloChatgptComoFornecedorRoute
+  '/blog_/conteudo-sem-trafego-atualizar-consolidar-remover': typeof BlogConteudoSemTrafegoAtualizarConsolidarRemoverRoute
+  '/blog_/core-web-vitals-guia': typeof BlogCoreWebVitalsGuiaRoute
+  '/blog_/framework-crawl-index-retrieve-understand-trust-cite': typeof BlogFrameworkCrawlIndexRetrieveUnderstandTrustCiteRoute
+  '/blog_/geo-o-que-e-o-que-nao-garante': typeof BlogGeoOQueEOQueNaoGaranteRoute
+  '/blog_/google-meu-negocio-guia-completo': typeof BlogGoogleMeuNegocioGuiaCompletoRoute
+  '/blog_/llms-txt-funciona': typeof BlogLlmsTxtFuncionaRoute
+  '/blog_/migracao-site-sem-perder-seo': typeof BlogMigracaoSiteSemPerderSeoRoute
+  '/blog_/o-que-consultoria-seo-deve-entregar': typeof BlogOQueConsultoriaSeoDeveEntregarRoute
+  '/blog_/o-que-e-search-intelligence': typeof BlogOQueESearchIntelligenceRoute
+  '/blog_/protocolo-benchmark-search-ai': typeof BlogProtocoloBenchmarkSearchAiRoute
+  '/blog_/quanto-custa-consultoria-seo-geo-ia': typeof BlogQuantoCustaConsultoriaSeoGeoIaRoute
+  '/blog_/queda-trafego-depois-redesign': typeof BlogQuedaTrafegoDepoisRedesignRoute
+  '/blog_/schema-ajuda-aparecer-no-chatgpt': typeof BlogSchemaAjudaAparecerNoChatgptRoute
+  '/blog_/seo-vs-geo-vs-aeo': typeof BlogSeoVsGeoVsAeoRoute
+  '/blog_/site-indexado-mas-ausente-em-search-ai': typeof BlogSiteIndexadoMasAusenteEmSearchAiRoute
+  '/blog_/site-indexado-sem-impressoes': typeof BlogSiteIndexadoSemImpressoesRoute
+  '/blog_/trafego-organico-estagnado-proxima-oportunidade': typeof BlogTrafegoOrganicoEstagnadoProximaOportunidadeRoute
+  '/case-study/auditseo-search-intelligence': typeof CaseStudyAuditseoSearchIntelligenceRoute
+  '/guias/geo-readiness': typeof GuiasGeoReadinessRoute
+  '/guias/narrativa-semantica': typeof GuiasNarrativaSemanticaRoute
+  '/guias/search-intelligence': typeof GuiasSearchIntelligenceRoute
+  '/proposta/dr-felipe-barao': typeof PropostaDrFelipeBaraoRoute
+  '/propostas/dr-felipe-barao': typeof PropostasDrFelipeBaraoRoute
   '/solucoes/autoridade-de-entidade': typeof SolucoesAutoridadeDeEntidadeRoute
   '/solucoes/conteudo-por-intencao': typeof SolucoesConteudoPorIntencaoRoute
   '/solucoes/evolucao-organica': typeof SolucoesEvolucaoOrganicaRoute
@@ -122,13 +736,78 @@ export interface FileRoutesById {
   '/solucoes/projetos-comecando-do-zero': typeof SolucoesProjetosComecandoDoZeroRoute
   '/solucoes/recuperacao-organica': typeof SolucoesRecuperacaoOrganicaRoute
   '/solucoes/site-sem-tracao': typeof SolucoesSiteSemTracaoRoute
+  '/guias/': typeof GuiasIndexRoute
+  '/solucoes/': typeof SolucoesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/$'
+    | '/auditoria-seo'
+    | '/blog'
+    | '/consultoria'
+    | '/consultoria-seo'
+    | '/diagnostico'
+    | '/estudos-busca-ia'
+    | '/geo-ia'
+    | '/guias'
+    | '/metodo-signal'
+    | '/obrigado'
+    | '/para-agencias'
+    | '/parceria'
+    | '/politica-de-privacidade'
+    | '/seo-para-agencias'
+    | '/seo-sao-paulo'
+    | '/sidney-santos'
+    | '/sobre'
+    | '/solucoes'
+    | '/termos-de-uso'
+    | '/white-label'
     | '/api/diagnose'
+    | '/api/leads'
+    | '/autor/sidney-santos'
+    | '/blog/agencia-seo-consultoria-ou-time-interno'
+    | '/blog/agencia-seo-sao-paulo-como-escolher'
+    | '/blog/auditoria-seo-aplicada-auditseo'
+    | '/blog/auditoria-seo-o-que-deve-conter'
+    | '/blog/autoridade-de-entidade-o-que-e'
+    | '/blog/chatgpt-nao-cita-meu-site'
+    | '/blog/checklist-seo-antes-lancar-site'
+    | '/blog/como-aparecer-no-chatgpt'
+    | '/blog/como-auditar-crawlers-de-ia'
+    | '/blog/como-criar-conteudo-citavel'
+    | '/blog/como-escolher-agencia-seo'
+    | '/blog/como-escolher-consultoria-seo'
+    | '/blog/como-estruturar-entidade-empresarial'
+    | '/blog/como-ias-encontram-e-citam-fontes'
+    | '/blog/como-medir-se-geo-esta-funcionando'
+    | '/blog/como-medir-visibilidade-em-ia'
+    | '/blog/como-mercado-brasileiro-vende-geo-search-ai'
+    | '/blog/como-ser-recomendado-pelo-chatgpt-como-fornecedor'
+    | '/blog/conteudo-sem-trafego-atualizar-consolidar-remover'
+    | '/blog/core-web-vitals-guia'
+    | '/blog/framework-crawl-index-retrieve-understand-trust-cite'
+    | '/blog/geo-o-que-e-o-que-nao-garante'
+    | '/blog/google-meu-negocio-guia-completo'
+    | '/blog/llms-txt-funciona'
+    | '/blog/migracao-site-sem-perder-seo'
+    | '/blog/o-que-consultoria-seo-deve-entregar'
+    | '/blog/o-que-e-search-intelligence'
+    | '/blog/protocolo-benchmark-search-ai'
+    | '/blog/quanto-custa-consultoria-seo-geo-ia'
+    | '/blog/queda-trafego-depois-redesign'
+    | '/blog/schema-ajuda-aparecer-no-chatgpt'
+    | '/blog/seo-vs-geo-vs-aeo'
+    | '/blog/site-indexado-mas-ausente-em-search-ai'
+    | '/blog/site-indexado-sem-impressoes'
+    | '/blog/trafego-organico-estagnado-proxima-oportunidade'
+    | '/case-study/auditseo-search-intelligence'
+    | '/guias/geo-readiness'
+    | '/guias/narrativa-semantica'
+    | '/guias/search-intelligence'
+    | '/proposta/dr-felipe-barao'
+    | '/propostas/dr-felipe-barao'
     | '/solucoes/autoridade-de-entidade'
     | '/solucoes/conteudo-por-intencao'
     | '/solucoes/evolucao-organica'
@@ -137,11 +816,74 @@ export interface FileRouteTypes {
     | '/solucoes/projetos-comecando-do-zero'
     | '/solucoes/recuperacao-organica'
     | '/solucoes/site-sem-tracao'
+    | '/guias/'
+    | '/solucoes/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/$'
+    | '/auditoria-seo'
+    | '/blog'
+    | '/consultoria'
+    | '/consultoria-seo'
+    | '/diagnostico'
+    | '/estudos-busca-ia'
+    | '/geo-ia'
+    | '/metodo-signal'
+    | '/obrigado'
+    | '/para-agencias'
+    | '/parceria'
+    | '/politica-de-privacidade'
+    | '/seo-para-agencias'
+    | '/seo-sao-paulo'
+    | '/sidney-santos'
+    | '/sobre'
+    | '/termos-de-uso'
+    | '/white-label'
     | '/api/diagnose'
+    | '/api/leads'
+    | '/autor/sidney-santos'
+    | '/blog/agencia-seo-consultoria-ou-time-interno'
+    | '/blog/agencia-seo-sao-paulo-como-escolher'
+    | '/blog/auditoria-seo-aplicada-auditseo'
+    | '/blog/auditoria-seo-o-que-deve-conter'
+    | '/blog/autoridade-de-entidade-o-que-e'
+    | '/blog/chatgpt-nao-cita-meu-site'
+    | '/blog/checklist-seo-antes-lancar-site'
+    | '/blog/como-aparecer-no-chatgpt'
+    | '/blog/como-auditar-crawlers-de-ia'
+    | '/blog/como-criar-conteudo-citavel'
+    | '/blog/como-escolher-agencia-seo'
+    | '/blog/como-escolher-consultoria-seo'
+    | '/blog/como-estruturar-entidade-empresarial'
+    | '/blog/como-ias-encontram-e-citam-fontes'
+    | '/blog/como-medir-se-geo-esta-funcionando'
+    | '/blog/como-medir-visibilidade-em-ia'
+    | '/blog/como-mercado-brasileiro-vende-geo-search-ai'
+    | '/blog/como-ser-recomendado-pelo-chatgpt-como-fornecedor'
+    | '/blog/conteudo-sem-trafego-atualizar-consolidar-remover'
+    | '/blog/core-web-vitals-guia'
+    | '/blog/framework-crawl-index-retrieve-understand-trust-cite'
+    | '/blog/geo-o-que-e-o-que-nao-garante'
+    | '/blog/google-meu-negocio-guia-completo'
+    | '/blog/llms-txt-funciona'
+    | '/blog/migracao-site-sem-perder-seo'
+    | '/blog/o-que-consultoria-seo-deve-entregar'
+    | '/blog/o-que-e-search-intelligence'
+    | '/blog/protocolo-benchmark-search-ai'
+    | '/blog/quanto-custa-consultoria-seo-geo-ia'
+    | '/blog/queda-trafego-depois-redesign'
+    | '/blog/schema-ajuda-aparecer-no-chatgpt'
+    | '/blog/seo-vs-geo-vs-aeo'
+    | '/blog/site-indexado-mas-ausente-em-search-ai'
+    | '/blog/site-indexado-sem-impressoes'
+    | '/blog/trafego-organico-estagnado-proxima-oportunidade'
+    | '/case-study/auditseo-search-intelligence'
+    | '/guias/geo-readiness'
+    | '/guias/narrativa-semantica'
+    | '/guias/search-intelligence'
+    | '/proposta/dr-felipe-barao'
+    | '/propostas/dr-felipe-barao'
     | '/solucoes/autoridade-de-entidade'
     | '/solucoes/conteudo-por-intencao'
     | '/solucoes/evolucao-organica'
@@ -150,11 +892,76 @@ export interface FileRouteTypes {
     | '/solucoes/projetos-comecando-do-zero'
     | '/solucoes/recuperacao-organica'
     | '/solucoes/site-sem-tracao'
+    | '/guias'
+    | '/solucoes'
   id:
     | '__root__'
     | '/'
     | '/$'
+    | '/auditoria-seo'
+    | '/blog'
+    | '/consultoria'
+    | '/consultoria-seo'
+    | '/diagnostico'
+    | '/estudos-busca-ia'
+    | '/geo-ia'
+    | '/guias'
+    | '/metodo-signal'
+    | '/obrigado'
+    | '/para-agencias'
+    | '/parceria'
+    | '/politica-de-privacidade'
+    | '/seo-para-agencias'
+    | '/seo-sao-paulo'
+    | '/sidney-santos'
+    | '/sobre'
+    | '/solucoes'
+    | '/termos-de-uso'
+    | '/white-label'
     | '/api/diagnose'
+    | '/api/leads'
+    | '/autor/sidney-santos'
+    | '/blog_/agencia-seo-consultoria-ou-time-interno'
+    | '/blog_/agencia-seo-sao-paulo-como-escolher'
+    | '/blog_/auditoria-seo-aplicada-auditseo'
+    | '/blog_/auditoria-seo-o-que-deve-conter'
+    | '/blog_/autoridade-de-entidade-o-que-e'
+    | '/blog_/chatgpt-nao-cita-meu-site'
+    | '/blog_/checklist-seo-antes-lancar-site'
+    | '/blog_/como-aparecer-no-chatgpt'
+    | '/blog_/como-auditar-crawlers-de-ia'
+    | '/blog_/como-criar-conteudo-citavel'
+    | '/blog_/como-escolher-agencia-seo'
+    | '/blog_/como-escolher-consultoria-seo'
+    | '/blog_/como-estruturar-entidade-empresarial'
+    | '/blog_/como-ias-encontram-e-citam-fontes'
+    | '/blog_/como-medir-se-geo-esta-funcionando'
+    | '/blog_/como-medir-visibilidade-em-ia'
+    | '/blog_/como-mercado-brasileiro-vende-geo-search-ai'
+    | '/blog_/como-ser-recomendado-pelo-chatgpt-como-fornecedor'
+    | '/blog_/conteudo-sem-trafego-atualizar-consolidar-remover'
+    | '/blog_/core-web-vitals-guia'
+    | '/blog_/framework-crawl-index-retrieve-understand-trust-cite'
+    | '/blog_/geo-o-que-e-o-que-nao-garante'
+    | '/blog_/google-meu-negocio-guia-completo'
+    | '/blog_/llms-txt-funciona'
+    | '/blog_/migracao-site-sem-perder-seo'
+    | '/blog_/o-que-consultoria-seo-deve-entregar'
+    | '/blog_/o-que-e-search-intelligence'
+    | '/blog_/protocolo-benchmark-search-ai'
+    | '/blog_/quanto-custa-consultoria-seo-geo-ia'
+    | '/blog_/queda-trafego-depois-redesign'
+    | '/blog_/schema-ajuda-aparecer-no-chatgpt'
+    | '/blog_/seo-vs-geo-vs-aeo'
+    | '/blog_/site-indexado-mas-ausente-em-search-ai'
+    | '/blog_/site-indexado-sem-impressoes'
+    | '/blog_/trafego-organico-estagnado-proxima-oportunidade'
+    | '/case-study/auditseo-search-intelligence'
+    | '/guias/geo-readiness'
+    | '/guias/narrativa-semantica'
+    | '/guias/search-intelligence'
+    | '/proposta/dr-felipe-barao'
+    | '/propostas/dr-felipe-barao'
     | '/solucoes/autoridade-de-entidade'
     | '/solucoes/conteudo-por-intencao'
     | '/solucoes/evolucao-organica'
@@ -163,20 +970,74 @@ export interface FileRouteTypes {
     | '/solucoes/projetos-comecando-do-zero'
     | '/solucoes/recuperacao-organica'
     | '/solucoes/site-sem-tracao'
+    | '/guias/'
+    | '/solucoes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
+  AuditoriaSeoRoute: typeof AuditoriaSeoRoute
+  BlogRoute: typeof BlogRoute
+  ConsultoriaRoute: typeof ConsultoriaRoute
+  ConsultoriaSeoRoute: typeof ConsultoriaSeoRoute
+  DiagnosticoRoute: typeof DiagnosticoRoute
+  EstudosBuscaIaRoute: typeof EstudosBuscaIaRoute
+  GeoIaRoute: typeof GeoIaRoute
+  GuiasRoute: typeof GuiasRouteWithChildren
+  MetodoSignalRoute: typeof MetodoSignalRoute
+  ObrigadoRoute: typeof ObrigadoRoute
+  ParaAgenciasRoute: typeof ParaAgenciasRoute
+  ParceriaRoute: typeof ParceriaRoute
+  PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
+  SeoParaAgenciasRoute: typeof SeoParaAgenciasRoute
+  SeoSaoPauloRoute: typeof SeoSaoPauloRoute
+  SidneySantosRoute: typeof SidneySantosRoute
+  SobreRoute: typeof SobreRoute
+  SolucoesRoute: typeof SolucoesRouteWithChildren
+  TermosDeUsoRoute: typeof TermosDeUsoRoute
+  WhiteLabelRoute: typeof WhiteLabelRoute
   ApiDiagnoseRoute: typeof ApiDiagnoseRoute
-  SolucoesAutoridadeDeEntidadeRoute: typeof SolucoesAutoridadeDeEntidadeRoute
-  SolucoesConteudoPorIntencaoRoute: typeof SolucoesConteudoPorIntencaoRoute
-  SolucoesEvolucaoOrganicaRoute: typeof SolucoesEvolucaoOrganicaRoute
-  SolucoesGeoIaReadinessRoute: typeof SolucoesGeoIaReadinessRoute
-  SolucoesMigracaoRiscoSeoRoute: typeof SolucoesMigracaoRiscoSeoRoute
-  SolucoesProjetosComecandoDoZeroRoute: typeof SolucoesProjetosComecandoDoZeroRoute
-  SolucoesRecuperacaoOrganicaRoute: typeof SolucoesRecuperacaoOrganicaRoute
-  SolucoesSiteSemTracaoRoute: typeof SolucoesSiteSemTracaoRoute
+  ApiLeadsRoute: typeof ApiLeadsRoute
+  AutorSidneySantosRoute: typeof AutorSidneySantosRoute
+  BlogAgenciaSeoConsultoriaOuTimeInternoRoute: typeof BlogAgenciaSeoConsultoriaOuTimeInternoRoute
+  BlogAgenciaSeoSaoPauloComoEscolherRoute: typeof BlogAgenciaSeoSaoPauloComoEscolherRoute
+  BlogAuditoriaSeoAplicadaAuditseoRoute: typeof BlogAuditoriaSeoAplicadaAuditseoRoute
+  BlogAuditoriaSeoOQueDeveConterRoute: typeof BlogAuditoriaSeoOQueDeveConterRoute
+  BlogAutoridadeDeEntidadeOQueERoute: typeof BlogAutoridadeDeEntidadeOQueERoute
+  BlogChatgptNaoCitaMeuSiteRoute: typeof BlogChatgptNaoCitaMeuSiteRoute
+  BlogChecklistSeoAntesLancarSiteRoute: typeof BlogChecklistSeoAntesLancarSiteRoute
+  BlogComoAparecerNoChatgptRoute: typeof BlogComoAparecerNoChatgptRoute
+  BlogComoAuditarCrawlersDeIaRoute: typeof BlogComoAuditarCrawlersDeIaRoute
+  BlogComoCriarConteudoCitavelRoute: typeof BlogComoCriarConteudoCitavelRoute
+  BlogComoEscolherAgenciaSeoRoute: typeof BlogComoEscolherAgenciaSeoRoute
+  BlogComoEscolherConsultoriaSeoRoute: typeof BlogComoEscolherConsultoriaSeoRoute
+  BlogComoEstruturarEntidadeEmpresarialRoute: typeof BlogComoEstruturarEntidadeEmpresarialRoute
+  BlogComoIasEncontramECitamFontesRoute: typeof BlogComoIasEncontramECitamFontesRoute
+  BlogComoMedirSeGeoEstaFuncionandoRoute: typeof BlogComoMedirSeGeoEstaFuncionandoRoute
+  BlogComoMedirVisibilidadeEmIaRoute: typeof BlogComoMedirVisibilidadeEmIaRoute
+  BlogComoMercadoBrasileiroVendeGeoSearchAiRoute: typeof BlogComoMercadoBrasileiroVendeGeoSearchAiRoute
+  BlogComoSerRecomendadoPeloChatgptComoFornecedorRoute: typeof BlogComoSerRecomendadoPeloChatgptComoFornecedorRoute
+  BlogConteudoSemTrafegoAtualizarConsolidarRemoverRoute: typeof BlogConteudoSemTrafegoAtualizarConsolidarRemoverRoute
+  BlogCoreWebVitalsGuiaRoute: typeof BlogCoreWebVitalsGuiaRoute
+  BlogFrameworkCrawlIndexRetrieveUnderstandTrustCiteRoute: typeof BlogFrameworkCrawlIndexRetrieveUnderstandTrustCiteRoute
+  BlogGeoOQueEOQueNaoGaranteRoute: typeof BlogGeoOQueEOQueNaoGaranteRoute
+  BlogGoogleMeuNegocioGuiaCompletoRoute: typeof BlogGoogleMeuNegocioGuiaCompletoRoute
+  BlogLlmsTxtFuncionaRoute: typeof BlogLlmsTxtFuncionaRoute
+  BlogMigracaoSiteSemPerderSeoRoute: typeof BlogMigracaoSiteSemPerderSeoRoute
+  BlogOQueConsultoriaSeoDeveEntregarRoute: typeof BlogOQueConsultoriaSeoDeveEntregarRoute
+  BlogOQueESearchIntelligenceRoute: typeof BlogOQueESearchIntelligenceRoute
+  BlogProtocoloBenchmarkSearchAiRoute: typeof BlogProtocoloBenchmarkSearchAiRoute
+  BlogQuantoCustaConsultoriaSeoGeoIaRoute: typeof BlogQuantoCustaConsultoriaSeoGeoIaRoute
+  BlogQuedaTrafegoDepoisRedesignRoute: typeof BlogQuedaTrafegoDepoisRedesignRoute
+  BlogSchemaAjudaAparecerNoChatgptRoute: typeof BlogSchemaAjudaAparecerNoChatgptRoute
+  BlogSeoVsGeoVsAeoRoute: typeof BlogSeoVsGeoVsAeoRoute
+  BlogSiteIndexadoMasAusenteEmSearchAiRoute: typeof BlogSiteIndexadoMasAusenteEmSearchAiRoute
+  BlogSiteIndexadoSemImpressoesRoute: typeof BlogSiteIndexadoSemImpressoesRoute
+  BlogTrafegoOrganicoEstagnadoProximaOportunidadeRoute: typeof BlogTrafegoOrganicoEstagnadoProximaOportunidadeRoute
+  CaseStudyAuditseoSearchIntelligenceRoute: typeof CaseStudyAuditseoSearchIntelligenceRoute
+  PropostaDrFelipeBaraoRoute: typeof PropostaDrFelipeBaraoRoute
+  PropostasDrFelipeBaraoRoute: typeof PropostasDrFelipeBaraoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -195,6 +1056,146 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auditoria-seo': {
+      id: '/auditoria-seo'
+      path: '/auditoria-seo'
+      fullPath: '/auditoria-seo'
+      preLoaderRoute: typeof AuditoriaSeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consultoria': {
+      id: '/consultoria'
+      path: '/consultoria'
+      fullPath: '/consultoria'
+      preLoaderRoute: typeof ConsultoriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consultoria-seo': {
+      id: '/consultoria-seo'
+      path: '/consultoria-seo'
+      fullPath: '/consultoria-seo'
+      preLoaderRoute: typeof ConsultoriaSeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diagnostico': {
+      id: '/diagnostico'
+      path: '/diagnostico'
+      fullPath: '/diagnostico'
+      preLoaderRoute: typeof DiagnosticoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estudos-busca-ia': {
+      id: '/estudos-busca-ia'
+      path: '/estudos-busca-ia'
+      fullPath: '/estudos-busca-ia'
+      preLoaderRoute: typeof EstudosBuscaIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geo-ia': {
+      id: '/geo-ia'
+      path: '/geo-ia'
+      fullPath: '/geo-ia'
+      preLoaderRoute: typeof GeoIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guias': {
+      id: '/guias'
+      path: '/guias'
+      fullPath: '/guias'
+      preLoaderRoute: typeof GuiasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/metodo-signal': {
+      id: '/metodo-signal'
+      path: '/metodo-signal'
+      fullPath: '/metodo-signal'
+      preLoaderRoute: typeof MetodoSignalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obrigado': {
+      id: '/obrigado'
+      path: '/obrigado'
+      fullPath: '/obrigado'
+      preLoaderRoute: typeof ObrigadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/para-agencias': {
+      id: '/para-agencias'
+      path: '/para-agencias'
+      fullPath: '/para-agencias'
+      preLoaderRoute: typeof ParaAgenciasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parceria': {
+      id: '/parceria'
+      path: '/parceria'
+      fullPath: '/parceria'
+      preLoaderRoute: typeof ParceriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica-de-privacidade': {
+      id: '/politica-de-privacidade'
+      path: '/politica-de-privacidade'
+      fullPath: '/politica-de-privacidade'
+      preLoaderRoute: typeof PoliticaDePrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo-para-agencias': {
+      id: '/seo-para-agencias'
+      path: '/seo-para-agencias'
+      fullPath: '/seo-para-agencias'
+      preLoaderRoute: typeof SeoParaAgenciasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seo-sao-paulo': {
+      id: '/seo-sao-paulo'
+      path: '/seo-sao-paulo'
+      fullPath: '/seo-sao-paulo'
+      preLoaderRoute: typeof SeoSaoPauloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sidney-santos': {
+      id: '/sidney-santos'
+      path: '/sidney-santos'
+      fullPath: '/sidney-santos'
+      preLoaderRoute: typeof SidneySantosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solucoes': {
+      id: '/solucoes'
+      path: '/solucoes'
+      fullPath: '/solucoes'
+      preLoaderRoute: typeof SolucoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termos-de-uso': {
+      id: '/termos-de-uso'
+      path: '/termos-de-uso'
+      fullPath: '/termos-de-uso'
+      preLoaderRoute: typeof TermosDeUsoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/white-label': {
+      id: '/white-label'
+      path: '/white-label'
+      fullPath: '/white-label'
+      preLoaderRoute: typeof WhiteLabelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/diagnose': {
       id: '/api/diagnose'
       path: '/api/diagnose'
@@ -202,69 +1203,409 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDiagnoseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/leads': {
+      id: '/api/leads'
+      path: '/api/leads'
+      fullPath: '/api/leads'
+      preLoaderRoute: typeof ApiLeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/autor/sidney-santos': {
+      id: '/autor/sidney-santos'
+      path: '/autor/sidney-santos'
+      fullPath: '/autor/sidney-santos'
+      preLoaderRoute: typeof AutorSidneySantosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/agencia-seo-consultoria-ou-time-interno': {
+      id: '/blog_/agencia-seo-consultoria-ou-time-interno'
+      path: '/blog/agencia-seo-consultoria-ou-time-interno'
+      fullPath: '/blog/agencia-seo-consultoria-ou-time-interno'
+      preLoaderRoute: typeof BlogAgenciaSeoConsultoriaOuTimeInternoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/agencia-seo-sao-paulo-como-escolher': {
+      id: '/blog_/agencia-seo-sao-paulo-como-escolher'
+      path: '/blog/agencia-seo-sao-paulo-como-escolher'
+      fullPath: '/blog/agencia-seo-sao-paulo-como-escolher'
+      preLoaderRoute: typeof BlogAgenciaSeoSaoPauloComoEscolherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/auditoria-seo-aplicada-auditseo': {
+      id: '/blog_/auditoria-seo-aplicada-auditseo'
+      path: '/blog/auditoria-seo-aplicada-auditseo'
+      fullPath: '/blog/auditoria-seo-aplicada-auditseo'
+      preLoaderRoute: typeof BlogAuditoriaSeoAplicadaAuditseoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/auditoria-seo-o-que-deve-conter': {
+      id: '/blog_/auditoria-seo-o-que-deve-conter'
+      path: '/blog/auditoria-seo-o-que-deve-conter'
+      fullPath: '/blog/auditoria-seo-o-que-deve-conter'
+      preLoaderRoute: typeof BlogAuditoriaSeoOQueDeveConterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/autoridade-de-entidade-o-que-e': {
+      id: '/blog_/autoridade-de-entidade-o-que-e'
+      path: '/blog/autoridade-de-entidade-o-que-e'
+      fullPath: '/blog/autoridade-de-entidade-o-que-e'
+      preLoaderRoute: typeof BlogAutoridadeDeEntidadeOQueERouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/chatgpt-nao-cita-meu-site': {
+      id: '/blog_/chatgpt-nao-cita-meu-site'
+      path: '/blog/chatgpt-nao-cita-meu-site'
+      fullPath: '/blog/chatgpt-nao-cita-meu-site'
+      preLoaderRoute: typeof BlogChatgptNaoCitaMeuSiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/checklist-seo-antes-lancar-site': {
+      id: '/blog_/checklist-seo-antes-lancar-site'
+      path: '/blog/checklist-seo-antes-lancar-site'
+      fullPath: '/blog/checklist-seo-antes-lancar-site'
+      preLoaderRoute: typeof BlogChecklistSeoAntesLancarSiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/como-aparecer-no-chatgpt': {
+      id: '/blog_/como-aparecer-no-chatgpt'
+      path: '/blog/como-aparecer-no-chatgpt'
+      fullPath: '/blog/como-aparecer-no-chatgpt'
+      preLoaderRoute: typeof BlogComoAparecerNoChatgptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/como-auditar-crawlers-de-ia': {
+      id: '/blog_/como-auditar-crawlers-de-ia'
+      path: '/blog/como-auditar-crawlers-de-ia'
+      fullPath: '/blog/como-auditar-crawlers-de-ia'
+      preLoaderRoute: typeof BlogComoAuditarCrawlersDeIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/como-criar-conteudo-citavel': {
+      id: '/blog_/como-criar-conteudo-citavel'
+      path: '/blog/como-criar-conteudo-citavel'
+      fullPath: '/blog/como-criar-conteudo-citavel'
+      preLoaderRoute: typeof BlogComoCriarConteudoCitavelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/como-escolher-agencia-seo': {
+      id: '/blog_/como-escolher-agencia-seo'
+      path: '/blog/como-escolher-agencia-seo'
+      fullPath: '/blog/como-escolher-agencia-seo'
+      preLoaderRoute: typeof BlogComoEscolherAgenciaSeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/como-escolher-consultoria-seo': {
+      id: '/blog_/como-escolher-consultoria-seo'
+      path: '/blog/como-escolher-consultoria-seo'
+      fullPath: '/blog/como-escolher-consultoria-seo'
+      preLoaderRoute: typeof BlogComoEscolherConsultoriaSeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/como-estruturar-entidade-empresarial': {
+      id: '/blog_/como-estruturar-entidade-empresarial'
+      path: '/blog/como-estruturar-entidade-empresarial'
+      fullPath: '/blog/como-estruturar-entidade-empresarial'
+      preLoaderRoute: typeof BlogComoEstruturarEntidadeEmpresarialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/como-ias-encontram-e-citam-fontes': {
+      id: '/blog_/como-ias-encontram-e-citam-fontes'
+      path: '/blog/como-ias-encontram-e-citam-fontes'
+      fullPath: '/blog/como-ias-encontram-e-citam-fontes'
+      preLoaderRoute: typeof BlogComoIasEncontramECitamFontesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/como-medir-se-geo-esta-funcionando': {
+      id: '/blog_/como-medir-se-geo-esta-funcionando'
+      path: '/blog/como-medir-se-geo-esta-funcionando'
+      fullPath: '/blog/como-medir-se-geo-esta-funcionando'
+      preLoaderRoute: typeof BlogComoMedirSeGeoEstaFuncionandoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/como-medir-visibilidade-em-ia': {
+      id: '/blog_/como-medir-visibilidade-em-ia'
+      path: '/blog/como-medir-visibilidade-em-ia'
+      fullPath: '/blog/como-medir-visibilidade-em-ia'
+      preLoaderRoute: typeof BlogComoMedirVisibilidadeEmIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/como-mercado-brasileiro-vende-geo-search-ai': {
+      id: '/blog_/como-mercado-brasileiro-vende-geo-search-ai'
+      path: '/blog/como-mercado-brasileiro-vende-geo-search-ai'
+      fullPath: '/blog/como-mercado-brasileiro-vende-geo-search-ai'
+      preLoaderRoute: typeof BlogComoMercadoBrasileiroVendeGeoSearchAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/como-ser-recomendado-pelo-chatgpt-como-fornecedor': {
+      id: '/blog_/como-ser-recomendado-pelo-chatgpt-como-fornecedor'
+      path: '/blog/como-ser-recomendado-pelo-chatgpt-como-fornecedor'
+      fullPath: '/blog/como-ser-recomendado-pelo-chatgpt-como-fornecedor'
+      preLoaderRoute: typeof BlogComoSerRecomendadoPeloChatgptComoFornecedorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/conteudo-sem-trafego-atualizar-consolidar-remover': {
+      id: '/blog_/conteudo-sem-trafego-atualizar-consolidar-remover'
+      path: '/blog/conteudo-sem-trafego-atualizar-consolidar-remover'
+      fullPath: '/blog/conteudo-sem-trafego-atualizar-consolidar-remover'
+      preLoaderRoute: typeof BlogConteudoSemTrafegoAtualizarConsolidarRemoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/core-web-vitals-guia': {
+      id: '/blog_/core-web-vitals-guia'
+      path: '/blog/core-web-vitals-guia'
+      fullPath: '/blog/core-web-vitals-guia'
+      preLoaderRoute: typeof BlogCoreWebVitalsGuiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/framework-crawl-index-retrieve-understand-trust-cite': {
+      id: '/blog_/framework-crawl-index-retrieve-understand-trust-cite'
+      path: '/blog/framework-crawl-index-retrieve-understand-trust-cite'
+      fullPath: '/blog/framework-crawl-index-retrieve-understand-trust-cite'
+      preLoaderRoute: typeof BlogFrameworkCrawlIndexRetrieveUnderstandTrustCiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/geo-o-que-e-o-que-nao-garante': {
+      id: '/blog_/geo-o-que-e-o-que-nao-garante'
+      path: '/blog/geo-o-que-e-o-que-nao-garante'
+      fullPath: '/blog/geo-o-que-e-o-que-nao-garante'
+      preLoaderRoute: typeof BlogGeoOQueEOQueNaoGaranteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/google-meu-negocio-guia-completo': {
+      id: '/blog_/google-meu-negocio-guia-completo'
+      path: '/blog/google-meu-negocio-guia-completo'
+      fullPath: '/blog/google-meu-negocio-guia-completo'
+      preLoaderRoute: typeof BlogGoogleMeuNegocioGuiaCompletoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/llms-txt-funciona': {
+      id: '/blog_/llms-txt-funciona'
+      path: '/blog/llms-txt-funciona'
+      fullPath: '/blog/llms-txt-funciona'
+      preLoaderRoute: typeof BlogLlmsTxtFuncionaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/migracao-site-sem-perder-seo': {
+      id: '/blog_/migracao-site-sem-perder-seo'
+      path: '/blog/migracao-site-sem-perder-seo'
+      fullPath: '/blog/migracao-site-sem-perder-seo'
+      preLoaderRoute: typeof BlogMigracaoSiteSemPerderSeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/o-que-consultoria-seo-deve-entregar': {
+      id: '/blog_/o-que-consultoria-seo-deve-entregar'
+      path: '/blog/o-que-consultoria-seo-deve-entregar'
+      fullPath: '/blog/o-que-consultoria-seo-deve-entregar'
+      preLoaderRoute: typeof BlogOQueConsultoriaSeoDeveEntregarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/o-que-e-search-intelligence': {
+      id: '/blog_/o-que-e-search-intelligence'
+      path: '/blog/o-que-e-search-intelligence'
+      fullPath: '/blog/o-que-e-search-intelligence'
+      preLoaderRoute: typeof BlogOQueESearchIntelligenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/protocolo-benchmark-search-ai': {
+      id: '/blog_/protocolo-benchmark-search-ai'
+      path: '/blog/protocolo-benchmark-search-ai'
+      fullPath: '/blog/protocolo-benchmark-search-ai'
+      preLoaderRoute: typeof BlogProtocoloBenchmarkSearchAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/quanto-custa-consultoria-seo-geo-ia': {
+      id: '/blog_/quanto-custa-consultoria-seo-geo-ia'
+      path: '/blog/quanto-custa-consultoria-seo-geo-ia'
+      fullPath: '/blog/quanto-custa-consultoria-seo-geo-ia'
+      preLoaderRoute: typeof BlogQuantoCustaConsultoriaSeoGeoIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/queda-trafego-depois-redesign': {
+      id: '/blog_/queda-trafego-depois-redesign'
+      path: '/blog/queda-trafego-depois-redesign'
+      fullPath: '/blog/queda-trafego-depois-redesign'
+      preLoaderRoute: typeof BlogQuedaTrafegoDepoisRedesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/schema-ajuda-aparecer-no-chatgpt': {
+      id: '/blog_/schema-ajuda-aparecer-no-chatgpt'
+      path: '/blog/schema-ajuda-aparecer-no-chatgpt'
+      fullPath: '/blog/schema-ajuda-aparecer-no-chatgpt'
+      preLoaderRoute: typeof BlogSchemaAjudaAparecerNoChatgptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/seo-vs-geo-vs-aeo': {
+      id: '/blog_/seo-vs-geo-vs-aeo'
+      path: '/blog/seo-vs-geo-vs-aeo'
+      fullPath: '/blog/seo-vs-geo-vs-aeo'
+      preLoaderRoute: typeof BlogSeoVsGeoVsAeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/site-indexado-mas-ausente-em-search-ai': {
+      id: '/blog_/site-indexado-mas-ausente-em-search-ai'
+      path: '/blog/site-indexado-mas-ausente-em-search-ai'
+      fullPath: '/blog/site-indexado-mas-ausente-em-search-ai'
+      preLoaderRoute: typeof BlogSiteIndexadoMasAusenteEmSearchAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/site-indexado-sem-impressoes': {
+      id: '/blog_/site-indexado-sem-impressoes'
+      path: '/blog/site-indexado-sem-impressoes'
+      fullPath: '/blog/site-indexado-sem-impressoes'
+      preLoaderRoute: typeof BlogSiteIndexadoSemImpressoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/trafego-organico-estagnado-proxima-oportunidade': {
+      id: '/blog_/trafego-organico-estagnado-proxima-oportunidade'
+      path: '/blog/trafego-organico-estagnado-proxima-oportunidade'
+      fullPath: '/blog/trafego-organico-estagnado-proxima-oportunidade'
+      preLoaderRoute: typeof BlogTrafegoOrganicoEstagnadoProximaOportunidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/case-study/auditseo-search-intelligence': {
+      id: '/case-study/auditseo-search-intelligence'
+      path: '/case-study/auditseo-search-intelligence'
+      fullPath: '/case-study/auditseo-search-intelligence'
+      preLoaderRoute: typeof CaseStudyAuditseoSearchIntelligenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guias/': {
+      id: '/guias/'
+      path: '/'
+      fullPath: '/guias/'
+      preLoaderRoute: typeof GuiasIndexRouteImport
+      parentRoute: typeof GuiasRoute
+    }
+    '/guias/geo-readiness': {
+      id: '/guias/geo-readiness'
+      path: '/geo-readiness'
+      fullPath: '/guias/geo-readiness'
+      preLoaderRoute: typeof GuiasGeoReadinessRouteImport
+      parentRoute: typeof GuiasRoute
+    }
+    '/guias/narrativa-semantica': {
+      id: '/guias/narrativa-semantica'
+      path: '/narrativa-semantica'
+      fullPath: '/guias/narrativa-semantica'
+      preLoaderRoute: typeof GuiasNarrativaSemanticaRouteImport
+      parentRoute: typeof GuiasRoute
+    }
+    '/guias/search-intelligence': {
+      id: '/guias/search-intelligence'
+      path: '/search-intelligence'
+      fullPath: '/guias/search-intelligence'
+      preLoaderRoute: typeof GuiasSearchIntelligenceRouteImport
+      parentRoute: typeof GuiasRoute
+    }
+    '/proposta/dr-felipe-barao': {
+      id: '/proposta/dr-felipe-barao'
+      path: '/proposta/dr-felipe-barao'
+      fullPath: '/proposta/dr-felipe-barao'
+      preLoaderRoute: typeof PropostaDrFelipeBaraoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/propostas/dr-felipe-barao': {
+      id: '/propostas/dr-felipe-barao'
+      path: '/propostas/dr-felipe-barao'
+      fullPath: '/propostas/dr-felipe-barao'
+      preLoaderRoute: typeof PropostasDrFelipeBaraoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solucoes/': {
+      id: '/solucoes/'
+      path: '/'
+      fullPath: '/solucoes/'
+      preLoaderRoute: typeof SolucoesIndexRouteImport
+      parentRoute: typeof SolucoesRoute
+    }
     '/solucoes/autoridade-de-entidade': {
       id: '/solucoes/autoridade-de-entidade'
-      path: '/solucoes/autoridade-de-entidade'
+      path: '/autoridade-de-entidade'
       fullPath: '/solucoes/autoridade-de-entidade'
       preLoaderRoute: typeof SolucoesAutoridadeDeEntidadeRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SolucoesRoute
     }
     '/solucoes/conteudo-por-intencao': {
       id: '/solucoes/conteudo-por-intencao'
-      path: '/solucoes/conteudo-por-intencao'
+      path: '/conteudo-por-intencao'
       fullPath: '/solucoes/conteudo-por-intencao'
       preLoaderRoute: typeof SolucoesConteudoPorIntencaoRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SolucoesRoute
     }
     '/solucoes/evolucao-organica': {
       id: '/solucoes/evolucao-organica'
-      path: '/solucoes/evolucao-organica'
+      path: '/evolucao-organica'
       fullPath: '/solucoes/evolucao-organica'
       preLoaderRoute: typeof SolucoesEvolucaoOrganicaRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SolucoesRoute
     }
     '/solucoes/geo-ia-readiness': {
       id: '/solucoes/geo-ia-readiness'
-      path: '/solucoes/geo-ia-readiness'
+      path: '/geo-ia-readiness'
       fullPath: '/solucoes/geo-ia-readiness'
       preLoaderRoute: typeof SolucoesGeoIaReadinessRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SolucoesRoute
     }
     '/solucoes/migracao-risco-seo': {
       id: '/solucoes/migracao-risco-seo'
-      path: '/solucoes/migracao-risco-seo'
+      path: '/migracao-risco-seo'
       fullPath: '/solucoes/migracao-risco-seo'
       preLoaderRoute: typeof SolucoesMigracaoRiscoSeoRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SolucoesRoute
     }
     '/solucoes/projetos-comecando-do-zero': {
       id: '/solucoes/projetos-comecando-do-zero'
-      path: '/solucoes/projetos-comecando-do-zero'
+      path: '/projetos-comecando-do-zero'
       fullPath: '/solucoes/projetos-comecando-do-zero'
       preLoaderRoute: typeof SolucoesProjetosComecandoDoZeroRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SolucoesRoute
     }
     '/solucoes/recuperacao-organica': {
       id: '/solucoes/recuperacao-organica'
-      path: '/solucoes/recuperacao-organica'
+      path: '/recuperacao-organica'
       fullPath: '/solucoes/recuperacao-organica'
       preLoaderRoute: typeof SolucoesRecuperacaoOrganicaRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SolucoesRoute
     }
     '/solucoes/site-sem-tracao': {
       id: '/solucoes/site-sem-tracao'
-      path: '/solucoes/site-sem-tracao'
+      path: '/site-sem-tracao'
       fullPath: '/solucoes/site-sem-tracao'
       preLoaderRoute: typeof SolucoesSiteSemTracaoRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SolucoesRoute
     }
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  SplatRoute: SplatRoute,
-  ApiDiagnoseRoute: ApiDiagnoseRoute,
+interface GuiasRouteChildren {
+  GuiasGeoReadinessRoute: typeof GuiasGeoReadinessRoute
+  GuiasNarrativaSemanticaRoute: typeof GuiasNarrativaSemanticaRoute
+  GuiasSearchIntelligenceRoute: typeof GuiasSearchIntelligenceRoute
+  GuiasIndexRoute: typeof GuiasIndexRoute
+}
+
+const GuiasRouteChildren: GuiasRouteChildren = {
+  GuiasGeoReadinessRoute: GuiasGeoReadinessRoute,
+  GuiasNarrativaSemanticaRoute: GuiasNarrativaSemanticaRoute,
+  GuiasSearchIntelligenceRoute: GuiasSearchIntelligenceRoute,
+  GuiasIndexRoute: GuiasIndexRoute,
+}
+
+const GuiasRouteWithChildren = GuiasRoute._addFileChildren(GuiasRouteChildren)
+
+interface SolucoesRouteChildren {
+  SolucoesAutoridadeDeEntidadeRoute: typeof SolucoesAutoridadeDeEntidadeRoute
+  SolucoesConteudoPorIntencaoRoute: typeof SolucoesConteudoPorIntencaoRoute
+  SolucoesEvolucaoOrganicaRoute: typeof SolucoesEvolucaoOrganicaRoute
+  SolucoesGeoIaReadinessRoute: typeof SolucoesGeoIaReadinessRoute
+  SolucoesMigracaoRiscoSeoRoute: typeof SolucoesMigracaoRiscoSeoRoute
+  SolucoesProjetosComecandoDoZeroRoute: typeof SolucoesProjetosComecandoDoZeroRoute
+  SolucoesRecuperacaoOrganicaRoute: typeof SolucoesRecuperacaoOrganicaRoute
+  SolucoesSiteSemTracaoRoute: typeof SolucoesSiteSemTracaoRoute
+  SolucoesIndexRoute: typeof SolucoesIndexRoute
+}
+
+const SolucoesRouteChildren: SolucoesRouteChildren = {
   SolucoesAutoridadeDeEntidadeRoute: SolucoesAutoridadeDeEntidadeRoute,
   SolucoesConteudoPorIntencaoRoute: SolucoesConteudoPorIntencaoRoute,
   SolucoesEvolucaoOrganicaRoute: SolucoesEvolucaoOrganicaRoute,
@@ -273,6 +1614,90 @@ const rootRouteChildren: RootRouteChildren = {
   SolucoesProjetosComecandoDoZeroRoute: SolucoesProjetosComecandoDoZeroRoute,
   SolucoesRecuperacaoOrganicaRoute: SolucoesRecuperacaoOrganicaRoute,
   SolucoesSiteSemTracaoRoute: SolucoesSiteSemTracaoRoute,
+  SolucoesIndexRoute: SolucoesIndexRoute,
+}
+
+const SolucoesRouteWithChildren = SolucoesRoute._addFileChildren(
+  SolucoesRouteChildren,
+)
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
+  AuditoriaSeoRoute: AuditoriaSeoRoute,
+  BlogRoute: BlogRoute,
+  ConsultoriaRoute: ConsultoriaRoute,
+  ConsultoriaSeoRoute: ConsultoriaSeoRoute,
+  DiagnosticoRoute: DiagnosticoRoute,
+  EstudosBuscaIaRoute: EstudosBuscaIaRoute,
+  GeoIaRoute: GeoIaRoute,
+  GuiasRoute: GuiasRouteWithChildren,
+  MetodoSignalRoute: MetodoSignalRoute,
+  ObrigadoRoute: ObrigadoRoute,
+  ParaAgenciasRoute: ParaAgenciasRoute,
+  ParceriaRoute: ParceriaRoute,
+  PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
+  SeoParaAgenciasRoute: SeoParaAgenciasRoute,
+  SeoSaoPauloRoute: SeoSaoPauloRoute,
+  SidneySantosRoute: SidneySantosRoute,
+  SobreRoute: SobreRoute,
+  SolucoesRoute: SolucoesRouteWithChildren,
+  TermosDeUsoRoute: TermosDeUsoRoute,
+  WhiteLabelRoute: WhiteLabelRoute,
+  ApiDiagnoseRoute: ApiDiagnoseRoute,
+  ApiLeadsRoute: ApiLeadsRoute,
+  AutorSidneySantosRoute: AutorSidneySantosRoute,
+  BlogAgenciaSeoConsultoriaOuTimeInternoRoute:
+    BlogAgenciaSeoConsultoriaOuTimeInternoRoute,
+  BlogAgenciaSeoSaoPauloComoEscolherRoute:
+    BlogAgenciaSeoSaoPauloComoEscolherRoute,
+  BlogAuditoriaSeoAplicadaAuditseoRoute: BlogAuditoriaSeoAplicadaAuditseoRoute,
+  BlogAuditoriaSeoOQueDeveConterRoute: BlogAuditoriaSeoOQueDeveConterRoute,
+  BlogAutoridadeDeEntidadeOQueERoute: BlogAutoridadeDeEntidadeOQueERoute,
+  BlogChatgptNaoCitaMeuSiteRoute: BlogChatgptNaoCitaMeuSiteRoute,
+  BlogChecklistSeoAntesLancarSiteRoute: BlogChecklistSeoAntesLancarSiteRoute,
+  BlogComoAparecerNoChatgptRoute: BlogComoAparecerNoChatgptRoute,
+  BlogComoAuditarCrawlersDeIaRoute: BlogComoAuditarCrawlersDeIaRoute,
+  BlogComoCriarConteudoCitavelRoute: BlogComoCriarConteudoCitavelRoute,
+  BlogComoEscolherAgenciaSeoRoute: BlogComoEscolherAgenciaSeoRoute,
+  BlogComoEscolherConsultoriaSeoRoute: BlogComoEscolherConsultoriaSeoRoute,
+  BlogComoEstruturarEntidadeEmpresarialRoute:
+    BlogComoEstruturarEntidadeEmpresarialRoute,
+  BlogComoIasEncontramECitamFontesRoute: BlogComoIasEncontramECitamFontesRoute,
+  BlogComoMedirSeGeoEstaFuncionandoRoute:
+    BlogComoMedirSeGeoEstaFuncionandoRoute,
+  BlogComoMedirVisibilidadeEmIaRoute: BlogComoMedirVisibilidadeEmIaRoute,
+  BlogComoMercadoBrasileiroVendeGeoSearchAiRoute:
+    BlogComoMercadoBrasileiroVendeGeoSearchAiRoute,
+  BlogComoSerRecomendadoPeloChatgptComoFornecedorRoute:
+    BlogComoSerRecomendadoPeloChatgptComoFornecedorRoute,
+  BlogConteudoSemTrafegoAtualizarConsolidarRemoverRoute:
+    BlogConteudoSemTrafegoAtualizarConsolidarRemoverRoute,
+  BlogCoreWebVitalsGuiaRoute: BlogCoreWebVitalsGuiaRoute,
+  BlogFrameworkCrawlIndexRetrieveUnderstandTrustCiteRoute:
+    BlogFrameworkCrawlIndexRetrieveUnderstandTrustCiteRoute,
+  BlogGeoOQueEOQueNaoGaranteRoute: BlogGeoOQueEOQueNaoGaranteRoute,
+  BlogGoogleMeuNegocioGuiaCompletoRoute: BlogGoogleMeuNegocioGuiaCompletoRoute,
+  BlogLlmsTxtFuncionaRoute: BlogLlmsTxtFuncionaRoute,
+  BlogMigracaoSiteSemPerderSeoRoute: BlogMigracaoSiteSemPerderSeoRoute,
+  BlogOQueConsultoriaSeoDeveEntregarRoute:
+    BlogOQueConsultoriaSeoDeveEntregarRoute,
+  BlogOQueESearchIntelligenceRoute: BlogOQueESearchIntelligenceRoute,
+  BlogProtocoloBenchmarkSearchAiRoute: BlogProtocoloBenchmarkSearchAiRoute,
+  BlogQuantoCustaConsultoriaSeoGeoIaRoute:
+    BlogQuantoCustaConsultoriaSeoGeoIaRoute,
+  BlogQuedaTrafegoDepoisRedesignRoute: BlogQuedaTrafegoDepoisRedesignRoute,
+  BlogSchemaAjudaAparecerNoChatgptRoute: BlogSchemaAjudaAparecerNoChatgptRoute,
+  BlogSeoVsGeoVsAeoRoute: BlogSeoVsGeoVsAeoRoute,
+  BlogSiteIndexadoMasAusenteEmSearchAiRoute:
+    BlogSiteIndexadoMasAusenteEmSearchAiRoute,
+  BlogSiteIndexadoSemImpressoesRoute: BlogSiteIndexadoSemImpressoesRoute,
+  BlogTrafegoOrganicoEstagnadoProximaOportunidadeRoute:
+    BlogTrafegoOrganicoEstagnadoProximaOportunidadeRoute,
+  CaseStudyAuditseoSearchIntelligenceRoute:
+    CaseStudyAuditseoSearchIntelligenceRoute,
+  PropostaDrFelipeBaraoRoute: PropostaDrFelipeBaraoRoute,
+  PropostasDrFelipeBaraoRoute: PropostasDrFelipeBaraoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
