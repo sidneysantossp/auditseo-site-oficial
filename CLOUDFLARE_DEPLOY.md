@@ -12,44 +12,47 @@ The application uses TanStack Start with server-side rendering and API routes. T
 - Local build: `npm run build` (`content:check` + `cf build`)
 - Local Workers runtime preview: `npm run preview`
 - Local deploy: `npm run deploy`
-- Expected isolated test URL after the first deployment: `https://auditseo-site-oficial.sid-websp.workers.dev`
+- Isolated test URL: `https://auditseo-site-oficial.sid-websp.workers.dev`
 - Planned production domains: `auditseo.com.br` and `www.auditseo.com.br`
 
 DNS and custom domains must stay unchanged until the Worker build, preview, lead delivery, and HTTPS checks are approved. `app.auditseo.com.br` and `api.auditseo.com.br` are outside this migration and must not be modified.
 
 ## Workers Builds configuration
 
-Configure the repository connection and build settings in Cloudflare Workers Builds (Workers & Pages → the Worker → Settings → Builds), or through the Cloudflare Builds API.
+Configure the repository connection and build settings in Cloudflare Workers Builds (Workers & Pages > the Worker > Settings > Builds), or through the Cloudflare Builds API.
 
-| Setting | Value |
+| Setting | Initial validation value |
 | --- | --- |
 | Git repository | `sidneysantossp/auditseo-site-oficial` |
-| Production branch | `main` |
+| Initial watched branch | `infra/cloudflare-workers-main-2026-12-09` |
+| Final production branch | `main` (switch after PR #32 is merged) |
 | Root directory | `/` |
 | Build command | `npm run build` |
 | Deploy command | `npx cf deploy --prebuilt` |
 | Build caching | Enabled |
-| Preview builds | Disabled for the initial production setup |
+| Preview builds | Disabled initially |
 | Node.js | `24.22.0` (pinned by `.nvmrc`) |
 | npm | `11.12.1` (pinned by `packageManager` in `package.json`) |
 
-Cloudflare Workers Builds installs dependencies automatically from the repository lockfile. The build command runs the content validators and `cf build`. The deploy command reuses the generated Cloudflare Build Output through `--prebuilt`, avoiding a second build.
+Workers Builds installs dependencies automatically from the repository lockfile. The build command runs the content validators and `cf build`. The deploy command reuses the generated Cloudflare Build Output through `--prebuilt`, avoiding a second build.
 
-**Only pushes to `main` should publish the production Worker.** Do not attach the integration to the migration feature branch as the production branch. Keep preview builds disabled unless they are explicitly needed; each preview consumes build minutes and is unnecessary for the first isolated production verification.
+The initial watched branch must remain the migration branch while PR #32 is open. Do not point Workers Builds at `main` yet: the current `main` branch does not contain this migration. After PR #32 is merged, change the watched branch to `main`.
 
 ### One-time Git connection
 
-1. In the Cloudflare dashboard, open Workers & Pages and create the `auditseo-site-oficial` Worker using the GitHub integration.
-2. Authorize the Cloudflare GitHub App for the account/repository when prompted, then select `sidneysantossp/auditseo-site-oficial`.
-3. Set the production branch to `main`, confirm the Worker name matches `cloudflare.config.ts`, and apply the settings in the table above.
-4. Workers Builds can generate its own API token automatically. Do not create or expose a separate broad-purpose token unless the Cloudflare setup explicitly requires it.
-5. The first build/deploy should remain on the isolated `workers.dev` address. Do not attach the public domains at this stage.
+1. The Worker `auditseo-site-oficial` is already deployed manually to its isolated `workers.dev` address. In the Cloudflare dashboard, open Workers & Pages, select this Worker, then go to Settings > Builds > Connect.
+2. Authorize the Cloudflare Workers and Pages GitHub App for the `sidneysantossp` account. In GitHub App repository access, choose **Only select repositories** and grant access only to `auditseo-site-oficial`. Return to Cloudflare and select that repository.
+3. Set the initial watched branch to `infra/cloudflare-workers-main-2026-12-09`, confirm the Worker name matches `cloudflare.config.ts`, and apply the settings above.
+4. In Worker Settings > Builds > API token, create a dedicated Build Token for `auditseo-site-oficial`. Do not reuse the existing `canticosccb build token`; it belongs to another project.
+5. Keep Preview builds disabled for the initial setup. Do not attach the public domains at this stage.
+
+The Cloudflare CLI login (`cf auth login`) and the GitHub App authorization are separate credentials and separate steps. The local CLI login is already complete.
 
 Workers Builds stores the Git connection and CI commands in Cloudflare, separately from `cloudflare.config.ts`. The latter remains the source of truth for the Worker name, entry point, compatibility date, bindings, assets, and runtime configuration.
 
 ## Local validation
 
-The `cf` CLI requires Node.js 24.22.0 or newer. The repository pins the build environment versions in `.nvmrc` and `package.json`.
+The `cf` CLI requires Node.js 24.22.0 or newer. The repository pins the build environment versions in `.nvmrc` and `package.json`. Workers Builds supports `.nvmrc` and the `packageManager` field.
 
 Run:
 
@@ -66,7 +69,7 @@ In another terminal:
 npm run smoke:launch -- http://127.0.0.1:4173
 ```
 
-The smoke suite checks the public pages, redirects, canonical URLs, robots, sitemap, legal pages, and 404 behavior. The negative lead-validation check can be run locally against the preview with intentionally invalid data; it must return HTTP 422. This does not submit a real lead or verify email/webhook delivery.
+The smoke suite checks public pages, redirects, canonical URLs, robots, sitemap, legal pages, and 404 behavior. The negative lead-validation check posts intentionally invalid data to `POST /api/leads` and expects HTTP 422. This does not submit a real lead or verify email/webhook delivery.
 
 ## Runtime secrets for lead delivery
 
@@ -78,16 +81,18 @@ The lead endpoint requires at least one delivery channel configured as a Worker 
 - `LEAD_NOTIFICATION_EMAIL` - notification recipient; default is `contato@auditseo.com.br`.
 - `LEAD_FROM_EMAIL` - verified Resend sender; default is `AUDITSEO <contato@auditseo.com.br>`.
 
-Add only the real channels and values used by the operation under the Worker Settings → Variables and Secrets. Never commit secrets to Git or put runtime secrets in Workers Builds build variables.
+Add only the real channels and values used by the operation under Worker Settings > Variables and Secrets. Never commit secrets to Git or put runtime secrets in Workers Builds build variables.
 
 Without a webhook or Resend key, the endpoint keeps the explicit WhatsApp fallback and responds HTTP 503 to otherwise valid submissions. Before declaring delivery operational, run a controlled test with an authorized real destination.
 
 ## Production domain activation
 
-After the Workers Builds deployment, isolated `workers.dev` preview, HTTP/SEO smoke, runtime secrets, and lead delivery are approved:
+After Workers Builds deployment, isolated `workers.dev` verification, HTTP/SEO smoke, runtime secrets, and lead delivery are approved:
 
-1. Attach `auditseo.com.br` and `www.auditseo.com.br` to the Worker.
-2. Verify HTTPS, canonical URLs, robots, sitemap, redirects, and forms on both official hostnames.
-3. Only after both hostnames respond correctly, remove the old apex and `www` DNS targets.
+1. Merge PR #32 after its final review.
+2. Change the Workers Builds watched branch from `infra/cloudflare-workers-main-2026-12-09` to `main`.
+3. Attach `auditseo.com.br` and `www.auditseo.com.br` to the Worker.
+4. Verify HTTPS, canonical URLs, robots, sitemap, redirects, and forms on both official hostnames.
+5. Only after both hostnames respond correctly, remove the old apex and `www` DNS targets.
 
 Do not change DNS as part of the initial Workers Builds setup. Preserve `app.auditseo.com.br` and `api.auditseo.com.br`.
