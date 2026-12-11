@@ -5,7 +5,7 @@ import { createArticleHead } from "@/lib/articleSeo";
 
 const article = scenarioArticles["queda-trafego-depois-redesign"];
 
-export const Route = createFileRoute("/blog/queda-trafego-depois-redesign")({
+export const Route = createFileRoute("/blog_/queda-trafego-depois-redesign")({
   head: () => createArticleHead(article),
   component: () => <ArticlePage article={article} />,
 });

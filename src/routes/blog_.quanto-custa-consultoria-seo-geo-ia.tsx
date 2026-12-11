@@ -5,7 +5,7 @@ import { createArticleHead } from "@/lib/articleSeo";
 
 const article = pricingResearchArticles["quanto-custa-consultoria-seo-geo-ia"];
 
-export const Route = createFileRoute("/blog/quanto-custa-consultoria-seo-geo-ia")({
+export const Route = createFileRoute("/blog_/quanto-custa-consultoria-seo-geo-ia")({
   head: () =>
     createArticleHead(article, {
       name: "Benchmark de ofertas públicas de SEO + GEO/IA no Brasil — 2026-09-08",

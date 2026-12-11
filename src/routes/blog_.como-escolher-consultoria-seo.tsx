@@ -5,7 +5,7 @@ import { createArticleHead } from "@/lib/articleSeo";
 
 const article = buyerArticles["como-escolher-consultoria-seo"];
 
-export const Route = createFileRoute("/blog/como-escolher-consultoria-seo")({
+export const Route = createFileRoute("/blog_/como-escolher-consultoria-seo")({
   head: () => createArticleHead(article),
   component: () => <ArticlePage article={article} />,
 });

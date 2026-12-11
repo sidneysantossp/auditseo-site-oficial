@@ -5,7 +5,7 @@ import { createArticleHead } from "@/lib/articleSeo";
 
 const article = demandArticles["llms-txt-funciona"];
 
-export const Route = createFileRoute("/blog/llms-txt-funciona")({
+export const Route = createFileRoute("/blog_/llms-txt-funciona")({
   head: () => createArticleHead(article),
   component: () => <ArticlePage article={article} />,
 });
