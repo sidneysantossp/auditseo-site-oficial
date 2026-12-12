@@ -86,6 +86,22 @@ function attribution() {
 }
 
 function buildPayload(form: HTMLFormElement): LeadPayload | null {
+  if (form.id === "commercial-service-lead-form") {
+    const readInput = (name: string) => form.querySelector<HTMLInputElement>('[name="' + name + '"]')?.value.trim() || "";
+    const service = readInput("servico");
+    const context = form.querySelector<HTMLTextAreaElement>('textarea[name="context"]')?.value.trim() || "";
+    return {
+      kind: "consultation",
+      nome: readInput("nome"),
+      empresa: readInput("empresa") || undefined,
+      email: readInput("email"),
+      whatsapp: "",
+      site: readInput("site"),
+      context: [service ? "Serviço de interesse: " + service : "", context].filter(Boolean).join("\n\n") || undefined,
+      ...attribution(),
+    };
+  }
+
   if (form.closest("#form-contato")) {
     const inputs = Array.from(form.querySelectorAll<HTMLInputElement>("input"));
     const revenue = form.querySelector<HTMLSelectElement>('select[name="faturamento"]')?.value || form.querySelector<HTMLSelectElement>("select")?.value || undefined;

@@ -3,17 +3,7 @@ import type { ServicePageData } from "@/content/services";
 import { serviceArticleRelations } from "@/content/serviceArticleRelations";
 import Header from "./Header";
 import SiteFooter from "./SiteFooter";
-
-const scenarioIdByServicePath: Record<string, string> = {
-  "/solucoes/projetos-comecando-do-zero": "foundation",
-  "/solucoes/site-sem-tracao": "activation",
-  "/solucoes/recuperacao-organica": "recovery",
-  "/solucoes/autoridade-de-entidade": "authority",
-  "/solucoes/conteudo-por-intencao": "content",
-  "/solucoes/geo-ia-readiness": "geo",
-  "/solucoes/migracao-risco-seo": "migration",
-  "/solucoes/evolucao-organica": "evolution",
-};
+import CommercialLeadForm from "./CommercialLeadForm";
 
 function navigate(sectionId: string) {
   if (typeof window === "undefined") return;
@@ -41,8 +31,6 @@ function Heading({ eyebrow, title, text, dark = true, center = false }: { eyebro
 
 export default function ServiceLandingPageV2({ data }: { data: ServicePageData }) {
   const authorityLinks = serviceArticleRelations[data.slug] || [];
-  const scenarioId = scenarioIdByServicePath[data.slug];
-  const diagnosticHref = scenarioId ? `/diagnostico?cenario=${encodeURIComponent(scenarioId)}` : "/diagnostico";
 
   return (
     <main className="bg-[#11100f] text-[#f8f8f8]">
@@ -64,8 +52,8 @@ export default function ServiceLandingPageV2({ data }: { data: ServicePageData }
               <h1 className="mt-6 max-w-5xl font-display text-[clamp(46px,5.5vw,78px)] font-bold leading-[1.01] tracking-[-0.05em]">{data.title}</h1>
               <p className="mt-8 max-w-3xl text-lg leading-[1.7] text-[#e0d3c3] md:text-xl">{data.lead}</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href={diagnosticHref} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#b28453] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#e0d3c3] hover:text-[#11100f]">Diagnosticar este cenário <ArrowRight size={15} /></a>
-                <a href="#evidencia-publica" className="inline-flex items-center justify-center rounded-full border border-[#b28453]/38 px-7 py-4 text-sm font-bold hover:bg-[#b28453]/10">Ver a base pública da solução</a>
+                <a href="#form-contato-comercial" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#b28453] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#e0d3c3] hover:text-[#11100f]">{data.ctaLabel ?? "Conversar com a AUDITSEO"} <ArrowRight size={15} /></a>
+                <a href="#como-trabalhamos" className="inline-flex items-center justify-center rounded-full border border-[#b28453]/38 px-7 py-4 text-sm font-bold hover:bg-[#b28453]/10">Ver como trabalhamos</a>
               </div>
             </div>
 
@@ -138,10 +126,32 @@ export default function ServiceLandingPageV2({ data }: { data: ServicePageData }
         </div>
       </section>
 
+      {data.investment ? (
+        <section className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-24 xl:px-12">
+          <div className="mx-auto grid max-w-[1120px] gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+            <Heading dark={false} eyebrow="INVESTIMENTO" title={data.investment.title} text="Escopo e condições são definidos antes do início do trabalho." />
+            <p className="text-base leading-[1.82] text-[#11100f]/75 md:text-lg">{data.investment.text}</p>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="bg-[#11100f] px-6 py-20 md:py-24 xl:px-12">
+        <div className="mx-auto grid max-w-[1120px] gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <Heading eyebrow="TRANSPARÊNCIA" title="O que não prometemos (e por quê)." text="SEO depende de fatores que nenhuma consultoria controla integralmente." />
+          <div className="space-y-4">
+            {[
+              "Não garantimos primeira posição nem um prazo universal para alcançar determinada busca.",
+              "Não recomendamos tarefas só para preencher um pacote mensal. Cada ação precisa responder a um problema ou oportunidade.",
+              "O resultado depende da implementação, do mercado, do histórico do site e dos sistemas de busca."
+            ].map((item) => <p key={item} className="rounded-[18px] border border-[#b28453]/18 bg-[#171614] p-5 text-sm leading-[1.75] text-[#f8f8f8]/72">{item}</p>)}
+          </div>
+        </div>
+      </section>
+
       {data.commercialLinks?.length ? (
         <section className="bg-[#e0d3c3] px-6 py-24 text-[#11100f] md:py-28 xl:px-12">
           <div className="mx-auto max-w-[1240px]">
-            <Heading dark={false} eyebrow="FRENTES RELACIONADAS" title="A intenção de busca é uma só. O diagnóstico decide qual frente deve receber o investimento." text="SEO em São Paulo pode significar problemas diferentes. Estas são as frentes comerciais conectadas à página local." />
+            <Heading dark={false} eyebrow="PRÓXIMOS PASSOS" title="Outras frentes podem fazer sentido conforme o seu cenário." text="Cada serviço resolve uma necessidade diferente. Estas páginas ajudam você a entender qual caminho combina com o momento da empresa." />
             <div className="mt-12 grid gap-6 md:grid-cols-3">
               {data.commercialLinks.map((item) => (
                 <a key={item.href} href={item.href} className="group rounded-[22px] border border-[#11100f]/10 bg-[#f4eee5] p-7 transition-all hover:-translate-y-1 hover:border-[#8c613c]/40">
@@ -173,14 +183,29 @@ export default function ServiceLandingPageV2({ data }: { data: ServicePageData }
         </div>
       </section>
 
-      <section className="px-6 pb-28 pt-4 xl:px-12">
+      <section className="px-6 pb-20 pt-16 xl:px-12">
         <div className="mx-auto max-w-[1040px] rounded-[28px] border border-[#b28453]/30 bg-[linear-gradient(145deg,rgba(31,30,28,0.96),rgba(13,13,12,0.99))] p-8 text-center shadow-[0_30px_90px_rgba(0,0,0,0.35)] md:p-12">
           <ShieldCheck size={24} className="mx-auto text-[#b28453]" />
-          <h2 className="mx-auto mt-6 max-w-3xl font-display text-3xl font-bold leading-[1.12] md:text-4xl">Antes de contratar {data.name}, confirme se o problema realmente pertence a esta frente.</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-[1.75] text-[#f8f8f8]/68">A avaliação estratégica existe para separar sintoma de causa, classificar o cenário e decidir se há uma hipótese de trabalho que justifique o investimento.</p>
-          <a href={diagnosticHref} className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#b28453] px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-[#e0d3c3] hover:text-[#11100f]">Diagnosticar este cenário <ArrowRight size={15} /></a>
+          <h2 className="mx-auto mt-6 max-w-3xl font-display text-3xl font-bold leading-[1.12] md:text-4xl">{data.ctaTitle ?? "Vamos conversar sobre o seu SEO?"}</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-[1.75] text-[#f8f8f8]/68">{data.ctaText ?? "Conte o que está acontecendo com seu site. Nós ajudamos a identificar o próximo passo."}</p>
+          <a href="#form-contato-comercial" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#b28453] px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-[#e0d3c3] hover:text-[#11100f]">{data.ctaLabel ?? "Falar com a equipe"} <ArrowRight size={15} /></a>
         </div>
       </section>
+
+      <section className="bg-[#e0d3c3] px-6 py-16 text-[#11100f] xl:px-12">
+        <div className="mx-auto max-w-[1120px] rounded-[24px] border border-[#11100f]/10 bg-[#f4eee5] p-8 md:p-10">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8c613c]">QUEM ESTÁ POR TRÁS DA AUDITSEO</span>
+          <h2 className="mt-4 font-display text-3xl font-bold">Estratégia conduzida por quem responde pelo trabalho.</h2>
+          <p className="mt-5 max-w-4xl text-base leading-[1.8] text-[#11100f]/72">
+            Somos uma consultoria de SEO fundada por Sidney Santos, com base em São Paulo. Trabalhamos com poucos clientes ao mesmo tempo para acompanhar cada projeto de perto. Os diagnósticos e as recomendações passam por revisão especializada, não por um relatório automatizado.
+          </p>
+          <a href="/sobre" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#8c613c] hover:text-[#11100f]">Conheça a AUDITSEO <ArrowRight size={14} /></a>
+        </div>
+      </section>
+
+      <div id="form-contato-comercial" className="scroll-mt-24">
+        <CommercialLeadForm serviceName={data.name} />
+      </div>
 
       <SiteFooter onNavigate={navigate} />
     </main>
