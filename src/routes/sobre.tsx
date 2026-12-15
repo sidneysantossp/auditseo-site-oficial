@@ -8,9 +8,9 @@ export const Route = createFileRoute("/sobre")({
   head: () => ({
     ...createSeoHead({
       path: "/sobre",
-      title: "Sobre a AUDITSEO | Consultoria SEO e Search Intelligence",
+      title: "Quem Somos | AUDITSEO — Search Intelligence",
       description:
-        "Conheça a AUDITSEO, consultoria de SEO, GEO e Search Intelligence em São Paulo, com atendimento nacional, pesquisa pública, autoria e método orientado por evidência.",
+        "Conheça a AUDITSEO: consultoria de Search Intelligence fundada por Sidney Santos, com atuação a partir de São Paulo, atendimento nacional, método e pesquisa pública.",
     }),
     scripts: [
       {
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/sobre")({
               "@type": "AboutPage",
               "@id": `${url}#webpage`,
               url,
-              name: "Sobre a AUDITSEO",
+              name: "Quem Somos — AUDITSEO",
               mainEntity: { "@id": "https://www.auditseo.com.br/#organization" },
               isPartOf: { "@id": "https://www.auditseo.com.br/#website" },
             },
