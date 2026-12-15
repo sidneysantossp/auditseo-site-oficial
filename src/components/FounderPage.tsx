@@ -48,13 +48,25 @@ export default function FounderPage() {
         <section className="relative overflow-hidden px-6 pb-20 pt-[132px] md:pb-28 md:pt-[164px] xl:px-12">
           <div className="pointer-events-none absolute right-[-10%] top-[8%] h-[540px] w-[540px] rounded-full bg-[#b28453]/12 blur-[150px]" />
           <div className="relative mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:items-center">
-            <div className="rounded-[28px] border border-[#b28453]/24 bg-[#171614] p-8 shadow-[0_30px_90px_rgba(0,0,0,0.34)]">
-              <div className="flex aspect-[4/5] flex-col items-center justify-center rounded-[22px] border border-[#b28453]/22 bg-[radial-gradient(circle_at_50%_34%,rgba(178,132,83,0.24),rgba(17,16,15,0.96)_62%)] text-center">
-                <span className="font-display text-7xl font-bold text-[#e0d3c3]">SS</span>
-                <div className="mt-6 h-px w-20 bg-[#b28453]/45" />
-                <p className="mt-5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#b28453]">SIDNEY SANTOS</p>
-                <p className="mt-2 max-w-[250px] text-xs leading-[1.6] text-[#f8f8f8]/54">Fundador da AUDITSEO · SEO · Search AI · Search Intelligence</p>
+            <div className="rounded-[28px] border border-[#b28453]/24 bg-[#171614] p-5 shadow-[0_30px_90px_rgba(0,0,0,0.34)]">
+              <div className="overflow-hidden rounded-[18px] border border-[#b28453]/22 bg-[#11100f]">
+                <img
+                  src="/media/sidney-santos-fundador.webp"
+                  alt="Sidney Santos, fundador da AUDITSEO"
+                  width={264}
+                  height={264}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="aspect-square w-full rounded-[18px] object-cover object-center"
+                />
               </div>
+              <p className="mt-5 text-center font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#b28453]">
+                SIDNEY SANTOS
+              </p>
+              <p className="mt-2 text-center text-xs leading-[1.6] text-[#f8f8f8]/54">
+                Fundador da AUDITSEO · SEO · Search AI · Search Intelligence
+              </p>
             </div>
 
             <div>

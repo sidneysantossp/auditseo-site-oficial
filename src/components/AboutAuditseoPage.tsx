@@ -49,7 +49,7 @@ export default function AboutAuditseoPage() {
               QUEM SOMOS
             </span>
             <h1 className="mt-6 max-w-5xl font-display text-[48px] font-bold leading-[1.02] tracking-[-0.045em] sm:text-[62px] md:text-[76px]">
-              Somos a AUDITSEO. Inteligência de busca com método, evidência e responsabilidade.
+              Somos a AUDITSEO.
             </h1>
             <p className="mt-8 max-w-4xl text-lg leading-[1.78] text-[#e0d3c3] md:text-xl">
               A AUDITSEO é uma consultoria de Search Intelligence. Nosso trabalho conecta SEO,
