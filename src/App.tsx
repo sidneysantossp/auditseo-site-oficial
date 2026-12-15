@@ -36,9 +36,9 @@ const routeMetadata: Record<string, { title: string; description: string; active
     robots: "noindex,nofollow",
   },
   "/parceria": {
-    title: "Parceria White-Label para Agências | AUDITSEO",
+    title: "SEO White-Label para Agências | AUDITSEO",
     description:
-      "Parceria white-label de SEO, GEO, IA e Search Intelligence para agências ampliarem portfólio, retenção e evolução orgânica sem montar time interno.",
+      "Sua agência vende SEO. A AUDITSEO executa nos bastidores com operação especializada, entregas white-label e transparência nos dados.",
     activeSection: "parceria",
     robots: "noindex,nofollow",
   },
