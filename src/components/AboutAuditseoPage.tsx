@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, CheckCircle2, Search, ShieldCheck, Target } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, MapPin, Target, UserRound } from "lucide-react";
 import Header from "./Header";
 import SiteFooter from "./SiteFooter";
 
@@ -18,17 +18,22 @@ function navigateTo(sectionId: string) {
 }
 
 const principles = [
-  "Diagnóstico antes da prescrição: a disciplina entra depois que o gargalo é localizado.",
-  "Evidência antes da narrativa: observação, hipótese e recomendação permanecem separadas.",
-  "Mensuração antes da atribuição: mudanças são registradas com baseline e janela de validação.",
-  "SEO e Search AI no mesmo sistema: GEO não substitui os fundamentos de busca.",
-];
-
-const capabilities = [
-  ["Consultoria SEO", "Diagnóstico contínuo, priorização, coordenação de implementação, QA e aprendizado por ciclos.", "/consultoria-seo"],
-  ["Auditoria SEO", "Investigação pontual de técnica, indexação, intenção, conteúdo, autoridade e performance com roadmap priorizado.", "/auditoria-seo"],
-  ["GEO e Search AI", "Baseline, entidade, fontes, prompts, elegibilidade e mensuração de presença em interfaces generativas.", "/geo-ia"],
-  ["Pesquisa e metodologia", "Protocolos, benchmarks, limitações e documentos públicos para que o raciocínio possa ser avaliado antes da contratação.", "/estudos-busca-ia"],
+  {
+    title: "Diagnóstico antes da prescrição",
+    text: "Primeiro localizamos o que limita a presença da empresa. Só depois definimos quais disciplinas e ações fazem sentido.",
+  },
+  {
+    title: "Evidência antes da narrativa",
+    text: "Separar o que foi observado, o que é hipótese e o que é recomendação faz parte da responsabilidade técnica.",
+  },
+  {
+    title: "Mensuração antes da atribuição",
+    text: "Mudanças precisam de contexto, ponto de partida e janela de validação. Um resultado isolado não prova causalidade.",
+  },
+  {
+    title: "SEO e Search AI no mesmo sistema",
+    text: "A forma de descobrir informação muda, mas intenção, rastreamento, conteúdo, entidade e confiança continuam conectados.",
+  },
 ];
 
 export default function AboutAuditseoPage() {
@@ -39,19 +44,30 @@ export default function AboutAuditseoPage() {
         <section className="relative overflow-hidden px-6 pb-20 pt-[132px] md:pb-28 md:pt-[160px] xl:px-12">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_76%_18%,rgba(178,132,83,0.16),transparent_34%)]" />
           <div className="relative mx-auto max-w-[1240px]">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">SOBRE A AUDITSEO</span>
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">
+              QUEM SOMOS
+            </span>
             <h1 className="mt-6 max-w-5xl font-display text-[48px] font-bold leading-[1.02] tracking-[-0.045em] sm:text-[62px] md:text-[76px]">
-              Search Intelligence para transformar sinais de busca em decisões verificáveis.
+              Somos a AUDITSEO. Inteligência de busca com método, evidência e responsabilidade.
             </h1>
             <p className="mt-8 max-w-4xl text-lg leading-[1.78] text-[#e0d3c3] md:text-xl">
-              A AUDITSEO é uma consultoria de Search Intelligence com atuação a partir de São Paulo e atendimento a empresas em todo o Brasil. Conectamos SEO, conteúdo, autoridade de entidade, GEO, Search AI e mensuração para localizar onde uma empresa perde capacidade de ser descoberta, compreendida, validada, citada ou escolhida.
+              A AUDITSEO é uma consultoria de Search Intelligence. Nosso trabalho conecta SEO,
+              GEO e Search AI, autoridade de entidade, conteúdo e mensuração para ajudar empresas
+              a entender como são encontradas, compreendidas, validadas e consideradas — e o que
+              precisa mudar para fortalecer essa presença.
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-              <a href="/consultoria-seo" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#b28453] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#e0d3c3] hover:text-[#11100f]">
-                Conhecer a Consultoria SEO <ArrowRight size={15} />
+              <a
+                href="/autor/sidney-santos"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#b28453] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#e0d3c3] hover:text-[#11100f]"
+              >
+                Conhecer quem está à frente <ArrowRight size={15} />
               </a>
-              <a href="/autor/sidney-santos" className="inline-flex items-center justify-center gap-2 rounded-full border border-[#b28453]/38 px-7 py-4 text-sm font-bold transition-colors hover:border-[#b28453] hover:text-[#b28453]">
-                Conhecer o fundador
+              <a
+                href="/metodo-signal"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#b28453]/38 px-7 py-4 text-sm font-bold transition-colors hover:border-[#b28453] hover:text-[#b28453]"
+              >
+                Conhecer nosso método
               </a>
             </div>
           </div>
@@ -60,31 +76,80 @@ export default function AboutAuditseoPage() {
         <section className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
           <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.85fr_1.15fr]">
             <div>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c613c]">O QUE SOMOS</span>
-              <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] md:text-5xl">Uma consultoria de busca, não um pacote fixo de tarefas.</h2>
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c613c]">
+                NOSSA IDENTIDADE
+              </span>
+              <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] md:text-5xl">
+                Uma consultoria dedicada a entender a busca como um sistema.
+              </h2>
             </div>
             <div className="space-y-5 text-base leading-[1.82] text-[#2a2927]/78 md:text-lg">
-              <p>Com base operacional em São Paulo e atuação nacional, o trabalho começa pelo problema: perda de tráfego, ausência de tração, migração, conteúdo sem direção, autoridade pouco reconhecida, baixa presença em Search AI ou crescimento estagnado.</p>
-              <p>Depois, a AUDITSEO escolhe as disciplinas necessárias e transforma os achados em prioridades, responsáveis, critérios de aceite e sinais de validação. Search Intelligence é o nome que usamos para coordenar esse sistema de decisão.</p>
+              <p>
+                Uma empresa pode ter um bom produto e ainda assim não ser encontrada para as
+                pesquisas certas. Pode aparecer no Google, mas não deixar claro o que faz. Pode
+                publicar conteúdo e continuar sem sinais suficientes de autoridade. Também pode
+                ser pouco compreendida nas novas experiências de busca com IA.
+              </p>
+              <p>
+                A AUDITSEO existe para investigar essas lacunas antes de recomendar ações. Em vez
+                de começar por uma lista fixa de tarefas, conectamos dados, intenção, conteúdo,
+                estrutura técnica, entidade e fontes de confiança para entender o cenário real.
+              </p>
+              <p>
+                A atuação parte de São Paulo, SP, com atendimento a empresas em todo o Brasil.
+              </p>
             </div>
           </div>
         </section>
 
         <section className="px-6 py-20 md:py-28 xl:px-12">
-          <div className="mx-auto max-w-[1240px]">
-            <div className="max-w-4xl">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">COMO ATUAMOS</span>
-              <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] md:text-5xl">Serviços reconhecíveis. Método próprio por trás da entrega.</h2>
+          <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+            <div>
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">
+                NOSSA TRAJETÓRIA
+              </span>
+              <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] md:text-5xl">
+                Experiência em busca que se transforma em direção estratégica.
+              </h2>
+              <p className="mt-6 text-base leading-[1.8] text-[#f8f8f8]/68">
+                Sidney Santos atua no mercado de busca desde 2009 e é o fundador da AUDITSEO.
+                Essa trajetória está na base da consultoria e de sua abordagem: investigar,
+                documentar, priorizar e acompanhar — sem confundir hipótese com resultado.
+              </p>
+              <a
+                href="/autor/sidney-santos"
+                className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#b28453] transition-colors hover:text-[#e0d3c3]"
+              >
+                Conhecer a trajetória do fundador <ArrowRight size={15} />
+              </a>
             </div>
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
-              {capabilities.map(([title, text, href]) => (
-                <a key={href} href={href} className="group rounded-[24px] border border-[#b28453]/20 bg-[#171614] p-8 transition-all hover:-translate-y-1 hover:border-[#b28453]/50">
-                  <Search size={20} className="text-[#b28453]" />
-                  <h3 className="mt-5 font-display text-2xl font-bold">{title}</h3>
-                  <p className="mt-4 text-sm leading-[1.75] text-[#f8f8f8]/66">{text}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#e0d3c3] group-hover:text-[#b28453]">Entender esta frente <ArrowRight size={14} /></span>
-                </a>
-              ))}
+            <div className="rounded-[28px] border border-[#b28453]/22 bg-[#171614] p-8 md:p-10">
+              <div className="flex items-center gap-5">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#b28453]/45 bg-[#b28453]/10">
+                  <UserRound size={27} className="text-[#e0d3c3]" />
+                </div>
+                <div>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#b28453]">
+                    FUNDADOR
+                  </span>
+                  <h3 className="mt-1 font-display text-2xl font-bold">Sidney Santos</h3>
+                  <p className="mt-1 text-sm text-[#f8f8f8]/58">
+                    SEO · Search AI · Search Intelligence
+                  </p>
+                </div>
+              </div>
+              <div className="mt-7 h-px bg-[#b28453]/20" />
+              <p className="mt-7 text-base leading-[1.8] text-[#f8f8f8]/70">
+                Sidney responde publicamente pela metodologia e pelo conteúdo técnico da
+                consultoria. Sua página reúne a apresentação profissional, as áreas de atuação e
+                os critérios que orientam o trabalho.
+              </p>
+              <a
+                href="/autor/sidney-santos"
+                className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#b28453]/38 px-6 py-3 text-sm font-bold transition-colors hover:border-[#b28453] hover:text-[#e0d3c3]"
+              >
+                Ver perfil completo <ArrowRight size={14} />
+              </a>
             </div>
           </div>
         </section>
@@ -93,14 +158,24 @@ export default function AboutAuditseoPage() {
           <div className="mx-auto max-w-[1240px]">
             <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
               <div>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c613c]">PRINCÍPIOS DE EVIDÊNCIA</span>
-                <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] md:text-5xl">O método precisa continuar válido quando o resultado não é favorável.</h2>
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c613c]">
+                  O QUE NOS ORIENTA
+                </span>
+                <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] md:text-5xl">
+                  Princípios que valem também quando a resposta não é a esperada.
+                </h2>
               </div>
               <div className="space-y-4">
                 {principles.map((item) => (
-                  <div key={item} className="flex gap-4 rounded-[18px] border border-[#11100f]/10 bg-[#f4eee5] p-5">
+                  <div
+                    key={item.title}
+                    className="flex gap-4 rounded-[18px] border border-[#11100f]/10 bg-[#f4eee5] p-5"
+                  >
                     <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#8c613c]" />
-                    <p className="text-sm leading-[1.72] text-[#2a2927]/74">{item}</p>
+                    <div>
+                      <h3 className="font-semibold">{item.title}</h3>
+                      <p className="mt-2 text-sm leading-[1.72] text-[#2a2927]/74">{item.text}</p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -109,34 +184,73 @@ export default function AboutAuditseoPage() {
         </section>
 
         <section className="px-6 py-20 md:py-28 xl:px-12">
-          <div className="mx-auto grid max-w-[1240px] gap-6 lg:grid-cols-3">
-            <article className="rounded-[24px] border border-[#b28453]/20 bg-[#171614] p-8">
-              <Target size={20} className="text-[#b28453]" />
-              <h2 className="mt-5 font-display text-2xl font-bold">Método S.I.G.N.A.L.</h2>
-              <p className="mt-4 text-sm leading-[1.75] text-[#f8f8f8]/66">Search Diagnosis, Intent Mapping, Generative Search Readiness, Narrative & Entity Authority, Action Roadmap e Learning Loop organizam o raciocínio da consultoria.</p>
-              <a href="/metodo-signal" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#b28453]">Ver o método <ArrowRight size={14} /></a>
-            </article>
-            <article className="rounded-[24px] border border-[#b28453]/20 bg-[#171614] p-8">
-              <BookOpen size={20} className="text-[#b28453]" />
-              <h2 className="mt-5 font-display text-2xl font-bold">Pesquisa pública</h2>
-              <p className="mt-4 text-sm leading-[1.75] text-[#f8f8f8]/66">A Biblioteca e o hub de estudos documentam critérios, protocolos, fontes, benchmarks e limitações usados no trabalho.</p>
-              <a href="/estudos-busca-ia" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#b28453]">Explorar estudos <ArrowRight size={14} /></a>
-            </article>
-            <article className="rounded-[24px] border border-[#b28453]/20 bg-[#171614] p-8">
-              <ShieldCheck size={20} className="text-[#b28453]" />
-              <h2 className="mt-5 font-display text-2xl font-bold">Responsabilidade técnica</h2>
-              <p className="mt-4 text-sm leading-[1.75] text-[#f8f8f8]/66">A metodologia e o conteúdo editorial têm autoria identificada. A página do fundador registra quem responde publicamente pelo trabalho.</p>
-              <a href="/autor/sidney-santos" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#b28453]">Ver autoria <ArrowRight size={14} /></a>
-            </article>
+          <div className="mx-auto max-w-[1240px]">
+            <div className="max-w-4xl">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">
+                CONHECIMENTO ABERTO
+              </span>
+              <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] md:text-5xl">
+                Pesquisa pública também faz parte de quem somos.
+              </h2>
+              <p className="mt-6 max-w-3xl text-base leading-[1.8] text-[#f8f8f8]/68">
+                Publicamos estudos, benchmarks, datasets, protocolos e limitações para que o
+                raciocínio possa ser examinado. Preferimos mostrar a origem de uma conclusão e
+                os limites da amostra a transformar observações em promessas.
+              </p>
+            </div>
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              <article className="rounded-[24px] border border-[#b28453]/20 bg-[#171614] p-8">
+                <BookOpen size={21} className="text-[#b28453]" />
+                <h3 className="mt-5 font-display text-2xl font-bold">AUDITSEO Research</h3>
+                <p className="mt-4 text-sm leading-[1.75] text-[#f8f8f8]/66">
+                  Hub de estudos com pesquisas, benchmarks, fontes, datasets e notas metodológicas.
+                </p>
+                <a
+                  href="/estudos-busca-ia"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#b28453]"
+                >
+                  Explorar pesquisas <ArrowRight size={14} />
+                </a>
+              </article>
+              <article className="rounded-[24px] border border-[#b28453]/20 bg-[#171614] p-8">
+                <Target size={21} className="text-[#b28453]" />
+                <h3 className="mt-5 font-display text-2xl font-bold">Método S.I.G.N.A.L.</h3>
+                <p className="mt-4 text-sm leading-[1.75] text-[#f8f8f8]/66">
+                  Estrutura de diagnóstico, mapeamento de intenção, prontidão para Search AI,
+                  autoridade, roadmap e aprendizado por ciclos.
+                </p>
+                <a
+                  href="/metodo-signal"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#b28453]"
+                >
+                  Conhecer o método <ArrowRight size={14} />
+                </a>
+              </article>
+            </div>
           </div>
         </section>
 
         <section className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
           <div className="mx-auto max-w-[1040px] rounded-[30px] bg-[#11100f] p-8 text-[#f8f8f8] md:p-12">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">PRÓXIMO PASSO</span>
-            <h2 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.08] md:text-5xl">Comece pelo problema que precisa ser demonstrado.</h2>
-            <p className="mt-6 max-w-3xl text-base leading-[1.75] text-[#f8f8f8]/68">Se ainda não sabe se o gargalo é técnico, editorial, de autoridade ou de Search AI, o diagnóstico estratégico existe para classificar o cenário antes da contratação.</p>
-            <a href="/diagnostico" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#b28453] px-7 py-4 text-sm font-bold text-white">Iniciar avaliação estratégica <ArrowRight size={15} /></a>
+            <div className="flex items-center gap-3 text-[#b28453]">
+              <MapPin size={18} />
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em]">
+                SÃO PAULO · ATENDIMENTO NACIONAL
+              </span>
+            </div>
+            <h2 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.08] md:text-5xl">
+              Conheça nosso trabalho a partir do desafio da sua empresa.
+            </h2>
+            <p className="mt-6 max-w-3xl text-base leading-[1.75] text-[#f8f8f8]/68">
+              A conversa começa entendendo o contexto, não empurrando um pacote pronto. O
+              diagnóstico ajuda a classificar o cenário e identificar a direção mais adequada.
+            </p>
+            <a
+              href="/diagnostico"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#b28453] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#e0d3c3] hover:text-[#11100f]"
+            >
+              Iniciar avaliação estratégica <ArrowRight size={15} />
+            </a>
           </div>
         </section>
       </main>
