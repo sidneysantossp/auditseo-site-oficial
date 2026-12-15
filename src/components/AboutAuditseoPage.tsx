@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, CheckCircle2, MapPin, Target, UserRound } from "lucide-react";
 import Header from "./Header";
 import SiteFooter from "./SiteFooter";
+import StructureGallery from "./StructureGallery";
 
 const routeByNav: Record<string, string> = {
   inicio: "/",
@@ -101,6 +102,8 @@ export default function AboutAuditseoPage() {
             </div>
           </div>
         </section>
+
+        <StructureGallery />
 
         <section className="px-6 py-20 md:py-28 xl:px-12">
           <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
