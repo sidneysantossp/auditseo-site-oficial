@@ -256,6 +256,59 @@ export default function AboutAuditseoPage() {
             </a>
           </div>
         </section>
+          <section
+            aria-labelledby="office-location-title"
+            className="bg-[#11100f] px-6 pb-20 pt-8 md:pb-28 xl:px-12"
+          >
+            <div className="mx-auto max-w-[1240px]">
+              <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-end">
+                <div>
+                  <div className="flex items-center gap-3 text-[#b28453]">
+                    <MapPin size={18} />
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em]">
+                      NOSSA LOCALIZAÇÃO
+                    </span>
+                  </div>
+                  <h2
+                    id="office-location-title"
+                    className="mt-5 max-w-xl font-display text-4xl font-bold leading-[1.08] md:text-5xl"
+                  >
+                    Nossa base em São Paulo.
+                  </h2>
+                  <p className="mt-5 max-w-lg text-base leading-[1.75] text-[#f8f8f8]/68">
+                    A AUDITSEO está na Vila Congonhas, com atendimento a empresas em todo o Brasil.
+                  </p>
+                  <address className="mt-6 not-italic text-sm leading-[1.75] text-[#e0d3c3]">
+                    R. Baronesa de Bela Vista, 411 — Sala 11
+                    <br />
+                    Vila Congonhas · São Paulo — SP
+                    <br />
+                    CEP 04612-002
+                  </address>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Auditseo&query_place_id=ChIJ05XYeg5bzpQRM02RBq7aRoM"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#b28453]/40 px-6 py-3 text-sm font-bold text-[#e0d3c3] transition-colors hover:border-[#b28453] hover:text-[#b28453]"
+                  >
+                    Abrir no Google Maps <ArrowRight size={14} />
+                  </a>
+                </div>
+                <div className="overflow-hidden rounded-[24px] border border-[#b28453]/25 bg-[#171614] shadow-[0_24px_70px_rgba(0,0,0,0.28)]">
+                  <iframe
+                    title="Localização da AUDITSEO no Google Maps — Rua Baronesa de Bela Vista, 411, sala 11, São Paulo"
+                    src="https://maps.google.com/maps?hl=pt-BR&q=place_id%3AChIJ05XYeg5bzpQRM02RBq7aRoM&z=17&output=embed"
+                    width="100%"
+                    height="420"
+                    style={{ border: 0, display: "block" }}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
       </main>
       <SiteFooter onNavigate={navigateTo} />
     </div>
