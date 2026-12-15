@@ -88,7 +88,7 @@ export default function StructureGallery() {
           ref={galleryRef}
           tabIndex={0}
           aria-label="Galeria horizontal da estrutura da AUDITSEO"
-          className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b28453]"
+          className="structure-gallery-scroll mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b28453]"
         >
           {structureImages.map((item) => (
             <figure

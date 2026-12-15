@@ -297,7 +297,7 @@ export default function AboutAuditseoPage() {
                 <div className="overflow-hidden rounded-[24px] border border-[#b28453]/25 bg-[#171614] shadow-[0_24px_70px_rgba(0,0,0,0.28)]">
                   <iframe
                     title="Localização da AUDITSEO no Google Maps — Rua Baronesa de Bela Vista, 411, sala 11, São Paulo"
-                    src="https://maps.google.com/maps?hl=pt-BR&q=place_id%3AChIJ05XYeg5bzpQRM02RBq7aRoM&z=17&output=embed"
+                    src="https://maps.google.com/maps?hl=pt-BR&q=place_id%3AChIJ05XYeg5bzpQRM02RBq7aRoM&z=20&output=embed"
                     width="100%"
                     height="420"
                     style={{ border: 0, display: "block" }}
