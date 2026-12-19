@@ -1,6 +1,9 @@
 import { type ReactNode } from "react";
+import { allBlogArticles } from "@/content/editorialArchitecture";
+import { getArticleVisual } from "@/content/articleVisuals";
 import {
   ArrowRight,
+  CalendarDays,
   BookOpen,
   CheckCircle2,
   Compass,
@@ -88,6 +91,19 @@ const authorityDocs = [
   ["PROTOCOLO EDITORIAL", "Como criar conteúdo citável", "Critérios para transformar páginas em fontes mais claras, específicas, atribuíveis e verificáveis.", "/blog/como-criar-conteudo-citavel"],
   ["PROTOCOLO DE PESQUISA", "Benchmark de Search AI", "Metodologia pública para medir menções, citações, recomendações e fontes antes de publicar qualquer percentual proprietário.", "/blog/protocolo-benchmark-search-ai"],
 ];
+
+const latestBlogArticles = [...allBlogArticles]
+  .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.updatedAt.localeCompare(a.updatedAt))
+  .slice(0, 3);
+
+function formatBlogDate(value: string) {
+  return new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(value + "T00:00:00Z"));
+}
 
 const faqs = [
   ["A AUDITSEO é uma agência de SEO?", "Não. A AUDITSEO é uma consultoria de Search Intelligence. SEO técnico, conteúdo, autoridade de entidade, busca local e Search AI entram apenas quando o diagnóstico mostra que são parte do problema ou da solução."],
@@ -242,6 +258,61 @@ export default function HomePageV2() {
           <div className="mt-10 flex flex-wrap gap-5">
             <a href="/blog" className="inline-flex items-center gap-2 rounded-full border border-[#b28453]/35 px-6 py-3 text-sm font-bold hover:bg-[#b28453]/10">Explorar a Biblioteca <BookOpen size={15} /></a>
             <a href="/autor/sidney-santos" className="inline-flex items-center gap-2 text-sm font-bold text-[#b28453] hover:text-[#e0d3c3]">Conhecer autoria e metodologia <ArrowRight size={14} /></a>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#151413] px-6 py-24 md:py-32 xl:px-12">
+        <div className="mx-auto max-w-[1320px]">
+          <SectionTitle
+            eyebrow="PUBLICAÇÕES RECENTES"
+            title="Análises para entender o que está mudando na busca."
+            text="Conteúdos, critérios e evidências da AUDITSEO para acompanhar SEO, Search Intelligence, autoridade de entidade e experiências de IA."
+          />
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {latestBlogArticles.map((article) => {
+              const visual = getArticleVisual(article);
+              return (
+                <a
+                  key={article.slug}
+                  href={"/blog/" + article.slug}
+                  className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#b28453]/22 bg-[#171614] transition-all hover:-translate-y-1 hover:border-[#b28453]/55"
+                >
+                  <div className="overflow-hidden border-b border-[#b28453]/14 bg-[#0f0e0d]">
+                    <img
+                      src={visual.src}
+                      alt={visual.alt}
+                      width={visual.width}
+                      height={visual.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[1200/630] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-7">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#b28453]">{article.eyebrow}</span>
+                      <span className="inline-flex items-center gap-2 text-[11px] text-[#f8f8f8]/48">
+                        <CalendarDays size={13} /> {formatBlogDate(article.publishedAt)}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 font-display text-2xl font-bold leading-[1.15] text-[#f8f8f8]">{article.title}</h3>
+                    <p className="mt-4 text-sm leading-[1.7] text-[#f8f8f8]/64">{article.description}</p>
+                    <span className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold text-[#e0d3c3] group-hover:text-[#b28453]">
+                      Ler artigo <ArrowRight size={14} />
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+          <div className="mt-12 flex justify-center">
+            <a
+              href="/blog"
+              className="inline-flex items-center gap-2 rounded-full border border-[#b28453]/40 px-7 py-4 text-sm font-bold text-[#e0d3c3] transition-colors hover:bg-[#b28453]/10 hover:text-[#f8f8f8]"
+            >
+              Acessar o blog completo <ArrowRight size={15} />
+            </a>
           </div>
         </div>
       </section>
