@@ -516,11 +516,7 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
 
       <section id="faq" className="scroll-mt-24 bg-[#e0d3c3] py-20 text-[#11100f] md:py-28">
         <div className="container mx-auto max-w-[980px] px-6 xl:px-12">
-          <SectionIntro
-            light
-            eyebrow="Dúvidas comuns"
-            title="Perguntas Frequentes"
-          />
+          <SectionIntro light eyebrow="Dúvidas comuns" title="Perguntas Frequentes" />
           <div className="mt-10 divide-y divide-[#11100f]/15 border-y border-[#11100f]/15">
             {faqs.map((faq) => (
               <details key={faq.question} className="group py-6">
