@@ -70,7 +70,7 @@ export default function ArticlePage({ article }: { article: Article }) {
             </a>
             <div className="mt-10 max-w-5xl">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.17em] text-[#a69580]">{article.eyebrow}</span>
-              <h1 className="mt-6 font-display text-[clamp(44px,5.7vw,76px)] font-bold leading-[1.02] tracking-[-0.05em] text-[#f8f8f8]">{article.title}</h1>
+              <h1 className="mt-6 font-display text-[clamp(34px,4.1vw,56px)] font-bold leading-[1.02] tracking-[-0.05em] text-[#f8f8f8]">{article.title}</h1>
               <p className="mt-8 max-w-4xl text-lg leading-[1.75] text-[#e0d3c3] md:text-xl">{article.description}</p>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#b28453]/16 pt-6 text-xs text-[#f8f8f8]/58">
