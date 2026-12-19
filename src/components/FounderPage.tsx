@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, CheckCircle2, FileText, Search, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, FileText, Instagram, Linkedin, Search, ShieldCheck, Sparkles } from "lucide-react";
 import Header from "./Header";
 import SiteFooter from "./SiteFooter";
 
@@ -67,6 +67,28 @@ export default function FounderPage() {
               <p className="mt-2 text-center text-xs leading-[1.6] text-[#f8f8f8]/54">
                 Fundador da AUDITSEO · SEO · Search AI · Search Intelligence
               </p>
+              <div className="mt-5 flex items-center justify-center gap-3" aria-label="Perfis sociais de Sidney Santos">
+                <a
+                  href="https://www.instagram.com/sidneyespecialistaseo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram de Sidney Santos"
+                  title="Instagram"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#b28453]/35 bg-[#11100f]/70 text-[#e0d3c3] transition-all hover:-translate-y-0.5 hover:border-[#b28453] hover:bg-[#b28453] hover:text-[#11100f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b28453] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171614]"
+                >
+                  <Instagram size={18} strokeWidth={1.8} />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/sidney-especialista-em-seo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn de Sidney Santos"
+                  title="LinkedIn"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#b28453]/35 bg-[#11100f]/70 text-[#e0d3c3] transition-all hover:-translate-y-0.5 hover:border-[#b28453] hover:bg-[#b28453] hover:text-[#11100f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b28453] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171614]"
+                >
+                  <Linkedin size={18} strokeWidth={1.8} />
+                </a>
+              </div>
             </div>
 
             <div>
@@ -84,7 +106,6 @@ export default function FounderPage() {
                   Consultoria de Search AI e GEO <ArrowRight size={15} />
                 </a>
                 <a href="/case-study/auditseo-search-intelligence" className="inline-flex items-center justify-center rounded-full border border-[#b28453]/38 px-7 py-4 text-sm font-bold transition-colors hover:border-[#b28453] hover:text-[#b28453]">Ver o Case Study #001</a>
-                <a href="https://br.linkedin.com/in/sidney-especialista-em-seo" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-[#b28453]/22 px-7 py-4 text-sm font-bold text-[#e0d3c3] transition-colors hover:border-[#b28453] hover:text-[#b28453]">Perfil profissional no LinkedIn</a>
               </div>
             </div>
           </div>
