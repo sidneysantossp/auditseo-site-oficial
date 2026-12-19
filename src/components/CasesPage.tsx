@@ -26,6 +26,12 @@ const cases = [
     image: "/media/cases/case-01-psiquiatria-gsc.png",
     alt: "Evolução de cliques e impressões no Google Search Console de um projeto de psiquiatria, entre dezembro de 2025 e dezembro de 2026.",
     period: "Início do projeto: janeiro de 2026",
+    metrics: [
+      { label: "Cliques", value: "480 mil" },
+      { label: "Impressões", value: "22,9 mi" },
+      { label: "CTR média", value: "2,1%" },
+      { label: "Posição média", value: "8,1" },
+    ],
     context:
       "Uma clínica com boa reputação tinha presença limitada nas buscas de pessoas que procuravam atendimento. A chegada de novos pacientes dependia principalmente de indicações.",
     objective:
@@ -39,6 +45,12 @@ const cases = [
     image: "/media/cases/case-02-pediatria-gsc.png",
     alt: "Evolução de cliques e impressões no Google Search Console de um projeto de pediatria particular, entre dezembro de 2025 e dezembro de 2026.",
     period: "Início do projeto: fevereiro de 2026",
+    metrics: [
+      { label: "Cliques", value: "394 mil" },
+      { label: "Impressões", value: "18,9 mi" },
+      { label: "CTR média", value: "2,1%" },
+      { label: "Posição média", value: "8,9" },
+    ],
     context:
       "Um consultório particular disputava atenção em um mercado local no qual famílias encontravam outros profissionais antes de chegar à clínica.",
     objective:
@@ -52,6 +64,12 @@ const cases = [
     image: "/media/cases/case-03-ecommerce-vinhos-gsc.png",
     alt: "Evolução de cliques e impressões no Google Search Console de um e-commerce de vinhos, entre dezembro de 2025 e dezembro de 2026.",
     period: "Início do projeto: março de 2026",
+    metrics: [
+      { label: "Cliques", value: "90,1 mil" },
+      { label: "Impressões", value: "4,95 mi" },
+      { label: "CTR média", value: "1,8%" },
+      { label: "Posição média", value: "7,2" },
+    ],
     context:
       "A loja dependia da mídia paga para gerar descoberta e vendas. Na busca orgânica, a marca tinha pouca presença diante de concorrentes que ocupavam os espaços de pesquisa.",
     objective:
@@ -65,6 +83,12 @@ const cases = [
     image: "/media/cases/case-04-energia-solar-gsc.png",
     alt: "Evolução de cliques e impressões no Google Search Console de um projeto de energia solar, entre dezembro de 2025 e dezembro de 2026.",
     period: "Março de 2026 · plano de recuperação de 90 dias",
+    metrics: [
+      { label: "Cliques", value: "34,1 mil" },
+      { label: "Impressões", value: "1,90 mi" },
+      { label: "CTR média", value: "1,8%" },
+      { label: "Posição média", value: "7,2" },
+    ],
     context:
       "O SEO fazia parte do pacote de marketing, mas a evolução orgânica não estava clara para o cliente. A renovação do contrato exigia uma conversa sustentada por evidências compreensíveis.",
     objective:
@@ -78,6 +102,12 @@ const cases = [
     image: "/media/cases/case-05-cambio-gsc.png",
     alt: "Evolução de cliques e impressões no Google Search Console de uma empresa de câmbio, entre dezembro de 2025 e dezembro de 2026.",
     period: "Início do projeto: fevereiro de 2026",
+    metrics: [
+      { label: "Cliques", value: "56,8 mil" },
+      { label: "Impressões", value: "2,58 mi" },
+      { label: "CTR média", value: "2,2%" },
+      { label: "Posição média", value: "10,6" },
+    ],
     context:
       "A operação comercial dependia de indicações e relacionamento. Empresas que pesquisavam soluções de câmbio encontravam, com mais facilidade, outros fornecedores.",
     objective:
@@ -107,46 +137,71 @@ const contextCards = [
 const workPrinciples = [
   {
     icon: Search,
-    title: "Entender antes de prescrever",
-    text: "Analisamos contexto, demanda, concorrência, estrutura do site e sinais de busca antes de escolher a intervenção.",
+    title: "O Google não encontra as páginas certas",
+    text: "Investigamos rastreamento e indexação, páginas excluídas, canonical, redirecionamentos, arquitetura e links internos. Se a página certa não pode ser encontrada ou entendida, publicar mais conteúdo não resolve o bloqueio.",
   },
   {
     icon: Target,
-    title: "Priorizar o que importa",
-    text: "O plano conecta limitações encontradas às oportunidades e aos objetivos reais da operação.",
-  },
-  {
-    icon: FileText,
-    title: "Executar com método",
-    text: "Técnica, arquitetura, conteúdo e autoridade são trabalhados conforme o gargalo de cada projeto.",
+    title: "A empresa aparece, mas não conquista o clique",
+    text: "Cruzamos as consultas que geram impressões com a intenção de quem pesquisa, o conteúdo da página e os concorrentes presentes no resultado. O foco é descobrir por que outra opção parece responder melhor àquela busca.",
   },
   {
     icon: BarChart3,
-    title: "Acompanhar e aprender",
-    text: "Os sinais são observados ao longo do tempo para orientar ajustes e dar contexto à evolução.",
+    title: "O tráfego chega, mas não vira oportunidade",
+    text: "Analisamos a conexão entre pesquisa, página de destino e oferta, além dos caminhos de contato no celular e da medição de formulários, ligações, WhatsApp e CRM. Mais visitas não corrigem uma conversão mal resolvida.",
+  },
+  {
+    icon: FileText,
+    title: "A jornada de busca mudou com a inteligência artificial",
+    text: "Além da busca tradicional, avaliamos se a marca e seu conteúdo estão preparados para experiências generativas: páginas acessíveis, informação útil, fontes claras e identidade consistente. Não se resolve isso multiplicando páginas automáticas.",
   },
 ];
 
 const faqs = [
   {
-    question: "Por que os nomes das empresas não aparecem?",
+    question: "Tenho uma agência há meses, mas o SEO não evolui. Vocês vão recomendar trocar?",
     answer:
-      "Alguns projetos são atendidos em modelo white-label ou possuem informações comerciais confidenciais. Por isso, preservamos a identificação das empresas e mostramos apenas o contexto necessário para compreender o desafio e as evidências disponíveis.",
+      "Não começamos exigindo a troca de fornecedor. Primeiro colocamos lado a lado o objetivo contratado, o que foi planejado, o que realmente entrou no ar e o que mudou nos dados. Assim é possível distinguir falta de execução, prioridade equivocada, impedimento técnico, expectativa fora da realidade ou ausência de mensuração. O diagnóstico ajuda a decidir se a equipe atual precisa de direção, se o plano deve mudar ou se a relação já não faz sentido.",
   },
   {
-    question: "Os resultados desses cases são uma garantia para minha empresa?",
+    question: "Já contratei agência, freelancer e até tentei fazer SEO internamente. Por que nada funcionou?",
     answer:
-      "Não. Cada mercado tem concorrência, demanda, histórico e ponto de partida próprios. Os cases demonstram situações reais e formas de acompanhamento, mas não representam promessa de posição, prazo, tráfego ou faturamento para outro projeto.",
+      "Porque uma sequência de tarefas não garante que o problema certo esteja sendo resolvido. Publicar artigos, comprar links ou ajustar títulos pode ter pouco efeito quando as páginas não são indexadas, a arquitetura confunde o buscador, o conteúdo não corresponde à intenção ou os concorrentes respondem melhor à demanda. Antes de acrescentar mais entregas, investigamos onde a descoberta está falhando e qual gargalo merece prioridade.",
   },
   {
-    question: "O que os gráficos do Google Search Console comprovam?",
+    question: "Como vocês descobrem se o problema é técnico, de conteúdo ou de estratégia?",
     answer:
-      "Eles mostram sinais de visibilidade e interação orgânica, como impressões e cliques, no período exibido. Esses dados ajudam a acompanhar a busca, mas não devem ser tratados isoladamente como prova de vendas ou leads.",
+      "A análise cruza rastreamento e indexação, estrutura e histórico do site, páginas e consultas do Search Console, intenção de busca, concorrência e, quando há dados configurados, comportamento e conversões no Analytics ou CRM. Procuramos padrões: páginas importantes que não aparecem, impressões sem cliques, visitas sem contato ou oportunidades que a concorrência está capturando. A prioridade vem da evidência, não de uma lista padrão.",
   },
   {
-    question: "A AUDITSEO trabalha apenas com SEO?",
+    question: "Vou precisar jogar fora tudo o que a outra agência ou o freelancer já fez?",
     answer:
-      "A atuação conecta SEO técnico, intenção de busca, conteúdo, autoridade de entidade e Search Intelligence. A combinação depende do diagnóstico e da necessidade de cada negócio.",
+      "Não necessariamente — e refazer tudo sem diagnóstico pode destruir sinais que já funcionam. Avaliamos quais páginas atraem demanda, quais conteúdos ainda são úteis, que autoridade foi construída e onde existem duplicidade, canibalização ou problemas técnicos. O que tem valor é preservado; mudanças maiores só entram quando há uma razão clara e um plano para reduzir riscos.",
+  },
+  {
+    question: "O que foi feito para chegar aos resultados que aparecem nos cases?",
+    answer:
+      "Cada projeto parte de um gargalo diferente. A lógica é entender como o público procura a solução, quais páginas disputam essas buscas, o que impede o site de ser encontrado ou escolhido e quais ajustes têm maior impacto potencial. A partir daí, priorizamos a base técnica, a estrutura, a intenção e a qualidade do conteúdo, a autoridade e a jornada de conversão conforme a necessidade. Os gráficos mostram os indicadores registrados no Search Console; eles não permitem atribuir cada clique a uma ação isolada.",
+  },
+  {
+    question: "Como sei se o SEO está trazendo negócio, e não apenas visitas?",
+    answer:
+      "Acompanhamos cada etapa separadamente. O Search Console ajuda a entender visibilidade, consultas e cliques; Analytics e CRM ajudam a relacionar a origem das visitas a formulários, ligações, conversas, oportunidades qualificadas e vendas, quando essa mensuração está configurada. Um relatório de tarefas ou um gráfico de tráfego, sozinho, não comprova faturamento. O objetivo é conectar a evolução da busca ao que importa para a operação.",
+  },
+  {
+    question: "SEO ainda funciona agora que o Google e outras plataformas respondem com IA?",
+    answer:
+      "Sim, mas a estratégia precisa considerar como as pessoas descobrem e avaliam empresas nessa nova jornada. A própria orientação atual do Google explica que recursos generativos da Pesquisa continuam apoiados nos sistemas centrais de classificação e qualidade. Conteúdo útil e confiável, páginas acessíveis e uma presença digital coerente continuam importantes; produzir grande volume de páginas automáticas ou escrever apenas para agradar a IA não é atalho.",
+  },
+  {
+    question: "É possível medir se minha empresa aparece nas respostas de IA?",
+    answer:
+      "No Google, o Search Console já oferece um relatório de performance de IA generativa com impressões e cliques de recursos como AI Overviews e AI Mode, quando a propriedade reúne dados suficientes. Isso não representa todas as respostas do ChatGPT, Gemini ou de outros assistentes, nem comprova geração de leads. Por isso, a leitura precisa combinar os sinais disponíveis em cada ambiente com dados de negócio.",
+  },
+  {
+    question: "Quanto tempo leva para o SEO voltar a funcionar?",
+    answer:
+      "Não existe um prazo sério que sirva para todos os sites. Corrigir um bloqueio técnico pode produzir sinais diferentes de conquistar espaço em um mercado disputado ou recuperar demanda perdida. No início, definimos uma linha de base e marcos verificáveis — correções implantadas, páginas indexadas, evolução por consulta e página, qualidade dos acessos e oportunidades. Assim, a empresa acompanha progresso real sem receber uma promessa artificial de posição ou faturamento.",
   },
 ];
 
@@ -243,6 +298,10 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
             <p className="mt-7 font-mono text-[10px] uppercase tracking-[0.14em] text-[#f8f8f8]/48">
               Contexto real. Objetivos claros. Evidência sem promessas artificiais.
             </p>
+            <p className="mt-4 max-w-2xl text-sm leading-[1.75] text-[#f8f8f8]/58">
+              Os nomes das empresas foram preservados por confidencialidade. Os desafios e indicadores
+              são apresentados sem expor a identidade dos negócios.
+            </p>
           </div>
         </div>
       </section>
@@ -273,11 +332,7 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
               </article>
             ))}
           </div>
-          <div className="mx-auto mt-9 max-w-4xl border-l-[3px] border-[#b28453] pl-5 text-sm leading-[1.8] text-[#11100f]/76 md:mt-12 md:pl-7 md:text-base">
-            Os nomes das empresas foram preservados por confidencialidade. Os gráficos apresentados
-            são recortes de acompanhamento; não substituem a análise de conversões, receita ou
-            outros indicadores de negócio.
-          </div>
+
         </div>
       </section>
 
@@ -319,8 +374,8 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
           <SectionIntro
             light
             eyebrow="Projetos em campo"
-            title="Cinco contextos. Cinco desafios. A mesma exigência: evidência."
-            description="Veja o ponto de partida, o objetivo de cada projeto e um recorte dos dados acompanhados. As empresas permanecem sem identificação pública por respeito à confidencialidade."
+            title="Cinco projetos. Indicadores concretos da presença orgânica."
+            description="Veja o contexto de cada negócio e os números registrados no Google Search Console: cliques, impressões, CTR e posição média no período exibido."
           />
           <div className="mt-12 space-y-6 md:mt-16 md:space-y-8">
             {cases.map((item) => (
@@ -378,6 +433,23 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
                     </div>
                     <div className="border-t border-[#11100f]/10 pt-4">
                       <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#8c613c]">
+                        Indicadores no recorte exibido
+                      </dt>
+                      <dd className="mt-3 grid grid-cols-2 gap-2">
+                        {item.metrics.map((metric) => (
+                          <div key={metric.label} className="rounded-xl bg-[#11100f]/[0.045] px-3 py-3">
+                            <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#8c613c]">
+                              {metric.label}
+                            </span>
+                            <strong className="mt-1 block font-display text-lg font-bold text-[#11100f]">
+                              {metric.value}
+                            </strong>
+                          </div>
+                        ))}
+                      </dd>
+                    </div>
+                    <div className="border-t border-[#11100f]/10 pt-4">
+                      <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#8c613c]">
                         Evidência apresentada
                       </dt>
                       <dd className="mt-1.5 flex gap-2 text-xs leading-[1.7] text-[#11100f]/65">
@@ -394,9 +466,11 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
             ))}
           </div>
           <p className="mx-auto mt-9 max-w-4xl text-center text-xs leading-[1.8] text-[#11100f]/62 md:text-sm">
-            Os gráficos não representam, isoladamente, vendas ou leads. Resultados variam conforme
-            mercado, concorrência, histórico, sazonalidade e ponto de partida. Não há promessa de
-            posição ou prazo.
+            Os totais correspondem à janela exibida nos gráficos: 13/12/2025 a 12/12/2026. Como cada
+            projeto começou em uma data diferente, parte do histórico pode anteceder o início do
+            trabalho; por isso, não atribuímos todo o volume à atuação da AUDITSEO nem tratamos
+            cliques e impressões como vendas ou leads. Para medir impacto incremental, é necessário
+            comparar períodos equivalentes e conectar a busca aos dados de conversão.
           </p>
         </div>
       </section>
@@ -405,23 +479,22 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
         <div className="container mx-auto grid max-w-[1240px] gap-10 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center xl:px-12">
           <div>
             <span className="mb-4 block font-mono text-[11px] font-bold uppercase tracking-[0.17em] text-[#b28453] md:text-xs">
-              Como interpretar a evolução
+              Além do relatório de tarefas
             </span>
             <h2 className="font-display text-[34px] font-bold leading-[1.08] tracking-[-0.035em] text-[#f8f8f8] sm:text-[40px] md:text-[48px]">
-              Uma boa análise separa atividade, sinal e resultado de negócio.
+              Você não precisa de mais uma lista de entregas. Precisa saber o que mudou.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-[1.8] text-[#f8f8f8]/70 md:text-lg">
-              Publicar uma página é atividade. Ganhar impressões é um sinal de visibilidade. Gerar
-              contatos qualificados e receita exige acompanhamento adicional. Nos cases, mostramos o
-              que os dados disponíveis permitem afirmar — e não extrapolamos o que eles não
-              comprovam.
+              Uma tarefa concluída só importa quando ajuda a remover um bloqueio ou capturar uma
+              oportunidade. Por isso, separamos o que foi corrigido, o sinal que mudou na busca e o
+              impacto que pode ser confirmado em contatos, oportunidades e receita.
             </p>
           </div>
           <div className="grid gap-4">
             {[
-              "Atividade: o que foi planejado e executado no projeto.",
-              "Sinal: o que mudou na descoberta, nas impressões e nos cliques.",
-              "Negócio: o que pode ser relacionado a contatos, oportunidades e receita quando existe mensuração adequada.",
+              "Correção: o impedimento técnico ou estratégico que foi identificado e tratado.",
+              "Evolução: o que mudou nas páginas, consultas, impressões, cliques e qualidade dos acessos.",
+              "Negócio: o que chegou a contatos qualificados, oportunidades e receita — quando a mensuração permite confirmar essa relação.",
             ].map((item) => (
               <div
                 key={item}
@@ -443,7 +516,7 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
           <SectionIntro
             light
             eyebrow="Dúvidas comuns"
-            title="O que vale saber ao avaliar um case"
+            title="Perguntas de quem precisa voltar a confiar no SEO"
           />
           <div className="mt-10 divide-y divide-[#11100f]/15 border-y border-[#11100f]/15">
             {faqs.map((faq) => (
@@ -472,11 +545,12 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
             Próximo passo
           </span>
           <h2 className="font-display text-[36px] font-bold leading-[1.08] tracking-[-0.035em] text-[#f8f8f8] sm:text-[44px] md:text-[58px]">
-            Seu negócio pode estar deixando demanda escapar na busca.
+            Antes de investir em mais SEO, descubra o que está travando.
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-[1.8] text-[#f8f8f8]/72 md:text-lg">
-            Traga o contexto da sua empresa. A conversa começa identificando o que os dados mostram,
-            onde estão as limitações e quais oportunidades merecem ser avaliadas primeiro.
+            Se você já tentou agência, freelancer ou uma equipe interna e continua sem respostas,
+            traga o histórico do que foi feito. A conversa começa separando o que funcionou, o que
+            não mudou e qual deveria ser o próximo passo.
           </p>
           <WhatsAppLink className="mt-9">Conversar sobre meu projeto</WhatsAppLink>
         </div>
