@@ -201,7 +201,7 @@ export default function SiteFooter({ onNavigate }: SiteFooterProps) {
               />
             </a>
             <p className="max-w-sm text-xs leading-[1.7] text-[#f8f8f8]/64">
-              Consultoria de Search Intelligence e Autoridade de Entidade. Identificamos os sinais que limitam descoberta, compreensão, confiança e consideração da sua empresa — e coordenamos o plano para evoluir sua presença no Google e nas plataformas de IA.
+              Consultoria em Search Intelligence e Autoridade de Entidade. Identificamos o que limita a descoberta, a compreensão e o reconhecimento da sua empresa como referência em seu mercado. A partir desse diagnóstico, estruturamos um plano de ação para fortalecer sua presença no Google e nas plataformas de IA.
             </p>
           </div>
 
