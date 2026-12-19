@@ -295,3 +295,12 @@ h1, h2, h3, h4, h5 {
 .structure-gallery-scroll::-webkit-scrollbar {
   display: none;
 }
+/* Preserve the existing Parceria page scroll treatment from production. */
+html:has(.parceria-page) {
+  scrollbar-width: none;
+}
+
+html:has(.parceria-page)::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}

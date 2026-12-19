@@ -202,7 +202,7 @@ function WhatsAppLink({
 
 export default function ParceriaPage({ onNavigate }: ParceriaPageProps) {
   return (
-    <main className="overflow-hidden bg-[#11100f] text-[#f8f8f8]">
+    <main className="parceria-page overflow-hidden bg-[#11100f] text-[#f8f8f8]">
       <section className="relative isolate overflow-hidden pb-20 pt-[124px] md:pb-28 md:pt-[158px]">
         <div className="pointer-events-none absolute -right-40 top-8 -z-10 h-[520px] w-[520px] rounded-full bg-[#b28453]/10 blur-[150px]" />
         <div className="pointer-events-none absolute -bottom-48 left-[-180px] -z-10 h-[420px] w-[420px] rounded-full bg-[#b28453]/[0.06] blur-[130px]" />
@@ -212,18 +212,18 @@ export default function ParceriaPage({ onNavigate }: ParceriaPageProps) {
               PARCERIA WHITE-LABEL PARA AGÊNCIAS
             </span>
             <h1 className="font-display text-[42px] font-bold leading-[1.02] tracking-[-0.045em] text-[#f8f8f8] sm:text-[54px] md:text-[72px]">
-              O SEO que você vende no pacote precisa entregar. A gente executa nos bastidores.
+              Parceria para sua agência não perder mais contratos em 2027
             </h1>
             <p className="mt-7 max-w-[820px] text-base leading-[1.8] text-[#f8f8f8]/76 sm:text-lg md:text-xl">
-              Você tem 5, 10, 20 clientes pagando pacote de marketing com SEO incluso. E sabe a verdade: quem segura esses contratos hoje é o social e o Ads. O orgânico não cresce, o cliente percebe — e, na renovação, ele cobra. A AUDITSEO entra como seu braço de SEO: execução especializada, white-label, sem você montar equipe interna.
+              Sua Agência possui contratos exclusivos de SEO ou incluso no marketing? Apresentamos a solução que está deixando os donos de agências animados ao término de um ciclo de contrato.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <WhatsAppLink>Falar no WhatsApp</WhatsAppLink>
+              <WhatsAppLink>Quero ser Parceiro</WhatsAppLink>
               <a
                 href="#como-funciona"
                 className="inline-flex min-h-[54px] items-center justify-center gap-2 rounded-full border border-[#b28453]/45 px-7 py-4 text-sm font-bold text-[#e0d3c3] transition-colors hover:bg-[#b28453]/10 sm:text-base"
               >
-                Ver como funciona
+                Saiba mais
                 <ArrowDown size={17} aria-hidden="true" />
               </a>
             </div>
@@ -268,7 +268,7 @@ export default function ParceriaPage({ onNavigate }: ParceriaPageProps) {
           <SectionIntro
             eyebrow="A virada na renovação"
             title="Um projeto de SEO bem executado muda a conversa da renovação"
-            description="Quando o cliente vê cliques, impressões e evolução de visibilidade mês a mês no Search Console, o pacote deixa de ser apenas uma lista de tarefas e passa a ter uma evolução que pode ser acompanhada."
+            description="Quando o cliente vê cliques, impressões e evolução de visibilidade mês a mês no Search Console, o pacote deixa de ser apenas uma lista de tarefas e passa a ter uma evolução que pode ser acompanhada até a chegada dos primeiros leads."
           />
           <div className="mx-auto mt-12 grid max-w-5xl gap-4 md:mt-16 md:grid-cols-2">
             {deliveryItems.map((item) => (
