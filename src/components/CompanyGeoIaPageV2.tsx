@@ -1,6 +1,7 @@
 import { ArrowRight, Bot, CheckCircle2, FileSearch2, Network, Search, ShieldCheck, Sparkles, Target } from "lucide-react";
 import Header from "./Header";
 import SiteFooter from "./SiteFooter";
+import CommercialLeadForm from "./CommercialLeadForm";
 
 const routeByNav: Record<string, string> = {
   inicio: "/",
@@ -17,20 +18,29 @@ function navigateTo(sectionId: string) {
   window.location.assign(routeByNav[sectionId] || "/");
 }
 
+export const geoIaFaqs = [
+  { question: "GEO substitui o SEO?", answer: "Não. GEO depende de uma base sólida de SEO. Acessibilidade, rastreamento, indexação, conteúdo e autoridade continuam importantes. Nós tratamos GEO como uma camada adicional de descoberta e consideração em interfaces generativas." },
+  { question: "Como sei se minha empresa aparece no ChatGPT?", answer: "Você pode testar perguntas por conta própria, mas as respostas variam. Em uma auditoria GEO, definimos perguntas representativas, registramos plataforma, data, menções, citações, concorrentes e fontes para comparar os resultados de forma organizada." },
+  { question: "Quanto tempo leva para ver resultado?", answer: "Ajustes no site podem ter efeitos em prazos diferentes. Ganhar presença consistente também depende de conteúdo, fontes externas e reputação. Não prometemos um prazo universal." },
+  { question: "Funciona para AI Overviews do Google?", answer: "A análise pode incluir AI Overviews e outras experiências de busca generativa, quando estão disponíveis para o mercado e as consultas avaliadas. Não garantimos que uma página será selecionada como fonte." },
+  { question: "Vocês usam alguma ferramenta própria?", answer: "Combinamos um processo de testes e análise com ferramentas de mercado. O ponto central é a qualidade do conjunto de perguntas, da classificação e da interpretação dos resultados." },
+  { question: "Preciso fazer isso agora?", answer: "Depende do seu mercado e da forma como seus clientes pesquisam fornecedores. Se as interfaces de IA já participam da comparação, vale medir sua presença. Se a base do site ainda é frágil, recomendamos começar pela auditoria SEO." },
+];
+
 const scenarios = [
-  ["Seu concorrente aparece e você não", "A IA cita, menciona ou recomenda concorrentes quando seus compradores fazem perguntas relevantes — e sua empresa fica fora da resposta.", "/blog/chatgpt-nao-cita-meu-site"],
-  ["Sua empresa é descrita de forma errada", "Serviços, especialidades, pessoas ou contexto aparecem incompletos, desatualizados ou inconsistentes nas respostas.", "/blog/como-estruturar-entidade-empresarial"],
-  ["Google funciona, Search AI não", "O site já possui indexação ou tráfego, mas essa presença não se traduz em recuperação, citação ou consideração nas interfaces generativas testadas.", "/blog/site-indexado-mas-ausente-em-search-ai"],
-  ["Você não sabe o que medir", "Existem prints e testes avulsos, mas nenhum baseline fixo para separar menção, citação, recomendação, precisão da entidade e referral.", "/blog/como-medir-visibilidade-em-ia"],
+  ["Sua empresa não aparece", "Seus clientes perguntam às IAs sobre fornecedores do seu mercado, mas sua marca não entra na lista de opções.", "/blog/chatgpt-nao-cita-meu-site"],
+  ["A IA descreve sua empresa de forma errada", "Serviços, especialidades, público ou contexto aparecem incompletos ou inconsistentes nas respostas.", "/blog/como-estruturar-entidade-empresarial"],
+  ["Concorrentes aparecem no seu lugar", "Outras empresas são citadas com frequência em perguntas comerciais relevantes para o seu mercado.", "/blog/chatgpt-nao-cita-meu-site"],
+  ["Você não sabe o que medir", "Há testes isolados, mas falta um baseline para acompanhar presença, descrição da marca e fontes ao longo do tempo.", "/blog/como-medir-visibilidade-em-ia"],
 ];
 
 const deliverables = [
-  ["Baseline Search AI", "Conjunto congelado de prompts por intenção, plataforma, data, idioma e regras de classificação para estabelecer o ponto zero."],
-  ["Auditoria de elegibilidade", "OAI-SearchBot quando relevante, robots.txt, status HTTP, CDN/WAF, renderização e barreiras que podem impedir descoberta."],
-  ["Mapa de entidade", "Organização, especialistas, serviços, categorias, localidades, provas e inconsistências que afetam a representação pública da marca."],
-  ["Gap de intenção e fontes", "Perguntas de descoberta, comparação e decisão que ainda não possuem uma resposta forte — e fontes que hoje sustentam concorrentes ou o mercado."],
-  ["Roadmap de evidência", "Casos, autoria, metodologia, dados, páginas e validações externas que precisam existir para sustentar afirmações reais da empresa."],
-  ["Learning Loop", "Critérios para repetir a medição, registrar mudanças e separar melhoria observada de causalidade inventada."],
+  ["Mapa de presença", "Em quais perguntas e ferramentas a empresa aparece, em quais não aparece e em que contexto."],
+  ["Como a IA descreve sua empresa", "Identificamos se a descrição está correta, incompleta ou errada."],
+  ["Quem aparece no seu lugar", "Concorrentes citados e fontes que sustentam as menções e recomendações observadas."],
+  ["Clareza de marca e conteúdo", "Revisão de informações, páginas e conteúdos para explicar com clareza quem é a empresa, o que faz e para quem."],
+  ["Fontes externas e reputação", "Oportunidades de presença em fontes relevantes do setor, diretórios, avaliações e parcerias reais."],
+  ["Plano de ação priorizado", "Ajustes no site, conteúdo e presença externa, organizados por impacto, esforço e dependências."],
 ];
 
 const principles = [
@@ -55,19 +65,19 @@ export default function CompanyGeoIaPageV2() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_74%_22%,rgba(178,132,83,0.2),transparent_34%)]" />
           <div className="relative mx-auto grid max-w-[1240px] items-center gap-14 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="font-mono text-[12px] font-bold uppercase tracking-[0.16em] text-[#b28453]">CONSULTORIA DE SEARCH AI + GEO</span>
+              <span className="font-mono text-[12px] font-bold uppercase tracking-[0.16em] text-[#b28453]">SEO PARA IA E GEO</span>
               <h1 className="mt-6 max-w-4xl font-display text-[46px] font-bold leading-[1.02] tracking-[-0.045em] sm:text-[60px] md:text-[74px]">
-                Faça sua empresa entrar na busca — e na consideração — sem depender de promessas sobre IA.
+                Quando alguém pergunta à IA sobre o seu mercado, sua empresa aparece?
               </h1>
               <p className="mt-7 max-w-3xl text-lg leading-[1.72] text-[#f8f8f8]/74 md:text-xl">
-                A AUDITSEO combina SEO, Search Intelligence, autoridade de entidade, conteúdo e mensuração para descobrir por que sua marca não é encontrada, compreendida, citada ou considerada quando clientes pesquisam no Google e nas interfaces generativas.
+                Cada vez mais clientes pesquisam no ChatGPT, no Gemini e nos resumos de IA do Google antes de decidir. Nós ajudamos sua empresa a ser encontrada, entendida e citada nessas respostas, com uma consultoria de SEO para IA baseada em dados, não em promessas.
               </p>
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-                <a href="/diagnostico?cenario=geo" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#b28453] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#e0d3c3] hover:text-[#11100f]">
-                  Diagnosticar presença em Search AI <ArrowRight size={15} />
+                <a href="#form-contato-comercial" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#b28453] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#e0d3c3] hover:text-[#11100f]">
+                  Quero saber como minha empresa aparece <ArrowRight size={15} />
                 </a>
-                <a href="/blog/como-ser-recomendado-pelo-chatgpt-como-fornecedor" className="inline-flex items-center justify-center gap-2 rounded-full border border-[#b28453]/38 px-7 py-4 text-sm font-bold transition-colors hover:border-[#b28453] hover:text-[#b28453]">
-                  Ver como pensamos o problema
+                <a href="#o-que-e-geo" className="inline-flex items-center justify-center gap-2 rounded-full border border-[#b28453]/38 px-7 py-4 text-sm font-bold transition-colors hover:border-[#b28453] hover:text-[#b28453]">
+                  Entender o que é GEO
                 </a>
               </div>
               <p className="mt-5 max-w-2xl text-xs leading-[1.65] text-[#f8f8f8]/46">
@@ -92,17 +102,29 @@ export default function CompanyGeoIaPageV2() {
           </div>
         </section>
 
-        <section className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
+        <section id="o-que-e-geo" className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
           <div className="mx-auto max-w-[1240px]">
             <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
               <div>
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c613c]">RESPOSTA DIRETA</span>
-                <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] md:text-5xl">O que uma consultoria de GEO e Search AI deveria fazer?</h2>
+                <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] md:text-5xl">O que é GEO (e por que não é mágica)</h2>
               </div>
               <div className="space-y-5 text-base leading-[1.82] text-[#2a2927]/78 md:text-lg">
-                <p>Ela deveria começar estabelecendo o que a empresa quer conquistar e qual evento está ausente: descoberta, citação de conteúdo, menção da marca, representação correta ou entrada na shortlist de fornecedores.</p>
-                <p>Depois, precisa localizar as condições controláveis que podem estar limitando esse resultado — acesso técnico, página inadequada para a intenção, entidade ambígua, falta de evidência, fontes externas inconsistentes ou ausência de mensuração reproduzível.</p>
-                <p>Na AUDITSEO, GEO não é um pacote separado do SEO. É uma frente de Search Intelligence aplicada quando interfaces generativas participam da jornada de descoberta e decisão.</p>
+                <p>GEO é a sigla para Generative Engine Optimization: o trabalho de preparar sua presença digital para que sistemas de IA consigam encontrar, entender e eventualmente citar informações confiáveis sobre sua empresa.</p>
+                <p>Na prática, nós investigamos três questões: a IA consegue encontrar informações sobre você? Entende quem você é e o que oferece? Encontra fontes e evidências para confiar no que diz?</p>
+                <p>Não existe botão secreto. O trabalho passa por conteúdo útil, estrutura clara, informações consistentes e reputação verificável. GEO amplia o SEO; não o substitui.</p>
+                <div className="border-t border-[#11100f]/10 pt-5 text-sm leading-[1.8]">
+                  <p className="font-semibold">Para aprofundar:</p>
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+                    <a href="/blog/geo-o-que-e-o-que-nao-garante" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">O que GEO pode e não pode garantir</a>
+                    <a href="/blog/como-aparecer-no-chatgpt" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">Como aparecer no ChatGPT</a>
+                    <a href="/blog/schema-ajuda-aparecer-no-chatgpt" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">Schema e presença em IA</a>
+                    <a href="/blog/como-medir-visibilidade-em-ia" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">Como medir visibilidade em IA</a>
+                    <a href="/estudos-busca-ia" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">Estudos sobre busca e IA</a>
+                    <a href="/solucoes/geo-ia-readiness" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">Generative Search Readiness</a>
+                    <a href="/consultoria-seo" className="font-semibold text-[#8c613c] underline-offset-4 hover:underline">Consultoria SEO</a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -127,7 +149,7 @@ export default function CompanyGeoIaPageV2() {
           </div>
         </section>
 
-        <section className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
+        <section  className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
           <div className="mx-auto max-w-[1240px]">
             <div className="max-w-4xl">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c613c]">SE VOCÊ PESQUISOU “AGÊNCIA DE SEO COM GEO”</span>
@@ -156,8 +178,8 @@ export default function CompanyGeoIaPageV2() {
             <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
               <div>
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">O QUE VOCÊ RECEBE</span>
-                <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] md:text-5xl">Entregáveis que deixam hipótese, evidência e próxima ação visíveis.</h2>
-                <p className="mt-6 text-base leading-[1.75] text-[#f8f8f8]/64">O escopo final depende do diagnóstico. Estes são os blocos mais comuns da frente Generative Search Readiness.</p>
+                <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] md:text-5xl">O que vem na auditoria GEO</h2>
+                <p className="mt-6 text-base leading-[1.75] text-[#f8f8f8]/64">Você recebe um retrato organizado da presença atual, das fontes e dos pontos que merecem atenção. O escopo é definido conforme os mercados, produtos e perguntas que importam para sua empresa.</p>
               </div>
               <div className="grid gap-5 md:grid-cols-2">
                 {deliverables.map(([title, text], index) => (
@@ -209,21 +231,75 @@ export default function CompanyGeoIaPageV2() {
           </div>
         </section>
 
-        <section className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
-          <div className="mx-auto max-w-[1120px] rounded-[30px] border border-[#11100f]/10 bg-[#11100f] p-8 text-[#f8f8f8] shadow-[0_30px_90px_rgba(17,16,15,0.22)] md:p-12">
-            <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
-              <div>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">PRÓXIMO PASSO</span>
-                <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] md:text-5xl">Descubra primeiro onde sua presença quebra.</h2>
-                <p className="mt-6 max-w-3xl text-base leading-[1.75] text-[#f8f8f8]/68 md:text-lg">Se sua empresa precisa aparecer melhor no Google, ser compreendida nas IAs ou entrar nas respostas em que concorrentes já são considerados, o diagnóstico separa essas situações antes de montar o roadmap.</p>
-              </div>
-              <div className="flex flex-col gap-4">
-                <a href="/diagnostico?cenario=geo" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#b28453] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#e0d3c3] hover:text-[#11100f]">Iniciar diagnóstico Search AI <ArrowRight size={15} /></a>
-                <a href="/solucoes/geo-ia-readiness" className="inline-flex items-center justify-center gap-2 rounded-full border border-[#b28453]/35 px-7 py-4 text-sm font-bold text-[#e0d3c3] hover:border-[#b28453] hover:text-[#b28453]">Ver Generative Search Readiness</a>
+                <section className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
+          <div className="mx-auto max-w-[1120px]">
+            <div className="rounded-[28px] border border-[#11100f]/10 bg-[#f4eee5] p-8 md:p-10">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c613c]">INVESTIMENTO</span>
+              <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08]">Como funciona o investimento</h2>
+              <p className="mt-6 text-base leading-[1.8] text-[#11100f]/72">
+                A auditoria GEO é um projeto fechado, com escopo, prazo e valor definidos antes de começar. O investimento depende do número de mercados, produtos e perguntas analisadas. O acompanhamento contínuo pode entrar na consultoria SEO ou ser contratado separadamente.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-5">
+                <a href="/consultoria-seo" className="inline-flex items-center gap-2 text-sm font-bold text-[#8c613c] hover:text-[#11100f]">Conheça a consultoria SEO <ArrowRight size={14} /></a>
+                <a href="/auditoria-seo" className="inline-flex items-center gap-2 text-sm font-bold text-[#8c613c] hover:text-[#11100f]">Conheça a auditoria SEO <ArrowRight size={14} /></a>
               </div>
             </div>
           </div>
         </section>
+
+        <section className="bg-[#11100f] px-6 py-20 md:py-28 xl:px-12">
+          <div className="mx-auto max-w-[980px]">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">PERGUNTAS FREQUENTES</span>
+            <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] md:text-5xl">Perguntas frequentes sobre GEO e SEO para IA</h2>
+            <div className="mt-10 space-y-4">
+              {geoIaFaqs.map((faq) => (
+                <details key={faq.question} className="rounded-[18px] border border-[#b28453]/18 bg-[#171614] px-6 py-5 open:border-[#b28453]/45">
+                  <summary className="cursor-pointer list-none font-display text-lg font-bold">{faq.question}</summary>
+                  <p className="mt-4 border-t border-[#b28453]/12 pt-4 text-sm leading-[1.75] text-[#f8f8f8]/68">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
+          <div className="mx-auto max-w-[1120px] rounded-[28px] border border-[#11100f]/10 bg-[#f4eee5] p-8 md:p-10">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#8c613c]">QUEM ESTÁ POR TRÁS DA AUDITSEO</span>
+            <h2 className="mt-5 font-display text-3xl font-bold">Uma consultoria próxima, com responsabilidade especializada.</h2>
+            <p className="mt-5 max-w-4xl text-base leading-[1.8] text-[#11100f]/72">
+              Somos uma consultoria de SEO fundada por Sidney Santos, com base em São Paulo. Trabalhamos com poucos clientes ao mesmo tempo para acompanhar cada projeto de perto. Os diagnósticos e as recomendações passam por revisão especializada, não por um relatório automatizado.
+            </p>
+            <a href="/sobre" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#8c613c] hover:text-[#11100f]">Conheça a AUDITSEO <ArrowRight size={14} /></a>
+          </div>
+        </section>
+
+        <section className="bg-[#11100f] px-6 py-20 md:py-28 xl:px-12">
+          <div className="mx-auto max-w-[1120px] rounded-[30px] border border-[#b28453]/28 bg-[linear-gradient(145deg,rgba(31,30,28,0.97),rgba(13,13,12,0.99))] p-8 shadow-[0_30px_90px_rgba(0,0,0,0.34)] md:p-12">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">PRÓXIMO PASSO</span>
+            <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] md:text-5xl">Vamos descobrir o que a IA diz sobre sua empresa?</h2>
+            <p className="mt-6 max-w-3xl text-base leading-[1.75] text-[#f8f8f8]/68 md:text-lg">
+              Em uma conversa inicial, mostramos alguns testes com perguntas do seu mercado e explicamos o que eles revelam. Sem compromisso.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a href="#form-contato-comercial" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#b28453] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#e0d3c3] hover:text-[#11100f]">Quero saber como minha empresa aparece <ArrowRight size={15} /></a>
+              <a href="/consultoria-seo" className="inline-flex items-center justify-center gap-2 rounded-full border border-[#b28453]/35 px-7 py-4 text-sm font-bold text-[#e0d3c3] hover:border-[#b28453] hover:text-[#b28453]">Ver consultoria SEO</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#e0d3c3] px-6 py-16 text-[#11100f] xl:px-12">
+          <div className="mx-auto max-w-[1120px] rounded-[24px] border border-[#11100f]/10 bg-[#f4eee5] p-8 md:p-10">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8c613c]">OUTRAS FRENTES DE SEO</span>
+            <p className="mt-4 text-base leading-[1.75] text-[#11100f]/72">GEO depende de uma base sólida. Quando o problema está no SEO tradicional, começamos por identificar e corrigir essa fundação.</p>
+            <div className="mt-5 flex flex-wrap gap-5">
+              <a href="/auditoria-seo" className="inline-flex items-center gap-2 text-sm font-bold text-[#8c613c] hover:text-[#11100f]">Auditoria SEO <ArrowRight size={14} /></a>
+              <a href="/consultoria-seo" className="inline-flex items-center gap-2 text-sm font-bold text-[#8c613c] hover:text-[#11100f]">Consultoria SEO <ArrowRight size={14} /></a>
+            </div>
+          </div>
+        </section>
+        <div id="form-contato-comercial" className="scroll-mt-24">
+          <CommercialLeadForm serviceName="Consultoria GEO e SEO para IA" />
+        </div>
       </main>
       <SiteFooter onNavigate={navigateTo} />
     </div>

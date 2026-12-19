@@ -15,12 +15,16 @@ export const serviceArticleRelations: Record<string, ServiceAuthorityLink[]> = {
     { eyebrow: "GUIA EDITORIAL", title: "Auditoria SEO: o que deve conter", text: "O artigo educa sobre escopo, evidência, priorização e validação sem substituir a página comercial da auditoria.", href: "/blog/auditoria-seo-o-que-deve-conter" },
     { eyebrow: "CASE APLICADO", title: "Auditoria SEO aplicada na própria AUDITSEO", text: "Mostra como o método foi usado em um caso real, com baseline, achados, intervenções e limites de atribuição.", href: "/blog/auditoria-seo-aplicada-auditseo" },
     { eyebrow: "DIAGNÓSTICO SEARCH AI", title: "Meu site aparece no Google, mas não nas IAs: o que investigar?", text: "Separa indexação de recuperação, entendimento, confiança e citabilidade antes de prescrever mais conteúdo ou schema.", href: "/blog/site-indexado-mas-ausente-em-search-ai" },
+    { eyebrow: "INDEXAÇÃO E DEMANDA", title: "Site indexado, mas sem impressões", text: "Mostra como investigar a ausência de consultas e impressões antes de concluir que falta conteúdo.", href: "/blog/site-indexado-sem-impressoes" },
+    { eyebrow: "PRÉ-LANÇAMENTO", title: "Checklist SEO antes de lançar um site", text: "Ajuda a evitar erros técnicos e de arquitetura antes de uma publicação ou migração.", href: "/blog/checklist-seo-antes-lancar-site" },
   ],
   "/consultoria-seo": [
     { eyebrow: "SÃO PAULO", title: "Agência de SEO em São Paulo: como escolher", text: "Guia para compradores que começaram pela busca local e precisam comparar agência, consultoria e capacidade interna antes de contratar.", href: "/blog/agencia-seo-sao-paulo-como-escolher" },
     { eyebrow: "BUYER GUIDE", title: "Como escolher uma consultoria de SEO", text: "Critérios para avaliar método, transparência, escopo, mensuração e aderência ao contexto da empresa.", href: "/blog/como-escolher-consultoria-seo" },
     { eyebrow: "SEARCH AI", title: "Por que o ChatGPT mostra seu concorrente e não você?", text: "Um diagnóstico para separar citação, menção, recomendação, intenção, entidade, evidência e fontes antes de definir a intervenção.", href: "/blog/chatgpt-nao-cita-meu-site" },
     { eyebrow: "FUNDAMENTO", title: "O que é Search Intelligence", text: "A disciplina usada pela AUDITSEO para conectar técnica, conteúdo, autoridade, IA e resultado em um mesmo sistema de decisão.", href: "/blog/o-que-e-search-intelligence" },
+    { eyebrow: "ENTREGÁVEIS", title: "O que uma consultoria SEO deve entregar", text: "Critérios para avaliar prioridades, acompanhamento, responsabilidades e valor do trabalho consultivo.", href: "/blog/o-que-consultoria-seo-deve-entregar" },
+    { eyebrow: "INVESTIMENTO", title: "Quanto custa consultoria SEO, GEO e IA", text: "Explica os fatores que influenciam escopo e investimento, sem tabelas de preço desconectadas do cenário.", href: "/blog/quanto-custa-consultoria-seo-geo-ia" },
   ],
   "/solucoes/projetos-comecando-do-zero": [
     { eyebrow: "PRÉ-LANÇAMENTO", title: "Checklist SEO antes de lançar um site", text: "Arquitetura, HTTP, robots, canonicals, sitemap, conteúdo, entidade, medição e smoke que precisam estar definidos antes do go-live.", href: "/blog/checklist-seo-antes-lancar-site" },

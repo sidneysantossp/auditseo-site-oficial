@@ -35,32 +35,32 @@ export default function ObrigadoPage() {
             </span>
 
             <h1 className="mx-auto mt-6 max-w-4xl font-display text-[46px] font-bold leading-[1.03] tracking-[-0.04em] text-[#f8f8f8] sm:text-[58px] md:text-[72px]">
-              Recebemos suas informações.
+              Recebemos sua mensagem. Obrigado por confiar na gente.
             </h1>
 
             <p className="mx-auto mt-7 max-w-3xl text-lg leading-[1.7] text-[#f8f8f8]/72 md:text-xl">
-              Vamos analisar o contexto informado antes de retornar pelo canal de contato enviado. A primeira conversa é para entender o cenário, as prioridades e se a AUDITSEO pode contribuir de forma estratégica.
+              Vamos dar uma olhada no seu site antes de responder, para que a conversa já comece com algo útil. Você receberá um e-mail nosso para combinar os próximos passos.
             </p>
 
             <div className="mx-auto mt-10 max-w-3xl rounded-[22px] border border-[#b28453]/24 bg-[#171614] p-7 text-left shadow-[0_24px_70px_rgba(0,0,0,0.24)] md:p-8">
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#b28453]">PRÓXIMO PASSO</p>
               <p className="mt-4 text-[15px] leading-[1.75] text-[#e0d3c3]/82 md:text-base">
-                Enquanto analisamos sua solicitação, você pode conhecer o Método S.I.G.N.A.L. e as soluções de Inteligência de Busca e Autoridade de Entidade que orientam nossa atuação.
+                Enquanto isso, se quiser entender melhor como pensamos, este guia é um bom começo.
               </p>
             </div>
 
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
               <a
-                href="/metodo-signal"
+                href="/blog/como-escolher-consultoria-seo"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#b28453] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#e0d3c3] hover:text-[#11100f]"
               >
-                Conhecer o método S.I.G.N.A.L. <ArrowRight size={15} />
+                Como escolher uma consultoria SEO <ArrowRight size={15} />
               </a>
               <a
-                href="/solucoes"
+                href="/consultoria-seo"
                 className="inline-flex items-center justify-center rounded-full border border-[#b28453]/38 px-7 py-4 text-sm font-bold text-[#f8f8f8] transition-colors hover:border-[#b28453] hover:text-[#b28453]"
               >
-                Ver soluções
+                Conhecer a consultoria SEO
               </a>
             </div>
           </div>

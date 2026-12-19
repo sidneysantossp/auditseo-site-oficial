@@ -29,7 +29,7 @@ const LeadSchema = z
     if (!data.nome) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["nome"], message: "Nome obrigatório" });
     }
-    if (!data.whatsapp) {
+    if (data.kind === "diagnostic" && !data.whatsapp) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["whatsapp"], message: "WhatsApp obrigatório" });
     }
     if (data.kind === "consultation" && !data.site) {
