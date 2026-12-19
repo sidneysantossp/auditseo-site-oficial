@@ -47,7 +47,12 @@ export default function Header({ onNavClick }: HeaderProps) {
           <nav className="hidden items-center gap-8 text-[14px] font-medium tracking-[0.01em] text-[#f4eee8]/82 lg:flex xl:gap-10">
             <button onClick={() => go("solucoes")} className="transition-colors hover:text-[#d7a45f]">Soluções</button>
             <a href="/blog/framework-crawl-index-retrieve-understand-trust-cite" className="transition-colors hover:text-[#d7a45f]">Framework</a>
-            <a href="/cases" className="transition-colors hover:text-[#d7a45f]">Cases</a>
+            <a
+              href="/cases"
+              className="transition-colors hover:text-[#d7a45f]"
+            >
+              Cases
+            </a>
             <button onClick={() => go("conteudo")} className="transition-colors hover:text-[#d7a45f]">Conteúdos</button>
             <a href="/sobre" className="transition-colors hover:text-[#d7a45f]">Sobre</a>
             <a
