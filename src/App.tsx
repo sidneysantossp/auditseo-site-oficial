@@ -10,6 +10,7 @@ import SolutionsSection from "./components/SolutionsSection";
 import DiagnosticSection from "./components/DiagnosticSection";
 import FAQSection from "./components/FAQSection";
 import ParceriaPage from "./components/ParceriaPage";
+import CasesPage from "./components/CasesPage";
 import MetodoSignalPage from "./components/MetodoSignalPage";
 import SolucoesPage from "./components/SolucoesPage";
 import GeoIaPage from "./components/GeoIaPage";
@@ -41,6 +42,12 @@ const routeMetadata: Record<string, { title: string; description: string; active
       "Sua agência vende SEO. A AUDITSEO executa nos bastidores com operação especializada, entregas white-label e transparência nos dados.",
     activeSection: "parceria",
     robots: "noindex,nofollow",
+  },
+  "/cases": {
+    title: "Cases de SEO e Search Intelligence | AUDITSEO",
+    description:
+      "Conheça projetos atendidos pela AUDITSEO, os desafios de cada negócio, os objetivos definidos e as evidências acompanhadas na busca orgânica.",
+    activeSection: "cases",
   },
   "/para-agencias": {
     title: "Parceria Estratégica para Agências | AUDITSEO",
@@ -404,6 +411,15 @@ export default function App() {
       <div className="bg-[#11100f] text-[#f8f8f8] font-sans antialiased selection:bg-[#b28453] selection:text-[#ffffff]">
         <Header onNavClick={handleScrollToSection} activeSection="parceria" />
         <ParceriaPage onNavigate={handleScrollToSection} />
+      </div>
+    );
+  }
+
+  if (currentPath === "/cases") {
+    return (
+      <div className="bg-[#11100f] text-[#f8f8f8] font-sans antialiased selection:bg-[#b28453] selection:text-[#ffffff]">
+        <Header onNavClick={handleScrollToSection} activeSection="cases" />
+        <CasesPage onNavigate={handleScrollToSection} />
       </div>
     );
   }
