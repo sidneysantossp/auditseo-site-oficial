@@ -26,7 +26,8 @@ export const Route = createFileRoute("/autor/sidney-santos")({
             "@id": "https://www.auditseo.com.br/#organization",
           },
           sameAs: [
-            "https://br.linkedin.com/in/sidney-especialista-em-seo",
+            "https://www.instagram.com/sidneyespecialistaseo/",
+            "https://www.linkedin.com/in/sidney-especialista-em-seo/",
           ],
           knowsAbout: [
             "SEO técnico",
