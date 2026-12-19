@@ -164,7 +164,8 @@ const faqs = [
       "Não começamos exigindo a troca de fornecedor. Primeiro colocamos lado a lado o objetivo contratado, o que foi planejado, o que realmente entrou no ar e o que mudou nos dados. Assim é possível distinguir falta de execução, prioridade equivocada, impedimento técnico, expectativa fora da realidade ou ausência de mensuração. O diagnóstico ajuda a decidir se a equipe atual precisa de direção, se o plano deve mudar ou se a relação já não faz sentido.",
   },
   {
-    question: "Já contratei agência, freelancer e até tentei fazer SEO internamente. Por que nada funcionou?",
+    question:
+      "Já contratei agência, freelancer e até tentei fazer SEO internamente. Por que nada funcionou?",
     answer:
       "Porque uma sequência de tarefas não garante que o problema certo esteja sendo resolvido. Publicar artigos, comprar links ou ajustar títulos pode ter pouco efeito quando as páginas não são indexadas, a arquitetura confunde o buscador, o conteúdo não corresponde à intenção ou os concorrentes respondem melhor à demanda. Antes de acrescentar mais entregas, investigamos onde a descoberta está falhando e qual gargalo merece prioridade.",
   },
@@ -299,8 +300,8 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
               Contexto real. Objetivos claros. Evidência sem promessas artificiais.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-[1.75] text-[#f8f8f8]/58">
-              Os nomes das empresas foram preservados por confidencialidade. Os desafios e indicadores
-              são apresentados sem expor a identidade dos negócios.
+              Os nomes das empresas foram preservados por confidencialidade. Os desafios e
+              indicadores são apresentados sem expor a identidade dos negócios.
             </p>
           </div>
         </div>
@@ -332,7 +333,6 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
               </article>
             ))}
           </div>
-
         </div>
       </section>
 
@@ -437,7 +437,10 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
                       </dt>
                       <dd className="mt-3 grid grid-cols-2 gap-2">
                         {item.metrics.map((metric) => (
-                          <div key={metric.label} className="rounded-xl bg-[#11100f]/[0.045] px-3 py-3">
+                          <div
+                            key={metric.label}
+                            className="rounded-xl bg-[#11100f]/[0.045] px-3 py-3"
+                          >
                             <span className="block font-mono text-[9px] font-bold uppercase tracking-[0.12em] text-[#8c613c]">
                               {metric.label}
                             </span>
