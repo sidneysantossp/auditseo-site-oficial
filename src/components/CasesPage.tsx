@@ -519,7 +519,7 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
           <SectionIntro
             light
             eyebrow="Dúvidas comuns"
-            title="Perguntas de quem precisa voltar a confiar no SEO"
+            title="Perguntas Frequentes"
           />
           <div className="mt-10 divide-y divide-[#11100f]/15 border-y border-[#11100f]/15">
             {faqs.map((faq) => (
