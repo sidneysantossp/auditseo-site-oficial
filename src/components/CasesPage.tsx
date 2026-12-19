@@ -30,8 +30,7 @@ const cases = [
       "Uma clínica com boa reputação tinha presença limitada nas buscas de pessoas que procuravam atendimento. A chegada de novos pacientes dependia principalmente de indicações.",
     objective:
       "Ampliar a descoberta local por pessoas que procuram atendimento em saúde mental e criar mais oportunidades de agendamento a partir da busca orgânica.",
-    evidence:
-      "Recorte de evolução de cliques e impressões acompanhado no Google Search Console.",
+    evidence: "Recorte de evolução de cliques e impressões acompanhado no Google Search Console.",
   },
   {
     number: "02",
@@ -44,8 +43,7 @@ const cases = [
       "Um consultório particular disputava atenção em um mercado local no qual famílias encontravam outros profissionais antes de chegar à clínica.",
     objective:
       "Fortalecer a presença do consultório nas buscas relevantes da região e ampliar as oportunidades de contato direto para atendimento particular.",
-    evidence:
-      "Recorte de evolução de cliques e impressões acompanhado no Google Search Console.",
+    evidence: "Recorte de evolução de cliques e impressões acompanhado no Google Search Console.",
   },
   {
     number: "03",
@@ -58,8 +56,7 @@ const cases = [
       "A loja dependia da mídia paga para gerar descoberta e vendas. Na busca orgânica, a marca tinha pouca presença diante de concorrentes que ocupavam os espaços de pesquisa.",
     objective:
       "Desenvolver a busca orgânica como canal adicional de descoberta de produtos e oportunidades de venda, reduzindo a dependência exclusiva de cliques pagos.",
-    evidence:
-      "Recorte de evolução de cliques e impressões acompanhado no Google Search Console.",
+    evidence: "Recorte de evolução de cliques e impressões acompanhado no Google Search Console.",
   },
   {
     number: "04",
@@ -72,8 +69,7 @@ const cases = [
       "O SEO fazia parte do pacote de marketing, mas a evolução orgânica não estava clara para o cliente. A renovação do contrato exigia uma conversa sustentada por evidências compreensíveis.",
     objective:
       "Organizar prioridades e tornar a evolução orgânica acompanhável, contribuindo para uma discussão de renovação baseada em trabalho e sinais observáveis — não apenas em tarefas executadas.",
-    evidence:
-      "Recorte de evolução de cliques e impressões acompanhado no Google Search Console.",
+    evidence: "Recorte de evolução de cliques e impressões acompanhado no Google Search Console.",
   },
   {
     number: "05",
@@ -86,8 +82,7 @@ const cases = [
       "A operação comercial dependia de indicações e relacionamento. Empresas que pesquisavam soluções de câmbio encontravam, com mais facilidade, outros fornecedores.",
     objective:
       "Fortalecer a presença nas buscas de empresas que precisam de soluções de câmbio e desenvolver um canal de descoberta além da rede de relacionamentos.",
-    evidence:
-      "Recorte de evolução de cliques e impressões acompanhado no Google Search Console.",
+    evidence: "Recorte de evolução de cliques e impressões acompanhado no Google Search Console.",
   },
 ];
 
@@ -193,13 +188,7 @@ function SectionIntro({
   );
 }
 
-function WhatsAppLink({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+function WhatsAppLink({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <a
       href={whatsappHref}
@@ -231,7 +220,9 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
               SEO deixa de ser promessa quando o trabalho pode ser acompanhado.
             </h1>
             <p className="mt-7 max-w-[850px] text-base leading-[1.8] text-[#f8f8f8]/76 sm:text-lg md:text-xl">
-              Cada projeto começa em um contexto diferente. Aqui você encontra recortes de desafios atendidos pela AUDITSEO, os objetivos definidos para cada operação e as evidências que ajudam a acompanhar a presença orgânica ao longo do tempo.
+              Cada projeto começa em um contexto diferente. Aqui você encontra recortes de desafios
+              atendidos pela AUDITSEO, os objetivos definidos para cada operação e as evidências que
+              ajudam a acompanhar a presença orgânica ao longo do tempo.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
@@ -283,7 +274,9 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
             ))}
           </div>
           <div className="mx-auto mt-9 max-w-4xl border-l-[3px] border-[#b28453] pl-5 text-sm leading-[1.8] text-[#11100f]/76 md:mt-12 md:pl-7 md:text-base">
-            Os nomes das empresas foram preservados por confidencialidade. Os gráficos apresentados são recortes de acompanhamento; não substituem a análise de conversões, receita ou outros indicadores de negócio.
+            Os nomes das empresas foram preservados por confidencialidade. Os gráficos apresentados
+            são recortes de acompanhamento; não substituem a análise de conversões, receita ou
+            outros indicadores de negócio.
           </div>
         </div>
       </section>
@@ -388,7 +381,10 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
                         Evidência apresentada
                       </dt>
                       <dd className="mt-1.5 flex gap-2 text-xs leading-[1.7] text-[#11100f]/65">
-                        <BarChart3 className="mt-0.5 h-4 w-4 shrink-0 text-[#8c613c]" aria-hidden="true" />
+                        <BarChart3
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#8c613c]"
+                          aria-hidden="true"
+                        />
                         {item.evidence}
                       </dd>
                     </div>
@@ -398,7 +394,9 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
             ))}
           </div>
           <p className="mx-auto mt-9 max-w-4xl text-center text-xs leading-[1.8] text-[#11100f]/62 md:text-sm">
-            Os gráficos não representam, isoladamente, vendas ou leads. Resultados variam conforme mercado, concorrência, histórico, sazonalidade e ponto de partida. Não há promessa de posição ou prazo.
+            Os gráficos não representam, isoladamente, vendas ou leads. Resultados variam conforme
+            mercado, concorrência, histórico, sazonalidade e ponto de partida. Não há promessa de
+            posição ou prazo.
           </p>
         </div>
       </section>
@@ -413,7 +411,10 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
               Uma boa análise separa atividade, sinal e resultado de negócio.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-[1.8] text-[#f8f8f8]/70 md:text-lg">
-              Publicar uma página é atividade. Ganhar impressões é um sinal de visibilidade. Gerar contatos qualificados e receita exige acompanhamento adicional. Nos cases, mostramos o que os dados disponíveis permitem afirmar — e não extrapolamos o que eles não comprovam.
+              Publicar uma página é atividade. Ganhar impressões é um sinal de visibilidade. Gerar
+              contatos qualificados e receita exige acompanhamento adicional. Nos cases, mostramos o
+              que os dados disponíveis permitem afirmar — e não extrapolamos o que eles não
+              comprovam.
             </p>
           </div>
           <div className="grid gap-4">
@@ -426,10 +427,11 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
                 key={item}
                 className="flex items-start gap-4 rounded-2xl border border-[#b28453]/20 bg-[#171614] p-6"
               >
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#b28453]" aria-hidden="true" />
-                <p className="text-sm leading-[1.75] text-[#f8f8f8]/78 md:text-base">
-                  {item}
-                </p>
+                <ShieldCheck
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#b28453]"
+                  aria-hidden="true"
+                />
+                <p className="text-sm leading-[1.75] text-[#f8f8f8]/78 md:text-base">{item}</p>
               </div>
             ))}
           </div>
@@ -438,14 +440,20 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
 
       <section id="faq" className="scroll-mt-24 bg-[#e0d3c3] py-20 text-[#11100f] md:py-28">
         <div className="container mx-auto max-w-[980px] px-6 xl:px-12">
-          <SectionIntro light eyebrow="Dúvidas comuns" title="O que vale saber ao avaliar um case" />
+          <SectionIntro
+            light
+            eyebrow="Dúvidas comuns"
+            title="O que vale saber ao avaliar um case"
+          />
           <div className="mt-10 divide-y divide-[#11100f]/15 border-y border-[#11100f]/15">
             {faqs.map((faq) => (
               <details key={faq.question} className="group py-6">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-display text-lg font-bold leading-snug marker:hidden sm:text-xl">
                   {faq.question}
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#b28453]/45 text-[#8c613c] transition-transform group-open:rotate-45">
-                    <span aria-hidden="true" className="text-xl font-normal">+</span>
+                    <span aria-hidden="true" className="text-xl font-normal">
+                      +
+                    </span>
                   </span>
                 </summary>
                 <p className="max-w-3xl pr-10 pt-4 text-sm leading-[1.8] text-[#11100f]/72 md:text-base">
@@ -467,7 +475,8 @@ export default function CasesPage({ onNavigate }: CasesPageProps) {
             Seu negócio pode estar deixando demanda escapar na busca.
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-[1.8] text-[#f8f8f8]/72 md:text-lg">
-            Traga o contexto da sua empresa. A conversa começa identificando o que os dados mostram, onde estão as limitações e quais oportunidades merecem ser avaliadas primeiro.
+            Traga o contexto da sua empresa. A conversa começa identificando o que os dados mostram,
+            onde estão as limitações e quais oportunidades merecem ser avaliadas primeiro.
           </p>
           <WhatsAppLink className="mt-9">Conversar sobre meu projeto</WhatsAppLink>
         </div>
