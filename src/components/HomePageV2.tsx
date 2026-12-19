@@ -1,9 +1,17 @@
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { allBlogArticles } from "@/content/editorialArchitecture";
 import { getArticleVisual } from "@/content/articleVisuals";
 import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "./ui/carousel";
+import {
   ArrowRight,
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
   BookOpen,
   CheckCircle2,
   Compass,
@@ -139,6 +147,34 @@ function SectionTitle({ eyebrow, title, text, dark = true, center = false }: { e
 }
 
 export default function HomePageV2() {
+  const [blogCarouselApi, setBlogCarouselApi] = useState<CarouselApi | null>(null);
+  const [blogCarouselIndex, setBlogCarouselIndex] = useState(0);
+
+  useEffect(() => {
+    if (!blogCarouselApi) return;
+
+    const updateIndex = () => setBlogCarouselIndex(blogCarouselApi.selectedScrollSnap());
+    blogCarouselApi.on("select", updateIndex);
+    blogCarouselApi.on("reInit", updateIndex);
+    updateIndex();
+
+    return () => {
+      blogCarouselApi.off("select", updateIndex);
+      blogCarouselApi.off("reInit", updateIndex);
+    };
+  }, [blogCarouselApi]);
+
+  useEffect(() => {
+    if (!blogCarouselApi) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const rotation = window.setInterval(() => {
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      if (isMobile && document.visibilityState === "visible") blogCarouselApi.scrollNext();
+    }, 5200);
+
+    return () => window.clearInterval(rotation);
+  }, [blogCarouselApi]);
   return (
     <main className="bg-[#11100f] text-[#f8f8f8]">
       <Header onNavClick={navigate} activeSection="" />
@@ -269,43 +305,86 @@ export default function HomePageV2() {
             title="Análises para entender o que está mudando na busca."
             text="Conteúdos, critérios e evidências da AUDITSEO para acompanhar SEO, Search Intelligence, autoridade de entidade e experiências de IA."
           />
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {latestBlogArticles.map((article) => {
-              const visual = getArticleVisual(article);
-              return (
-                <a
-                  key={article.slug}
-                  href={"/blog/" + article.slug}
-                  className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#b28453]/22 bg-[#171614] transition-all hover:-translate-y-1 hover:border-[#b28453]/55"
+          <Carousel
+            className="mt-14"
+            opts={{
+              align: "start",
+              loop: true,
+              breakpoints: { "(min-width: 768px)": { active: false } },
+            }}
+            setApi={(api) => setBlogCarouselApi(api)}
+          >
+            <CarouselContent className="ml-0 gap-6 md:grid md:grid-cols-3">
+              {latestBlogArticles.map((article) => {
+                const visual = getArticleVisual(article);
+                return (
+                  <CarouselItem key={article.slug} className="pl-0 md:basis-auto md:grow md:shrink">
+                    <a
+                      href={"/blog/" + article.slug}
+                      className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#b28453]/22 bg-[#171614] transition-all hover:-translate-y-1 hover:border-[#b28453]/55"
+                    >
+                      <div className="overflow-hidden border-b border-[#b28453]/14 bg-[#0f0e0d]">
+                        <img
+                          src={visual.src}
+                          alt={visual.alt}
+                          width={visual.width}
+                          height={visual.height}
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-[1200/630] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                      </div>
+                      <div className="flex flex-1 flex-col p-7">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#b28453]">{article.eyebrow}</span>
+                          <span className="inline-flex items-center gap-2 text-[11px] text-[#f8f8f8]/48">
+                            <CalendarDays size={13} /> {formatBlogDate(article.publishedAt)}
+                          </span>
+                        </div>
+                        <h3 className="mt-5 font-display text-2xl font-bold leading-[1.15] text-[#f8f8f8]">{article.title}</h3>
+                        <p className="mt-4 text-sm leading-[1.7] text-[#f8f8f8]/64">{article.description}</p>
+                        <span className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold text-[#e0d3c3] group-hover:text-[#b28453]">
+                          Ler artigo <ArrowRight size={14} />
+                        </span>
+                      </div>
+                    </a>
+                  </CarouselItem>
+                );
+              })}
+            </CarouselContent>
+            <div className="mt-7 flex items-center justify-between md:hidden">
+              <div className="flex items-center gap-2" aria-label="Selecionar publicação">
+                {latestBlogArticles.map((article, index) => (
+                  <button
+                    key={article.slug}
+                    type="button"
+                    onClick={() => blogCarouselApi?.scrollTo(index)}
+                    aria-label={"Ir para publicação " + (index + 1) + ": " + article.title}
+                    aria-current={blogCarouselIndex === index ? "true" : undefined}
+                    className={blogCarouselIndex === index ? "h-2 w-7 rounded-full bg-[#b28453] transition-all" : "h-2 w-2 rounded-full bg-[#f8f8f8]/28 transition-all hover:bg-[#b28453]/70"}
+                  />
+                ))}
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => blogCarouselApi?.scrollPrev()}
+                  aria-label="Publicação anterior"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#b28453]/35 text-[#e0d3c3] transition-colors hover:border-[#b28453] hover:text-[#b28453]"
                 >
-                  <div className="overflow-hidden border-b border-[#b28453]/14 bg-[#0f0e0d]">
-                    <img
-                      src={visual.src}
-                      alt={visual.alt}
-                      width={visual.width}
-                      height={visual.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[1200/630] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-7">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#b28453]">{article.eyebrow}</span>
-                      <span className="inline-flex items-center gap-2 text-[11px] text-[#f8f8f8]/48">
-                        <CalendarDays size={13} /> {formatBlogDate(article.publishedAt)}
-                      </span>
-                    </div>
-                    <h3 className="mt-5 font-display text-2xl font-bold leading-[1.15] text-[#f8f8f8]">{article.title}</h3>
-                    <p className="mt-4 text-sm leading-[1.7] text-[#f8f8f8]/64">{article.description}</p>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold text-[#e0d3c3] group-hover:text-[#b28453]">
-                      Ler artigo <ArrowRight size={14} />
-                    </span>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => blogCarouselApi?.scrollNext()}
+                  aria-label="Próxima publicação"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#b28453]/35 text-[#e0d3c3] transition-colors hover:border-[#b28453] hover:text-[#b28453]"
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+            </div>
+          </Carousel>
           <div className="mt-12 flex justify-center">
             <a
               href="/blog"
