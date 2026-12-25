@@ -1,6 +1,7 @@
 import { ArrowRight, FileText } from "lucide-react";
 import Header from "./Header";
 import SiteFooter from "./SiteFooter";
+import ProvaEmDados from "./ProvaEmDados";
 
 const routeByNav: Record<string, string> = {
   inicio: "/",
@@ -36,6 +37,8 @@ export default function CasesPage() {
             </p>
           </div>
         </section>
+
+        <ProvaEmDados id="prova-em-dados" />
 
         <section className="px-6 pb-20 md:pb-28 xl:px-12">
           <div className="mx-auto max-w-[1240px]">

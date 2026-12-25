@@ -7,6 +7,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import SiteFooter from "./SiteFooter";
+import ProvaEmDados from "./ProvaEmDados";
 
 interface ParceriaPageProps {
   onNavigate: (targetId: string) => void;
@@ -15,63 +16,7 @@ interface ParceriaPageProps {
 const whatsappHref =
   "https://wa.me/5511996384376?text=Ol%C3%A1%2C%20Sidney!%20Gostaria%20de%20bater%20um%20papo%20sobre%20como%20funciona%20a%20parceria%20para%20ag%C3%AAncias%20da%20AUDITSEO.";
 
-const cases = [
-  {
-    number: "01",
-    title: "Psiquiatria — agenda dependente de indicação",
-    image: "/media/cases/case-01-psiquiatria-gsc.png",
-    alt: "Google Search Console do projeto de psiquiatria, com evolução de cliques e impressões entre dezembro de 2025 e dezembro de 2026.",
-    start: "Janeiro de 2026",
-    situation:
-      "Clínica com boa reputação, mas pouca visibilidade nas buscas de quem procura ajuda. A chegada de novos pacientes dependia quase exclusivamente de indicações.",
-    goal:
-      "Ampliar a presença nas buscas locais de pessoas que procuram tratamento e transformar essa descoberta em oportunidades de agendamento, sem depender apenas de indicação ou Ads.",
-  },
-  {
-    number: "02",
-    title: "Pediatria particular — a mãe pesquisava, achava o concorrente",
-    image: "/media/cases/case-02-pediatria-gsc.png",
-    alt: "Google Search Console do projeto de pediatria particular, com evolução de cliques e impressões entre dezembro de 2025 e dezembro de 2026.",
-    start: "Fevereiro de 2026",
-    situation:
-      "Consultório particular com agenda disputada. Quando uma mãe pesquisava por pediatra na cidade, outros nomes apareciam antes e concentravam a descoberta.",
-    goal:
-      "Fortalecer a presença do consultório nas buscas de mães da região e ampliar a agenda particular sem depender apenas de indicação ou Ads.",
-  },
-  {
-    number: "03",
-    title: "E-commerce de vinhos — vendia no Ads, invisível no Google",
-    image: "/media/cases/case-03-ecommerce-vinhos-gsc.png",
-    alt: "Google Search Console do e-commerce de vinhos, com evolução de cliques e impressões entre dezembro de 2025 e dezembro de 2026.",
-    start: "Março de 2026",
-    situation:
-      "Loja dependente de mídia paga. Na busca orgânica, a marca tinha pouca presença enquanto concorrentes ocupavam o espaço de descoberta.",
-    goal:
-      "Desenvolver a busca orgânica como canal próprio de descoberta e venda, reduzindo a dependência exclusiva dos cliques pagos.",
-  },
-  {
-    number: "04",
-    title: "Energia solar — o contrato que quase não renovou",
-    image: "/media/cases/case-04-energia-solar-gsc.png",
-    alt: "Google Search Console do projeto de energia solar, com evolução de cliques e impressões entre dezembro de 2025 e dezembro de 2026.",
-    start: "Março de 2026 — plano emergencial de 90 dias proposto após o início da parceria",
-    situation:
-      "SEO estava incluído no pacote, mas o orgânico permanecia parado e a renovação estava apertada. O projeto precisava transformar execução em evidência compreensível para o cliente.",
-    goal:
-      "Transformar a evolução orgânica em argumento para a renovação de 2027. A conversa, que começou como defesa do contrato, passou a abrir espaço para expansão.",
-  },
-  {
-    number: "05",
-    title: "Câmbio — empresa que só fechava por relacionamento",
-    image: "/media/cases/case-05-cambio-gsc.png",
-    alt: "Google Search Console do projeto de câmbio, com evolução de cliques e impressões entre dezembro de 2025 e dezembro de 2026.",
-    start: "Fevereiro de 2026",
-    situation:
-      "Operação dependente de indicações e relacionamento comercial. No Google, empresas que procuravam soluções de câmbio encontravam principalmente os concorrentes.",
-    goal:
-      "Aumentar a presença nas buscas de empresas que precisam de câmbio e abrir um canal de demanda além do relacionamento comercial.",
-  },
-];
+
 
 const painPoints = [
   "O cliente paga pelo pacote completo, mas o SEO virou item de checklist: um texto por mês, ajuste de título e relatório que ninguém lê.",
@@ -285,80 +230,9 @@ export default function ParceriaPage({ onNavigate }: ParceriaPageProps) {
           </div>
           <p className="mx-auto mt-9 max-w-3xl text-center text-sm leading-[1.75] text-[#e0d3c3]/70 md:text-base">
             Não prometemos “topo do Google”. Posições e prazos dependem do mercado, da concorrência e do ponto de partida de cada projeto.
-          </p>
-        </div>
-      </section>
+           <ProvaEmDados />
 
-      <section id="resultados" className="scroll-mt-24 bg-[#e0d3c3] py-20 text-[#11100f] md:py-28">
-        <div className="container mx-auto max-w-[1320px] px-6 xl:px-12">
-          <SectionIntro
-            light
-            eyebrow="Prova em dados"
-            title="Resultados de projetos executados com agências parceiras"
-            description="Prints do Google Search Console de clientes atendidos via parceria white-label. Nomes preservados por confidencialidade."
-          />
-          <div className="mt-12 space-y-6 md:mt-16 md:space-y-8">
-            {cases.map((item) => (
-              <article
-                key={item.number}
-                className="grid overflow-hidden rounded-[24px] border border-[#11100f]/10 bg-[#f8f8f8]/65 shadow-[0_22px_65px_rgba(17,16,15,0.09)] lg:grid-cols-[1.12fr_0.88fr]"
-              >
-                <div className="flex min-h-[220px] items-center justify-center bg-white p-3 sm:p-5 lg:min-h-[340px] lg:p-6">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    loading={item.number === "01" ? "eager" : "lazy"}
-                    decoding="async"
-                    className="h-auto max-h-[420px] w-full rounded-xl object-contain"
-                    width={1738}
-                    height={780}
-                  />
-                </div>
-                <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
-                  <div className="mb-5 flex items-center gap-3">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#b28453]/50 font-mono text-xs font-bold text-[#8c613c]">
-                      {item.number}
-                    </span>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-[#8c613c]">
-                      Projeto parceiro
-                    </span>
-                  </div>
-                  <h3 className="font-display text-[25px] font-bold leading-[1.12] tracking-[-0.025em] text-[#11100f] sm:text-[29px]">
-                    {item.title}
-                  </h3>
-                  <dl className="mt-7 space-y-5">
-                    <div>
-                      <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#8c613c]">
-                        Início do projeto
-                      </dt>
-                      <dd className="mt-1.5 text-sm font-semibold leading-[1.6] text-[#11100f]/82">
-                        {item.start}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#8c613c]">
-                        Situação
-                      </dt>
-                      <dd className="mt-1.5 text-sm leading-[1.7] text-[#11100f]/76">
-                        {item.situation}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#8c613c]">
-                        Objetivo
-                      </dt>
-                      <dd className="mt-1.5 text-sm leading-[1.7] text-[#11100f]/76">
-                        {item.goal}
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="mx-auto mt-9 max-w-4xl text-center text-xs leading-[1.8] text-[#11100f]/62 md:text-sm">
-            Resultados variam por mercado, concorrência e ponto de partida. Não garantimos posição nem prazo — garantimos método, execução e transparência nos dados.
-          </p>
+     </p>
         </div>
       </section>
 
