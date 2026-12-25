@@ -5,7 +5,7 @@ import { createArticleHead } from "@/lib/articleSeo";
 
 const article = crawlerArticleV2;
 
-export const Route = createFileRoute("/blog/como-auditar-crawlers-de-ia")({
+export const Route = createFileRoute("/blog_/como-auditar-crawlers-de-ia")({
   head: () => createArticleHead(article),
   component: () => <ArticlePage article={article} />,
 });

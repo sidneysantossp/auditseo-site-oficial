@@ -5,7 +5,7 @@ import { createArticleHead } from "@/lib/articleSeo";
 
 const article = geoMarketBenchmarkArticles["como-mercado-brasileiro-vende-geo-search-ai"];
 
-export const Route = createFileRoute("/blog/como-mercado-brasileiro-vende-geo-search-ai")({
+export const Route = createFileRoute("/blog_/como-mercado-brasileiro-vende-geo-search-ai")({
   head: () =>
     createArticleHead(article, {
       name: "Benchmark de comunicação pública de GEO/Search AI no Brasil — 2026-09-08",

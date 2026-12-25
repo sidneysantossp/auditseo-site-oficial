@@ -5,7 +5,7 @@ import { createArticleHead } from "@/lib/articleSeo";
 
 const article = legacyPreservedArticles["core-web-vitals-guia"];
 
-export const Route = createFileRoute("/blog/core-web-vitals-guia")({
+export const Route = createFileRoute("/blog_/core-web-vitals-guia")({
   head: () => createArticleHead(article),
   component: () => <ArticlePage article={article} />,
 });

@@ -5,7 +5,7 @@ import { createArticleHead } from "@/lib/articleSeo";
 
 const article = advancedArticles["seo-vs-geo-vs-aeo"];
 
-export const Route = createFileRoute("/blog/seo-vs-geo-vs-aeo")({
+export const Route = createFileRoute("/blog_/seo-vs-geo-vs-aeo")({
   head: () => createArticleHead(article),
   component: () => <ArticlePage article={article} />,
 });

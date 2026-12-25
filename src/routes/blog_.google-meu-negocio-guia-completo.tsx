@@ -5,7 +5,7 @@ import { createArticleHead } from "@/lib/articleSeo";
 
 const article = legacyPreservedArticles["google-meu-negocio-guia-completo"];
 
-export const Route = createFileRoute("/blog/google-meu-negocio-guia-completo")({
+export const Route = createFileRoute("/blog_/google-meu-negocio-guia-completo")({
   head: () => createArticleHead(article),
   component: () => <ArticlePage article={article} />,
 });
