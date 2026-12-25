@@ -44,9 +44,11 @@ export default function Header({ onNavClick }: HeaderProps) {
             />
           </button>
 
-          <nav className="hidden items-center gap-8 text-[14px] font-medium tracking-[0.01em] text-[#f4eee8]/82 lg:flex xl:gap-10">
+          <nav className="hidden items-center gap-5 text-[13px] font-medium tracking-[0.01em] text-[#f4eee8]/82 lg:flex xl:gap-7 2xl:gap-8">
             <button onClick={() => go("solucoes")} className="transition-colors hover:text-[#d7a45f]">Soluções</button>
             <a href="/blog/framework-crawl-index-retrieve-understand-trust-cite" className="transition-colors hover:text-[#d7a45f]">Framework</a>
+            <a href="/cases" className="transition-colors hover:text-[#d7a45f]">Cases</a>
+            <a href="/parceria" className="transition-colors hover:text-[#d7a45f]">Parcerias</a>
             <button onClick={() => go("conteudo")} className="transition-colors hover:text-[#d7a45f]">Conteúdos</button>
             <a href="/sobre" className="transition-colors hover:text-[#d7a45f]">Sobre</a>
             <a
@@ -71,7 +73,7 @@ export default function Header({ onNavClick }: HeaderProps) {
 
       <div
         id="mobile-drawer"
-        className={`fixed inset-0 z-40 flex select-none flex-col justify-between bg-[#070504]/98 px-6 pt-[100px] backdrop-blur-xl transition-all duration-500 md:px-10 ${
+        className={`fixed inset-0 z-40 flex select-none flex-col justify-between overflow-y-auto bg-[#070504]/98 px-6 pt-[100px] backdrop-blur-xl transition-all duration-500 md:px-10 ${
           isOpen ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0"
         }`}
       >
@@ -81,6 +83,12 @@ export default function Header({ onNavClick }: HeaderProps) {
           </button>
           <a href="/blog/framework-crawl-index-retrieve-understand-trust-cite" className="flex items-center justify-between border-b border-[#b28453]/12 py-5 text-2xl font-semibold text-[#f8f8f8]">
             Framework <ArrowRight size={18} className="text-[#b28453]" />
+          </a>
+          <a href="/cases" className="flex items-center justify-between border-b border-[#b28453]/12 py-5 text-2xl font-semibold text-[#f8f8f8]">
+            Cases <ArrowRight size={18} className="text-[#b28453]" />
+          </a>
+          <a href="/parceria" className="flex items-center justify-between border-b border-[#b28453]/12 py-5 text-2xl font-semibold text-[#f8f8f8]">
+            Parcerias <ArrowRight size={18} className="text-[#b28453]" />
           </a>
           <button onClick={() => go("conteudo")} className="flex items-center justify-between border-b border-[#b28453]/12 py-5 text-left text-2xl font-semibold text-[#f8f8f8]">
             Conteúdos <ArrowRight size={18} className="text-[#b28453]" />

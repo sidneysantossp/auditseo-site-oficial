@@ -10,6 +10,8 @@ const navigationLinks = [
   ["Sobre a AUDITSEO", "/sobre"],
   ["Método S.I.G.N.A.L", "/metodo-signal"],
   ["Soluções", "/solucoes"],
+  ["Cases", "/cases"],
+  ["Parcerias", "/parceria"],
   ["Biblioteca", "/blog"],
   ["GEO & IA", "/geo-ia"],
 ];

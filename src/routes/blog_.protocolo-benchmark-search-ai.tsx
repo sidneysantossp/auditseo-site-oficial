@@ -5,7 +5,7 @@ import { createArticleHead } from "@/lib/articleSeo";
 
 const article = protocolArticles["protocolo-benchmark-search-ai"];
 
-export const Route = createFileRoute("/blog/protocolo-benchmark-search-ai")({
+export const Route = createFileRoute("/blog_/protocolo-benchmark-search-ai")({
   head: () => createArticleHead(article),
   component: () => <ArticlePage article={article} />,
 });
