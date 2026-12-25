@@ -1,4 +1,11 @@
 import { ArrowRight, BookOpen, CheckCircle2, Search, ShieldCheck, Target } from "lucide-react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import Header from "./Header";
 import SiteFooter from "./SiteFooter";
 
@@ -31,6 +38,16 @@ const capabilities = [
   ["Pesquisa e metodologia", "Protocolos, benchmarks, limitações e documentos públicos para que o raciocínio possa ser avaliado antes da contratação.", "/estudos-busca-ia"],
 ];
 
+const aboutSlides = [
+  {
+    image: "/about-auditseo-office.webp",
+    alt: "Representação visual de um escritório AUDITSEO, com a marca Search Intelligence & Impact na parede.",
+    title: "Um espaço orientado por evidências",
+    description:
+      "Representação visual do ambiente de trabalho da AUDITSEO e da disciplina que conecta investigação, análise e estratégia.",
+  },
+] as const;
+
 export default function AboutAuditseoPage() {
   return (
     <div className="min-h-screen bg-[#11100f] text-[#f8f8f8]">
@@ -54,6 +71,91 @@ export default function AboutAuditseoPage() {
                 Conhecer o fundador
               </a>
             </div>
+          </div>
+        </section>
+
+        <section
+          aria-label="Galeria visual da AUDITSEO"
+          className="px-6 py-16 md:py-20 xl:px-12"
+        >
+          <div className="mx-auto max-w-[1240px]">
+            <div className="max-w-4xl">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">
+                AMBIENTE AUDITSEO
+              </span>
+              <h2 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] md:text-5xl">
+                Investigação, análise e estratégia em um mesmo ambiente.
+              </h2>
+            </div>
+
+            <Carousel
+              aria-label="Carrossel de imagens da AUDITSEO"
+              opts={{ align: "start", loop: false }}
+              className="mt-10"
+            >
+              <CarouselContent>
+                {aboutSlides.map((slide, index) => (
+                  <CarouselItem key={slide.image}>
+                    <figure className="overflow-hidden rounded-[28px] border border-[#b28453]/25 bg-[#171614] shadow-[0_24px_80px_rgba(0,0,0,0.28)]">
+                      <div className="aspect-[16/10] overflow-hidden bg-[#171614]">
+                        <img
+                          src={slide.image}
+                          alt={slide.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <figcaption className="flex flex-col gap-4 px-6 py-6 md:flex-row md:items-end md:justify-between md:px-8">
+                        <div>
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#b28453]">
+                            REPRESENTAÇÃO VISUAL · {String(index + 1).padStart(2, "0")} / {String(aboutSlides.length).padStart(2, "0")}
+                          </span>
+                          <h3 className="mt-3 font-display text-2xl font-bold text-[#f8f8f8] md:text-3xl">
+                            {slide.title}
+                          </h3>
+                        </div>
+                        <p className="max-w-xl text-sm leading-[1.75] text-[#f8f8f8]/65 md:text-base">
+                          {slide.description}
+                        </p>
+                      </figcaption>
+                    </figure>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              {aboutSlides.length > 1 ? (
+                <>
+                  <CarouselPrevious />
+                  <CarouselNext />
+                </>
+              ) : null}
+            </Carousel>
+          </div>
+        </section>
+
+        <section aria-label="Fundador da AUDITSEO" className="px-6 pb-16 md:pb-20 xl:px-12">
+          <div className="mx-auto max-w-[1240px]">
+            <article className="grid overflow-hidden rounded-[28px] border border-[#b28453]/24 bg-[#171614] shadow-[0_24px_80px_rgba(0,0,0,0.28)] md:grid-cols-[300px_1fr]">
+              <div className="relative min-h-[300px] bg-[#11100f] md:min-h-[340px]">
+                <img
+                  src="/sidney-santos-profile.jpg"
+                  alt="Sidney Santos, fundador da AUDITSEO"
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                />
+              </div>
+              <div className="flex flex-col justify-center p-8 md:p-10">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">FUNDADOR</span>
+                <h2 className="mt-4 font-display text-3xl font-bold leading-[1.08] text-[#f8f8f8] md:text-4xl">Sidney Santos</h2>
+                <p className="mt-4 max-w-2xl text-sm leading-[1.8] text-[#f8f8f8]/68 md:text-base">
+                  Fundador da AUDITSEO e responsável pela metodologia e pelo conteúdo técnico da consultoria, conectando SEO, Search AI e Search Intelligence com foco em diagnóstico e evidência.
+                </p>
+                <a href="/autor/sidney-santos" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#b28453] transition-colors hover:text-[#e0d3c3]">
+                  Conhecer o fundador <ArrowRight size={14} />
+                </a>
+              </div>
+            </article>
           </div>
         </section>
 
