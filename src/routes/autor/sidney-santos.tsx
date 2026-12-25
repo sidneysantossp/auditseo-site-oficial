@@ -19,6 +19,7 @@ export const Route = createFileRoute("/autor/sidney-santos")({
           "@id": "https://www.auditseo.com.br/autor/sidney-santos#person",
           name: "Sidney Santos",
           url: "https://www.auditseo.com.br/autor/sidney-santos",
+          image: "https://www.auditseo.com.br/sidney-santos-profile.jpg",
           jobTitle: "Fundador da AUDITSEO e especialista em SEO, Search AI e Search Intelligence",
           description:
             "Sidney Santos é fundador da AUDITSEO, consultoria de Search Intelligence com atuação em SEO, Search AI, GEO e autoridade de entidade.",

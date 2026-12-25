@@ -133,6 +133,32 @@ export default function AboutAuditseoPage() {
           </div>
         </section>
 
+        <section aria-label="Fundador da AUDITSEO" className="px-6 pb-16 md:pb-20 xl:px-12">
+          <div className="mx-auto max-w-[1240px]">
+            <article className="grid overflow-hidden rounded-[28px] border border-[#b28453]/24 bg-[#171614] shadow-[0_24px_80px_rgba(0,0,0,0.28)] md:grid-cols-[300px_1fr]">
+              <div className="relative min-h-[300px] bg-[#11100f] md:min-h-[340px]">
+                <img
+                  src="/sidney-santos-profile.jpg"
+                  alt="Sidney Santos, fundador da AUDITSEO"
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                />
+              </div>
+              <div className="flex flex-col justify-center p-8 md:p-10">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#b28453]">FUNDADOR</span>
+                <h2 className="mt-4 font-display text-3xl font-bold leading-[1.08] text-[#f8f8f8] md:text-4xl">Sidney Santos</h2>
+                <p className="mt-4 max-w-2xl text-sm leading-[1.8] text-[#f8f8f8]/68 md:text-base">
+                  Fundador da AUDITSEO e responsável pela metodologia e pelo conteúdo técnico da consultoria, conectando SEO, Search AI e Search Intelligence com foco em diagnóstico e evidência.
+                </p>
+                <a href="/autor/sidney-santos" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#b28453] transition-colors hover:text-[#e0d3c3]">
+                  Conhecer o fundador <ArrowRight size={14} />
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section className="bg-[#e0d3c3] px-6 py-20 text-[#11100f] md:py-28 xl:px-12">
           <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.85fr_1.15fr]">
             <div>
